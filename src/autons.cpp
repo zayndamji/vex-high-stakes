@@ -1,5 +1,0 @@
-#include "autons.h"
-#include "chassis.h"
-#include "config.h"
-#include "pros/rtos.hpp"
-#include "pneumatic.h"
