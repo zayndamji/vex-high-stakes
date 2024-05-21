@@ -3,9 +3,4 @@
 
 #include "main.h"
 
-// tests
-void simpleDriveTest();
-void turnTest();
-void figureEightTest();
-
 #endif // _GT_AUTONS_H_
