@@ -1,9 +1,5 @@
 #include "stopwatch.h"
 
-Stopwatch::Stopwatch() {
-  Stopwatch("NoName");
-}
-
 Stopwatch::Stopwatch(std::string name) {
   this->name = name;
   reset();
@@ -16,3 +12,8 @@ uint32_t Stopwatch::get() {
 void Stopwatch::reset() {
   startTime = pros::millis();
 }
+
+std::ostream& Stopwatch::operator<<(std::ostream& out) {
+  out << name << ": " << get() << " ms elapsed.";
+  return out;
+};
