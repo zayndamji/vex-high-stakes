@@ -21,9 +21,6 @@ extern pros::Motor rightMotorB;
 extern pros::IMU inertial;
 extern pros::Distance poleDistanceSensor;
 
-extern pros::Motor cataMotor;
-extern pros::Motor intakeMotor;
-
 extern pros::ADIDigitalOut climbArm;
 extern pros::ADIDigitalOut wingR;
 extern pros::ADIDigitalOut wingL;
@@ -31,8 +28,6 @@ extern pros::ADIDigitalOut rightClimbLift;
 extern pros::ADIDigitalOut leftClimbLift;
 
 extern Chassis chassis;
-extern Catapult catapult;
-extern Intake intake;
 void setDefaultConstants();
 void setDefaultOdomConstants();
 

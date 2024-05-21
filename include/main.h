@@ -40,8 +40,6 @@
 #include "PID.h"
 #include "odom.h"
 #include "chassis.h"
-#include "catapult.h"
-#include "intake.h"
 #include "pneumatic.h"
 #include "config.h"
 #include "autons.h"

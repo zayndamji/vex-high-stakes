@@ -16,13 +16,7 @@ pros::IMU inertial(3);
 
 Chassis chassis(NO_TRACKER_YES_ODOM, {leftMotorF, leftMotorM, leftMotorT, leftMotorB}, {rightMotorF, rightMotorM, rightMotorT, rightMotorB}, 3.2, 0.6, 360, 6, 0, 0, 0);
 
-pros::Motor cataMotor(6,pros::E_MOTOR_GEAR_RED, false, pros::E_MOTOR_ENCODER_DEGREES);
-pros::Motor intakeMotor(14,pros::E_MOTOR_GEAR_GREEN, false, pros::E_MOTOR_ENCODER_DEGREES);
-
 pros::Distance poleDistanceSensor(16);
-
-Catapult catapult(&cataMotor);
-Intake intake(&intakeMotor);
 
 pros::ADIDigitalOut climbArm('E');
 pros::ADIDigitalOut wingR('C');
