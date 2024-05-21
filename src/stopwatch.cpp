@@ -5,6 +5,10 @@ Stopwatch::Stopwatch(std::string name) {
   reset();
 }
 
+void Stopwatch::setName(std::string name) {
+  this->name = name;
+}
+
 uint32_t Stopwatch::get() {
   return pros::millis() - startTime;
 }
