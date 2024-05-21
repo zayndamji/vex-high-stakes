@@ -19,13 +19,6 @@ extern pros::Motor rightMotorM;
 extern pros::Motor rightMotorB;
 
 extern pros::IMU inertial;
-extern pros::Distance poleDistanceSensor;
-
-extern pros::ADIDigitalOut climbArm;
-extern pros::ADIDigitalOut wingR;
-extern pros::ADIDigitalOut wingL;
-extern pros::ADIDigitalOut rightClimbLift;
-extern pros::ADIDigitalOut leftClimbLift;
 
 extern Chassis chassis;
 void setDefaultConstants();

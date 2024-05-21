@@ -39,7 +39,6 @@
 #include "PID.h"
 #include "odom.h"
 #include "chassis.h"
-#include "pneumatic.h"
 #include "config.h"
 #include "autons.h"
 #include "stopwatch.h"

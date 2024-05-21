@@ -5,8 +5,8 @@ Chassis::Chassis(enum::chassisTypes type, std::vector<pros::Motor> driveLArr, st
             float wheelDiameter, float wheelRatio, float gyroScale, float forwardTrackerCenterDist, float forwardTrackerDiameter, 
             float sidewaysTrackerCenterDist, float sidewaysTrackerDiameter) :
     type(type),
-    driveL(driveLArr),
-    driveR(driveRArr),
+    driveL(driveLArr.at(0)),
+    driveR(driveRArr.at(0)),
     wheelDiameter(wheelDiameter),
     wheelRatio(wheelRatio),
     gyroScale(gyroScale),
@@ -18,6 +18,13 @@ Chassis::Chassis(enum::chassisTypes type, std::vector<pros::Motor> driveLArr, st
     sidewaysTrackerDiameter(sidewaysTrackerDiameter),
     sidewaysTrackerInToDegRatio(M_PI*sidewaysTrackerDiameter/360.0)
     {
+        for (int i = 1; i < driveLArr.size(); i++) {
+            driveL.append(driveLArr.at(i));
+        }
+        for (int i = 1; i < driveRArr.size(); i++) {
+            driveR.append(driveRArr.at(i));
+        }
+        
         timeElapsed = 0;
         if (type != NO_TRACKER_NO_ODOM){
             if (type == NO_TRACKER_YES_ODOM || type == TANK_ONE_ROTATION){
@@ -74,61 +81,6 @@ void Chassis::setPivotExitConditions(float pivotSettleError, float pivotSettleTi
     this->pivotTimeout = pivotTimeout;
 }
 
-void Chassis::imuLoadingDisplay(int iter){
-    // If the lcd is already initialized, don't run this function
-    if (pros::lcd::is_initialized()) return;
-
-    // Boarder
-    int boarder = 50;
-
-    // Create the boarder
-    pros::screen::set_pen(COLOR_WHITE);
-    for (int i = 1; i < 3; i++) {
-        pros::screen::draw_rect(boarder + i, boarder + i, 480 - boarder - i, 240 - boarder - i);
-    }
-
-    // While IMU is loading
-    if (iter < 2000) {
-        static int last_x1 = boarder;
-        pros::screen::set_pen(0x00FF6EC7);  // EZ Pink
-        int x1 = (iter * ((480 - (boarder * 2)) / 2000.0)) + boarder;
-        pros::screen::fill_rect(last_x1, boarder, x1, 240 - boarder);
-        last_x1 = x1;
-    }
-    // Failsafe time
-    else {
-        static int last_x1 = boarder;
-        pros::screen::set_pen(COLOR_RED);
-        int x1 = ((iter - 2000) * ((480 - (boarder * 2)) / 1000.0)) + boarder;
-        pros::screen::fill_rect(last_x1, boarder, x1, 240 - boarder);
-        last_x1 = x1;
-    }
-}
-
-bool Chassis::imuCalibrate(bool runLoadingAnimation) {
-    inertial.reset();
-    int iter = 0;
-    while (true) {
-        iter += 20;
-
-        if (runLoadingAnimation) imuLoadingDisplay(iter);
-
-        if (iter >= 2000) {
-            if (!(inertial.get_status() & pros::c::E_IMU_STATUS_CALIBRATING)) {
-                break;
-            }
-            if (iter >= 3000) {
-                printf("No IMU plugged in, (took %d ms to realize that)\n", iter);
-                return false;
-            }
-        }
-        pros::delay(20);
-    }
-    controller.rumble(".");
-    printf("IMU is done calibrating (took %d ms)\n", iter);
-    return true;
-}
-
 void Chassis::initialize(){
     imuCalibrate(true);
 }
@@ -142,11 +94,11 @@ float Chassis::getAbsolutePitch(){
 }
 
 float Chassis::getLeftPositionIn(){
-    return(driveL.get_positions()[0]*driveInchesToDegRatio);
+    return(driveL.get_position_all()[0]*driveInchesToDegRatio);
 }
 
 float Chassis::getRightPositionIn(){
-    return(driveR.get_positions()[0]*driveInchesToDegRatio);
+    return(driveR.get_position_all()[0]*driveInchesToDegRatio);
 }
 
 void Chassis::drive(float voltsLeft, float voltsRight){
@@ -169,20 +121,8 @@ void Chassis::driveVelocity(int velLeft, int velRight){
     driveR.move_velocity(velRight);
 }
 
-void Chassis::driveWithDistanceSensor(float volts, int distance) {
-    driveVolt(volts, volts);
-    while (poleDistanceSensor.get() > distance) {
-        pros::delay(2);
-    }
-    driveVolt(0,0);
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-    driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-    driveR.brake();
-}
-
 float Chassis::getLeftDriveVelocity(){
-    std::vector<double> leftVels = driveL.get_actual_velocities();
+    std::vector<double> leftVels = driveL.get_actual_velocity_all();
     float leftDriveVel = 0.0;
 
     for (auto i : leftVels){
@@ -193,7 +133,7 @@ float Chassis::getLeftDriveVelocity(){
 }
 
 float Chassis::getRightDriveVelocity(){
-    std::vector<double> rightVels = driveR.get_actual_velocities();
+    std::vector<double> rightVels = driveR.get_actual_velocity_all();
     float rightDriveVel = 0.0;
 
     for (auto i : rightVels){
@@ -204,8 +144,8 @@ float Chassis::getRightDriveVelocity(){
 }
 
 void Chassis::setBrakeMode(pros::motor_brake_mode_e_t motorBrakeMode){
-    driveL.set_brake_modes(motorBrakeMode);
-    driveR.set_brake_modes(motorBrakeMode);
+    driveL.set_brake_mode_all(motorBrakeMode);
+    driveR.set_brake_mode_all(motorBrakeMode);
 }
 
 void Chassis::controlArcade(){
@@ -285,114 +225,10 @@ void Chassis::driveDistance(float distance, float heading, float driveMaxVoltage
         pros::Task::delay(10);
     }
     driveVolt(0,0);
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveL.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveR.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveR.brake();
-}
-
-void Chassis::simpleDriveForward(int dist, float speed) {
-        driveL.tare_position();
-        driveR.tare_position();
-        float startAvgPosition = (getLeftPositionIn()+getRightPositionIn())/2.0;
-        float currPos = 0;
-        do {
-            driveVolt(speed, speed);
-			pros::delay(2);
-            currPos = ((getLeftPositionIn()+getRightPositionIn())/2.0) - startAvgPosition;
-        } while (currPos < dist);
-
-        driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveL.brake();
-        driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveR.brake();
-        drive(0, 0);
-}
-
-void Chassis::simpleDriveForward(int dist, float speed, double timeout) {
-    driveL.tare_position();
-    driveR.tare_position();
-    float startAvgPosition = (getLeftPositionIn()+getRightPositionIn())/2.0;
-    float startTime = pros::millis();
-    float currPos = 0;
-    do {
-        driveVolt(speed, speed);
-        pros::delay(2);
-        currPos = ((getLeftPositionIn()+getRightPositionIn())/2.0) - startAvgPosition;
-    } while (currPos < dist && (pros::millis() - startTime) < timeout);
-
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-    driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-    driveR.brake();
-    drive(0, 0);
-}
-
-void Chassis::simpleDriveBackward(int dist, float speed) {
-        driveL.tare_position();
-        driveR.tare_position();
-
-        float startAvgPosition = (getLeftPositionIn()+getRightPositionIn())/2.0;
-        float currPos = 0;
-
-        do {
-            driveVolt(-speed, -speed);
-			pros::delay(2);
-            currPos = ((getLeftPositionIn()+getRightPositionIn())/2.0) - startAvgPosition;
-        } while (fabs(currPos) < dist);
-
-        driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveL.brake();
-        driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveR.brake();
-        drive(0, 0);
-}
-
-void Chassis::simpleDriveBackward(int dist, float speed, double timeout) {
-        driveL.tare_position();
-        driveR.tare_position();
-
-        float startAvgPosition = (getLeftPositionIn()+getRightPositionIn())/2.0;
-        double startTime = pros::millis(); // ENDED HERE
-        float currPos = 0;
-
-        do {
-            driveVolt(-speed, -speed);
-			pros::delay(2);
-            currPos = ((getLeftPositionIn()+getRightPositionIn())/2.0) - startAvgPosition;
-        } while (fabs(currPos) < dist && (pros::millis() - startTime) < timeout);
-
-        driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveL.brake();
-        driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveR.brake();
-        drive(0, 0);
-}
-
-void Chassis::scoreTriball(float dist, float speed, float stopTime) {
-        driveL.tare_position();
-        driveR.tare_position();
-        float startTime = pros::millis();
-        float delta_vel_max = 0.5*speed; // in volts
-        float startAvgPosition = (getLeftPositionIn()+getRightPositionIn())/2.0;
-        float currPos = 0;
-        float actual_vel = (rightMotorB.get_actual_velocity() + leftMotorB.get_actual_velocity()) / 2.0;
-
-        do {
-            driveVolt(-speed, -speed);
-            actual_vel = (leftMotorB.get_actual_velocity() + rightMotorB.get_actual_velocity()) / 2.0;
-			pros::delay(10);
-            currPos = ((getLeftPositionIn()+getRightPositionIn())/2.0) - startAvgPosition;
-            printf("Velocity: %f\n", actual_vel);
-            printf("Time Diff: %f", pros::millis()-startTime);
-        } while (fabs(currPos) < dist && (fabs(-speed/12 * 600 - actual_vel) < delta_vel_max/12*600 || (pros::millis()-startTime) < stopTime));
-    
-        printf("End Dist: %f", fabs(currPos-startAvgPosition));
-        driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveL.brake();
-        driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
-        driveR.brake();
-        drive(0, 0);
 }
 
 void Chassis::tarePosition() {
@@ -428,9 +264,9 @@ void Chassis::turnHeading(float angle, float turnMaxVoltage, float turnSettleErr
         driveVolt(output, -output);
         pros::Task::delay(10);
     }
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveL.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveR.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveR.brake();
     driveVolt(0, 0);
 }
@@ -459,9 +295,9 @@ void Chassis::leftPivot(float angle, float pivotMaxVoltage, float pivotSettleErr
         pros::Task::delay(10);
     }
     driveVolt(0, 0);
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveL.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveR.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveR.brake();
 }
 
@@ -489,9 +325,9 @@ void Chassis::rightPivot(float angle, float pivotMaxVoltage, float pivotSettleEr
         pros::Task::delay(10);
     }
     driveVolt(0, 0);
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveL.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveR.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveR.brake();
 }
 
@@ -627,8 +463,8 @@ void Chassis::turnToPoint(float xPos, float yPos, float extraAngleDeg, float tur
     printf("Done turning\n");
     driveVolt(0,0);
     desiredHeading = getAbsoluteHeading();
-    driveL.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveL.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveL.brake();
-    driveR.set_brake_modes(MOTOR_BRAKE_HOLD);
+    driveR.set_brake_mode_all(MOTOR_BRAKE_HOLD);
     driveR.brake();
 }

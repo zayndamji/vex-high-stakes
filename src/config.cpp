@@ -2,27 +2,17 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Motor leftMotorF(1,pros::E_MOTOR_GEAR_BLUE, true, pros::E_MOTOR_ENCODER_DEGREES); // new 10
-pros::Motor leftMotorM(11,pros::E_MOTOR_GEAR_BLUE, true, pros::E_MOTOR_ENCODER_DEGREES); // new 9
-pros::Motor leftMotorT(13,pros::E_MOTOR_GEAR_BLUE, true, pros::E_MOTOR_ENCODER_DEGREES); // new 9
-pros::Motor leftMotorB(12,pros::E_MOTOR_GEAR_BLUE, true, pros::E_MOTOR_ENCODER_DEGREES); // new 1
+pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-3, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(10,pros::E_MOTOR_GEAR_BLUE, false, pros::E_MOTOR_ENCODER_DEGREES); // new 12 
-pros::Motor rightMotorM(20,pros::E_MOTOR_GEAR_BLUE, false, pros::E_MOTOR_ENCODER_DEGREES);
-pros::Motor rightMotorT(19,pros::E_MOTOR_GEAR_BLUE, false, pros::E_MOTOR_ENCODER_DEGREES);
-pros::Motor rightMotorB(18,pros::E_MOTOR_GEAR_BLUE, false, pros::E_MOTOR_ENCODER_DEGREES); // new 11
+pros::Motor rightMotorF(4, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorB(6, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::IMU inertial(3);
 
-Chassis chassis(NO_TRACKER_YES_ODOM, {leftMotorF, leftMotorM, leftMotorT, leftMotorB}, {rightMotorF, rightMotorM, rightMotorT, rightMotorB}, 3.2, 0.6, 360, 6, 0, 0, 0);
-
-pros::Distance poleDistanceSensor(16);
-
-pros::ADIDigitalOut climbArm('E');
-pros::ADIDigitalOut wingR('C');
-pros::ADIDigitalOut wingL('D');
-pros::ADIDigitalOut rightClimbLift('B');
-pros::ADIDigitalOut leftClimbLift('A');
+Chassis chassis(NO_TRACKER_YES_ODOM, {leftMotorF, leftMotorM, leftMotorB}, {rightMotorF, rightMotorM, rightMotorB}, 3.2, 0.6, 360, 6, 0, 0, 0);
 
 void setDefaultConstants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).

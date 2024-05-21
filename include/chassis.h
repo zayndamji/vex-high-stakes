@@ -21,8 +21,8 @@ class Chassis
         float sidewaysTrackerInToDegRatio;
     public:
         chassisTypes type = NO_TRACKER_NO_ODOM;
-        pros::Motor_Group driveL;
-        pros::Motor_Group driveR;
+        pros::MotorGroup driveL;
+        pros::MotorGroup driveR;
 
         float turnMaxVoltage;
         float turnKp;
@@ -91,13 +91,6 @@ class Chassis
         void driveWithDistanceSensor(float volts, int distance);
 
         void tarePosition();
-        void simpleDriveForward(int dist, float speed);
-        void simpleDriveForward(int dist, float speed, double timeout);
-        void simpleDriveBackward(int dist, float speed);
-        void simpleDriveBackward(int dist, float speed, double timeout);
-
-        void scoreTriball(float dist, float speed, float stopTime);
-
 
         void controlArcade();
 
