@@ -15,8 +15,8 @@ float deadzone(float input, float threshold);
 float reduceNegative180to180(float angle);
 float reduce0to360(float angle);
 float clamp(float input, float min, float max);
-float toRad(float angleDeg);
-float toDeg(float angleRad);
+float toRad(float deg);
+float toDeg(float rad);
 float toVolt(float pct);
 float toMiliVolt(float pct);
 
