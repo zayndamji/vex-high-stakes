@@ -146,13 +146,6 @@ class Chassis
         void turnToPoint(float xPos, float yPos, float extraAngleDeg);
         void turnToPoint(float xPos, float yPos, float extraAngleDeg, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout);
         void turnToPoint(float xPos, float yPos, float extraAngleDeg, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout, float turnKp, float turnKi, float turnKd, float turnStarti);
-
-        void pitchTrack();
-        static int pitchTrackTask();
-        pros::Task pitchTask = pros::Task([](){});
-
-        static int timeTrack();
-        pros::Task timeTask = pros::Task([](){});
 };
 
 #endif // _GT_CHASSIS_H_
