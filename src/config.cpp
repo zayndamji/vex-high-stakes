@@ -13,7 +13,7 @@ pros::Motor rightMotorB(6, pros::v5::MotorGears::blue, pros::v5::MotorUnits::deg
 pros::IMU inertial(7);
 
 Drive chassis(
-  drive_setup::TANK_TWO_ROTATION,
+  drive_types::TANK_TWO_ROTATION,
   {leftMotorF, leftMotorM, leftMotorB},
   {rightMotorF, rightMotorM, rightMotorB},
   3.2,

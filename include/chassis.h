@@ -1,7 +1,7 @@
 #pragma once
 #include "main.h"
 
-enum drive_setup {
+enum drive_types {
   ZERO_TRACKER_ODOM,
   TANK_TWO_ROTATION
 };
@@ -21,7 +21,7 @@ private:
   float SidewaysTracker_in_to_deg_ratio;
 
 public: 
-  drive_setup drive_setup = ZERO_TRACKER_ODOM;
+  drive_types drive_setup = ZERO_TRACKER_ODOM;
   pros::MotorGroup DriveL;
   pros::MotorGroup DriveR;
   pros::Rotation ForwardTracker;
@@ -64,7 +64,7 @@ public:
   float swing_timeout;
   
   Drive(
-    enum::drive_setup drive_setup,
+    enum::drive_types drive_setup,
     std::vector<pros::Motor> driveLArr,
     std::vector<pros::Motor> driveRArr,
     float wheel_diameter,

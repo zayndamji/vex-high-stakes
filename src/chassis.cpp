@@ -1,7 +1,7 @@
 #include "main.h"
 
 Drive::Drive(
-    enum::drive_setup drive_setup,
+    enum::drive_types drive_setup,
     std::vector<pros::Motor> driveLArr,
     std::vector<pros::Motor> driveRArr,
     float wheel_diameter,
