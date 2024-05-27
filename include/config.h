@@ -20,7 +20,7 @@ extern pros::Motor rightMotorB;
 
 extern pros::IMU inertial;
 
-extern Chassis chassis;
+extern Drive chassis;
 void setDefaultConstants();
 void setDefaultOdomConstants();
 

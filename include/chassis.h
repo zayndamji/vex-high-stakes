@@ -1,138 +1,138 @@
 #pragma once
-#ifndef _GT_CHASSIS_H_
-#define _GT_CHASSIS_H_
 #include "main.h"
 
-enum chassisTypes {NO_TRACKER_NO_ODOM, NO_TRACKER_YES_ODOM, TANK_ONE_ROTATION, TANK_TWO_ROTATION, HOLONOMIC_TWO_ROTATION};
-
-class Chassis
-{
-    private:
-        float wheelDiameter;
-        float wheelRatio;
-        float gyroScale;
-        float driveInchesToDegRatio;
-        int threshold = 5;
-        float forwardTrackerCenterDist;
-        float forwardTrackerDiameter;
-        float forwardTrackerInToDegRatio;
-        float sidewaysTrackerCenterDist;
-        float sidewaysTrackerDiameter;
-        float sidewaysTrackerInToDegRatio;
-    public:
-        chassisTypes type = NO_TRACKER_NO_ODOM;
-        pros::MotorGroup driveL;
-        pros::MotorGroup driveR;
-
-        float turnMaxVoltage;
-        float turnKp;
-        float turnKi;
-        float turnKd;
-        float turnStarti;
-
-        float turnSettleError;
-        float turnSettleTime;
-        float turnTimeout;
-
-        float driveMaxVoltage;
-        float driveKp;
-        float driveKi;
-        float driveKd;
-        float driveStarti;
-
-        float driveSettleError;
-        float driveSettleTime;
-        float driveTimeout;
-
-        float headingMaxVoltage;
-        float headingKp;
-        float headingKi;
-        float headingKd;
-        float headingStarti;
-
-        float pivotMaxVoltage;
-        float pivotKp;
-        float pivotKi;
-        float pivotKd;
-        float pivotStarti;
-
-        float pivotSettleError;
-        float pivotSettleTime;
-        float pivotTimeout;
-
-        float desiredHeading;
-        float timeElapsed;
-        Odom odom;
-
-        Chassis(enum::chassisTypes type, std::vector<pros::Motor> driveLArr, std::vector<pros::Motor> driveRArr, float wheelDiameter, float wheelRatio, float gyroScale, float forwardTrackerCenterDist, float forwardTrackerDiameter, float sidewaysTrackerCenterDist, float sidewaysTrackerDiameter);
-
-        void setTurnConstants(float turnMaxVoltage, float turnKp, float turnKi, float turnKd, float turnStarti); 
-        void setDriveConstants(float driveMaxVoltage, float driveKp, float driveKi, float driveKd, float driveStarti);
-        void setHeadingConstants(float headingMaxVoltage, float headingKp, float headingKi, float headingKd, float headingStarti);
-        void setPivotConstants(float pivotMaxVoltage, float pivotKp, float pivotKi, float pivotKd, float pivotStarti);
-
-        void setTurnExitConditions(float turnSettleError, float turnSettleTime, float turnTimeout);
-        void setDriveExitConditions(float driveSettleError, float driveSettleTime, float driveTimeout);
-        void setPivotExitConditions(float pivotSettleError, float pivotSettleTime, float pivotTimeout);
-
-        float getAbsoluteHeading();
-        float getLeftPositionIn();
-        float getRightPositionIn();
-        
-        void drive(float voltsLeft, float voltsRight);
-        void driveVolt(float voltsLeft, float voltsRight);
-        void driveMillivolt(float millivoltsLeft, float millivoltsRight);
-        void driveVelocity(int velLeft, int velRight);
-
-        void tarePosition();
-
-        void controlArcade();
-
-        float getLeftDriveVelocity();
-        float getRightDriveVelocity();
-        void setBrakeMode(pros::motor_brake_mode_e_t motorBrakeMode);
-
-        void driveDistance(float distance);
-        void driveDistance(float distance, float heading);
-        void driveDistance(float distance, float heading, float driveMaxVoltage, float headingMaxVoltage);
-        void driveDistance(float distance, float heading, float driveMaxVoltage, float headingMaxVoltage, float driveSettleError, float driveSettleTime, float driveTimeout);
-        void driveDistance(float distance, float heading, float driveMaxVoltage, float headingMaxVoltage, float driveSettleError, float driveSettleTime, float driveTimeout, float driveKp, float driveKi, float driveKd, float driveStarti, float headingKp, float headingKi, float headingKd, float headingStarti);
-
-        void turnHeading(float angle);
-        void turnHeading(float angle, float turnMaxVoltage);
-        void turnHeading(float angle, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout);
-        void turnHeading(float angle, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout, float turnKp, float turnKi, float turnKd, float turnStarti);
-
-        void leftPivot(float angle);
-        void leftPivot(float angle, float pivotMaxVoltage);
-        void leftPivot(float angle, float pivotMaxVoltage, float pivotSettleError, float pivotSettleTime, float pivotTimeout);
-        void leftPivot(float angle, float pivotMaxVoltage, float pivotSettleError, float pivotSettleTime, float pivotTimeout, float pivotKp, float pivotKi, float pivotKd, float pivotStarti);
-
-        void rightPivot(float angle);
-        void rightPivot(float angle, float pivotMaxVoltage);
-        void rightPivot(float angle, float pivotMaxVoltage, float pivotSettleError, float pivotSettleTime, float pivotTimeout);
-        void rightPivot(float angle, float pivotMaxVoltage, float pivotSettleError, float pivotSettleTime, float pivotTimeout, float pivotKp, float pivotKi, float pivotKd, float pivotStarti);
-
-        float getForwardTrackerPos();
-        float getSidewaysTrackerPos();
-        void positionTrack();
-        static int positionTrackTask();
-        pros::Task odomTask = pros::Task([](){});
-
-        void setHeading(float orientationDeg);
-        void setCoords(float xPos, float yPos, float orientationDeg);
-        float getXPos();
-        float getYPos();
-
-        void driveToPoint(float xPos, float yPos);
-        void driveToPoint(float xPos, float yPos, float driveMaxVoltage, float headingMaxVoltage);
-        void driveToPoint(float xPos, float yPos, float driveMaxVoltage, float headingMaxVoltage, float driveSettleError, float driveSettleTime, float driveTimeout);
-        void driveToPoint(float xPos, float yPos, float driveMaxVoltage, float headingMaxVoltage, float driveSettleError, float driveSettleTime, float driveTimeout, float driveKp, float driveKi, float driveKd, float driveStarti, float headingKp, float headingKi, float headingKd, float headingStarti);
-
-        void turnToPoint(float xPos, float yPos);
-        void turnToPoint(float xPos, float yPos, float extraAngleDeg);
-        void turnToPoint(float xPos, float yPos, float extraAngleDeg, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout);
-        void turnToPoint(float xPos, float yPos, float extraAngleDeg, float turnMaxVoltage, float turnSettleError, float turnSettleTime, float turnTimeout, float turnKp, float turnKi, float turnKd, float turnStarti);
+enum drive_setup {
+  ZERO_TRACKER_ODOM,
+  TANK_TWO_ROTATION
 };
 
-#endif // _GT_CHASSIS_H_
+class Drive
+{
+private:
+  float wheel_diameter;
+  float wheel_ratio;
+  float gyro_scale;
+  float drive_in_to_deg_ratio;
+  float ForwardTracker_center_distance;
+  float ForwardTracker_diameter;
+  float ForwardTracker_in_to_deg_ratio;
+  float SidewaysTracker_center_distance;
+  float SidewaysTracker_diameter;
+  float SidewaysTracker_in_to_deg_ratio;
+
+public: 
+  drive_setup drive_setup = ZERO_TRACKER_ODOM;
+  pros::MotorGroup DriveL;
+  pros::MotorGroup DriveR;
+  pros::Rotation ForwardTracker;
+  pros::Rotation SidewaysTracker;
+
+  float turn_max_voltage;
+  float turn_kp;
+  float turn_ki;
+  float turn_kd;
+  float turn_starti;
+
+  float turn_settle_error;
+  float turn_settle_time;
+  float turn_timeout;
+
+  float drive_max_voltage;
+  float drive_kp;
+  float drive_ki;
+  float drive_kd;
+  float drive_starti;
+
+  float drive_settle_error;
+  float drive_settle_time;
+  float drive_timeout;
+
+  float heading_max_voltage;
+  float heading_kp;
+  float heading_ki;
+  float heading_kd;
+  float heading_starti;
+
+  float swing_max_voltage;
+  float swing_kp;
+  float swing_ki;
+  float swing_kd;
+  float swing_starti;
+
+  float swing_settle_error;
+  float swing_settle_time;
+  float swing_timeout;
+  
+  Drive(
+    enum::drive_setup drive_setup,
+    std::vector<pros::Motor> driveLArr,
+    std::vector<pros::Motor> driveRArr,
+    float wheel_diameter,
+    float wheel_ratio,
+    float gyro_scale,
+    int ForwardTracker_port,
+    float ForwardTracker_diameter,
+    float ForwardTracker_center_distance,
+    int SidewaysTracker_port,
+    float SidewaysTracker_diameter,
+    float SidewaysTracker_center_distance
+  );
+
+  void drive_with_voltage(float leftVoltage, float rightVoltage);
+
+  float get_absolute_heading();
+
+  float get_left_position_in();
+  float get_right_position_in();
+
+  void stop(pros::MotorBrake mode);
+
+  void set_turn_constants(float turn_max_voltage, float turn_kp, float turn_ki, float turn_kd, float turn_starti); 
+  void set_drive_constants(float drive_max_voltage, float drive_kp, float drive_ki, float drive_kd, float drive_starti);
+  void set_heading_constants(float heading_max_voltage, float heading_kp, float heading_ki, float heading_kd, float heading_starti);
+  void set_swing_constants(float swing_max_voltage, float swing_kp, float swing_ki, float swing_kd, float swing_starti);
+
+  void set_turn_exit_conditions(float turn_settle_error, float turn_settle_time, float turn_timeout);
+  void set_drive_exit_conditions(float drive_settle_error, float drive_settle_time, float drive_timeout);
+  void set_swing_exit_conditions(float swing_settle_error, float swing_settle_time, float swing_timeout);
+
+  void turn_to_angle(float angle);
+  void turn_to_angle(float angle, float turn_max_voltage);
+  void turn_to_angle(float angle, float turn_max_voltage, float turn_settle_error, float turn_settle_time, float turn_timeout);
+  void turn_to_angle(float angle, float turn_max_voltage, float turn_settle_error, float turn_settle_time, float turn_timeout, float turn_kp, float turn_ki, float turn_kd, float turn_starti);
+
+  void drive_distance(float distance);
+  void drive_distance(float distance, float heading);
+  void drive_distance(float distance, float heading, float drive_max_voltage, float heading_max_voltage);
+  void drive_distance(float distance, float heading, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout);
+  void drive_distance(float distance, float heading, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti);
+
+  void left_swing_to_angle(float angle);
+  void left_swing_to_angle(float angle, float swing_max_voltage, float swing_settle_error, float swing_settle_time, float swing_timeout, float swing_kp, float swing_ki, float swing_kd, float swing_starti);
+  void right_swing_to_angle(float angle);
+  void right_swing_to_angle(float angle, float swing_max_voltage, float swing_settle_error, float swing_settle_time, float swing_timeout, float swing_kp, float swing_ki, float swing_kd, float swing_starti);
+  
+  Odom odom;
+  float get_ForwardTracker_position();
+  float get_SidewaysTracker_position();
+  void set_coordinates(float X_position, float Y_position, float orientation_deg);
+  void set_heading(float orientation_deg);
+  void position_track();
+  static int position_track_task();
+  pros::Task odom_task = pros::Task([](){});;
+  float get_X_position();
+  float get_Y_position();
+
+  void drive_to_point(float X_position, float Y_position);
+  void drive_to_point(float X_position, float Y_position, float drive_max_voltage, float heading_max_voltage);
+  void drive_to_point(float X_position, float Y_position, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout);
+  void drive_to_point(float X_position, float Y_position, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti);
+  
+  void turn_to_point(float X_position, float Y_position);
+  void turn_to_point(float X_position, float Y_position, float extra_angle_deg);
+  void turn_to_point(float X_position, float Y_position, float extra_angle_deg, float turn_max_voltage, float turn_settle_error, float turn_settle_time, float turn_timeout);
+  void turn_to_point(float X_position, float Y_position, float extra_angle_deg, float turn_max_voltage, float turn_settle_error, float turn_settle_time, float turn_timeout, float turn_kp, float turn_ki, float turn_kd, float turn_starti);
+
+  void control_arcade();
+  void control_tank();
+};

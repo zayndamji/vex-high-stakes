@@ -46,7 +46,7 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-	chassis.setCoords(0, 0, 0);
+	chassis.set_coordinates(0, 0, 0);
 }
 
 /**
@@ -64,7 +64,7 @@ void autonomous() {
  */
 void opcontrol() {
 	while (true) {
-		chassis.controlArcade();
+		chassis.control_arcade();
 		pros::delay(20);
 	}
 }
