@@ -75,10 +75,6 @@ class Chassis
         void setDriveExitConditions(float driveSettleError, float driveSettleTime, float driveTimeout);
         void setPivotExitConditions(float pivotSettleError, float pivotSettleTime, float pivotTimeout);
 
-        void imuLoadingDisplay(int iter);
-        bool imuCalibrate(bool runLoadingAnimation);
-        void initialize();
-        
         float getAbsoluteHeading();
         float getAbsolutePitch();
         float getLeftPositionIn();
@@ -88,7 +84,6 @@ class Chassis
         void driveVolt(float voltsLeft, float voltsRight);
         void driveMillivolt(float millivoltsLeft, float millivoltsRight);
         void driveVelocity(int velLeft, int velRight);
-        void driveWithDistanceSensor(float volts, int distance);
 
         void tarePosition();
 

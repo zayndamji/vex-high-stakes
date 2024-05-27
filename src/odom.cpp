@@ -10,7 +10,7 @@ void Odom::setPos(float xPos, float yPos, float orientationDeg, float forwardTra
     this->sideWaysTrackerPos = sideWaysTrackerPos;
     this->xPos = xPos;
     this->yPos = yPos;
-    this->orientationDeg;
+    this->orientationDeg = orientationDeg;
 }
 
 void Odom::updatePos(float forwardTrackerPos, float sideWaysTrackerPos, float orientationDeg){

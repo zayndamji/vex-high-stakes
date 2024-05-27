@@ -81,10 +81,6 @@ void Chassis::setPivotExitConditions(float pivotSettleError, float pivotSettleTi
     this->pivotTimeout = pivotTimeout;
 }
 
-void Chassis::initialize(){
-    imuCalibrate(true);
-}
-
 float Chassis::getAbsoluteHeading(){
     return(reduce0to360(inertial.get_heading()*360.0/gyroScale));
 }
