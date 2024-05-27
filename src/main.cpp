@@ -1,7 +1,5 @@
 #include "main.h"
 
-Stopwatch taskWatch { "Initialize Period" };
-
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -16,7 +14,6 @@ void initialize() { }
  * the robot is enabled, this task will exit.
  */
 void disabled() {
-	taskWatch.setName("Disabled Period");
 }
 
 /**
@@ -29,7 +26,6 @@ void disabled() {
  * starts.
  */
 void competition_initialize() {
-	taskWatch.setName("Competition Initialize Period");
 }
 
 /**
@@ -44,7 +40,6 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-	taskWatch.setName("Autonomous Period");
 }
 
 /**
@@ -61,7 +56,6 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	taskWatch.setName("Driver Period");
 	while (true) {
 		chassis.controlArcade();
 		pros::delay(20);
