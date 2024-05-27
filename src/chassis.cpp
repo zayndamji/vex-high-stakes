@@ -85,10 +85,6 @@ float Chassis::getAbsoluteHeading(){
     return(reduce0to360(inertial.get_heading()*360.0/gyroScale));
 }
 
-float Chassis::getAbsolutePitch(){
-    return(inertial.get_roll());
-}
-
 float Chassis::getLeftPositionIn(){
     return(driveL.get_position_all()[0]*driveInchesToDegRatio);
 }

@@ -76,7 +76,6 @@ class Chassis
         void setPivotExitConditions(float pivotSettleError, float pivotSettleTime, float pivotTimeout);
 
         float getAbsoluteHeading();
-        float getAbsolutePitch();
         float getLeftPositionIn();
         float getRightPositionIn();
         
