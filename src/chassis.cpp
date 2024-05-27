@@ -145,32 +145,13 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e_t motorBrakeMode){
 }
 
 void Chassis::controlArcade(){
-    float leftStickFB = deadzone(controller.get_analog(ANALOG_LEFT_Y) * 100.0/127.0, threshold);
-    float leftStickLR = deadzone(controller.get_analog(ANALOG_LEFT_X) * 100.0/127.0, threshold);
+    float throttle = deadzone(controller.get_analog(ANALOG_LEFT_Y) * 100.0/127.0, threshold);
+    float turn = deadzone(controller.get_analog(ANALOG_RIGHT_X) * 100.0/127.0, threshold);
 
-    float leftSpeed = leftStickFB + leftStickLR;
-    float rightSpeed = leftStickFB - leftStickLR;
-
-    // float rightDrvVel = getRightDriveVelocity();
-    // float leftDrvVel = getLeftDriveVelocity();
+    float leftSpeed = throttle+turn;
+    float rightSpeed = throttle-turn;
 
     driveMillivolt(toMiliVolt(leftSpeed),toMiliVolt(rightSpeed));
-
-    // bool isDrive = leftDrvVel != leftSpeed != rightDrvVel != rightSpeed != 0;
-
-    // if (isDrive) {
-    //     driveMillivolt(toMiliVolt(leftSpeed),toMiliVolt(rightSpeed));
-    // }
-
-    // if (fabs(leftDrvVel) + fabs(rightDrvVel) <= 5 
-    //             && (leftStickFB + leftStickLR) == 0) {
-    //     setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-    //     driveVelocity(0,0);
-    // }
-    //  else if (fabs(leftStickLR) > 0 
-    //             || fabs(leftStickFB) > 0) {
-    //     setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-    // }
 }
 
 void Chassis::driveDistance(float distance){
