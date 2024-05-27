@@ -46,7 +46,6 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-	chassis.set_coordinates(0, 0, 0);
 }
 
 /**
@@ -63,8 +62,10 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	chassis.set_coordinates(0, 0, 0);
 	while (true) {
 		chassis.control_arcade();
+		printf("%lf, %lf, %lf\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
 		pros::delay(20);
 	}
 }
