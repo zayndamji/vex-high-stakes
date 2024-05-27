@@ -6,7 +6,13 @@
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
-void initialize() { }
+void initialize() {
+	inertial.reset();
+	while (inertial.is_calibrating()) {
+		pros::delay(20);
+	}
+	printf("Inertial calibrated.\n");
+}
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -40,6 +46,7 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
+	chassis.setCoords(0, 0, 0);
 }
 
 /**

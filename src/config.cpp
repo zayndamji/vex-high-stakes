@@ -10,9 +10,20 @@ pros::Motor rightMotorF(4, pros::v5::MotorGears::blue, pros::v5::MotorUnits::deg
 pros::Motor rightMotorM(5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor rightMotorB(6, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::IMU inertial(3);
+pros::IMU inertial(7);
 
-Chassis chassis(NO_TRACKER_YES_ODOM, {leftMotorF, leftMotorM, leftMotorB}, {rightMotorF, rightMotorM, rightMotorB}, 3.2, 0.6, 360, 6, 0, 0, 0);
+Chassis chassis(
+  NO_TRACKER_YES_ODOM,
+  {leftMotorF, leftMotorM, leftMotorB},
+  {rightMotorF, rightMotorM, rightMotorB},
+  3.2,
+  0.6,
+  360,
+  6,
+  0,
+  0,
+  0
+);
 
 void setDefaultConstants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
