@@ -22,10 +22,10 @@ Drive chassis(
   (36.0/48.0),
   360,
   16,
-  2.75,
+  2.87,
   -1.25, // 4.125 inches from left side of drivetrain
-  4,
-  2.75,
+  6,
+  2.87,
   6.75 // 0.75 inches from back of drivetrain
 );
 
