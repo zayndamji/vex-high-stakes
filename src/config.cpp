@@ -2,29 +2,31 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(-2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-3, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-17, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-10, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(4, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorB(6, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorB(1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::IMU inertial(7);
+pros::IMU inertial(3);
 
+// chassis is 14 inches long, 10.75 inches wide
+// front of chassis is metal c-channel
 Drive chassis(
   drive_types::TANK_TWO_ROTATION,
   {leftMotorF, leftMotorM, leftMotorB},
   {rightMotorF, rightMotorM, rightMotorB},
-  3.2,
-  0.6,
+  3.25,
+  (36.0/48.0),
   360,
-  9,
-  6,
-  0,
-  10,
-  0,
-  0
+  16,
+  2.75,
+  -1.25, // 4.125 inches from left side of drivetrain
+  4,
+  2.75,
+  6.75 // 0.75 inches from back of drivetrain
 );
 
 void setDefaultConstants(){
