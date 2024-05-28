@@ -20,10 +20,10 @@ Drive::Drive(
   drive_in_to_deg_ratio(wheel_ratio/360.0*M_PI*wheel_diameter),
   ForwardTracker_center_distance(ForwardTracker_center_distance),
   ForwardTracker_diameter(ForwardTracker_diameter),
-  ForwardTracker_in_to_deg_ratio(M_PI*ForwardTracker_diameter/360.0),
+  ForwardTracker_in_to_deg_ratio(M_PI*ForwardTracker_diameter/360.0/100.0),
   SidewaysTracker_center_distance(SidewaysTracker_center_distance),
   SidewaysTracker_diameter(SidewaysTracker_diameter),
-  SidewaysTracker_in_to_deg_ratio(M_PI*SidewaysTracker_diameter/360.0),
+  SidewaysTracker_in_to_deg_ratio(M_PI*SidewaysTracker_diameter/360.0/100.0),
   drive_setup(drive_setup),
   ForwardTracker(ForwardTracker_port),
   SidewaysTracker(SidewaysTracker_port),
@@ -37,7 +37,7 @@ Drive::Drive(
     odom.setPhysicalDist(ForwardTracker_center_distance, SidewaysTracker_center_distance);
   }
 
-  for (int i = 1; i < DriveL.size(); i++) {
+  for (int i = 1; i < driveLArr.size(); i++) {
     DriveL.append(driveLArr.at(i));
   }
   for (int i = 1; i < driveRArr.size(); i++) {
@@ -363,7 +363,7 @@ float Drive::get_ForwardTracker_position(){
   if (drive_setup==ZERO_TRACKER_ODOM){
     return(get_right_position_in());
   } else {
-    return(ForwardTracker.get_position()*ForwardTracker_in_to_deg_ratio);
+    return(-ForwardTracker.get_position()*ForwardTracker_in_to_deg_ratio);
   }
 }
 
