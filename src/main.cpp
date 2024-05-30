@@ -8,6 +8,17 @@
  */
 void initialize() {
 	inertial.reset();
+
+	pros::lcd::initialize();
+	while (!pros::lcd::is_initialized()) {
+		pros::delay(20);
+	}
+
+	pros::lcd::print(0, "Inertial: ... deg   ");
+	pros::lcd::print(1, "X: ... in, Y: ... in   ");
+	pros::lcd::print(2, "Forward rotation sensor: %.2lf deg, %.2lf in   ", chassis.ForwardTracker.get_position(), chassis.get_ForwardTracker_position());
+	pros::lcd::print(3, "Sideways rotation sensor: %.2lf deg, %.2lf in   ", chassis.SidewaysTracker.get_position(), chassis.get_SidewaysTracker_position());
+
 	while (inertial.is_calibrating()) {
 		pros::delay(20);
 	}
@@ -66,7 +77,10 @@ void opcontrol() {
 	
 	while (true) {
 		chassis.control_arcade();
-		printf("%lf, %lf, %lf, %lf, %lf\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position());
+		pros::lcd::print(0, "Inertial: %.2lf deg   ", chassis.get_absolute_heading());
+		pros::lcd::print(1, "X: %.2lf in, Y: %.2lf in   ", chassis.get_X_position(), chassis.get_Y_position());
+		pros::lcd::print(2, "Forward rotation sensor: %.2lf deg, %.2lf in   ", chassis.ForwardTracker.get_position(), chassis.get_ForwardTracker_position());
+		pros::lcd::print(3, "Sideways rotation sensor: %.2lf deg, %.2lf in   ", chassis.SidewaysTracker.get_position(), chassis.get_SidewaysTracker_position());
 		pros::delay(20);
 	}
 }
