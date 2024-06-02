@@ -12,8 +12,12 @@ pros::Motor rightMotorB(1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::deg
 
 pros::IMU inertial(3);
 
-// chassis is 14 inches long, 10.75 inches wide
-// front of chassis is metal c-channel
+/*
+  width of drivetrain: 10.75 in 
+  drivetrain wheel to vertical odom (center to center): 2.28125 in (2 and 9/32 in)
+  length of drivetrain: 14 in
+  end of drivetrain to horizontal: 1.5 in 
+*/
 Drive chassis(
   drive_types::TANK_TWO_ROTATION,
   {leftMotorF, leftMotorM, leftMotorB},
@@ -23,10 +27,10 @@ Drive chassis(
   360,
   16,
   2.757,
-  -1.25, // 4.125 inches from left side of drivetrain
+  -3.09375,
   6,
   2.757,
-  6.75 // 0.75 inches from back of drivetrain
+  5.5
 );
 
 void setDefaultConstants(){
@@ -42,8 +46,8 @@ void setDefaultConstants(){
 
 void setDefaultOdomConstants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
-  chassis.set_drive_constants(8, 1.5, 0, 10, 0);
-  chassis.set_heading_constants(6, .4, 0, 1, 0);
+  chassis.set_drive_constants(5, 1.5, 0, 10, 0);
+  chassis.set_heading_constants(7, .6, 0, 1, 0);
   chassis.set_turn_constants(8, .2, .03, .5, 15);
 
   // Each exit condition set is in the form (settle_error, settle_time, timeout).

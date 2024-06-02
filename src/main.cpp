@@ -50,6 +50,8 @@ void competition_initialize() {
 void autonomous() {
 	setDefaultOdomConstants();
 	chassis.drive_to_point(0, 72);
+	pros::delay(400);
+	chassis.stop(pros::MotorBrake::coast);
 	while(true) {
 		printf("%lf, %lf, %lf, %lf, %lf\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position());
 		pros::delay(100);
