@@ -26,15 +26,12 @@ void Odom::updatePos(float forwardTrackerPos, float sideWaysTrackerPos, float or
     float localXPos;
     float localYPos;
 
-    if (orientationDeg == 0){
+    if (orientationDeltaRad == 0){
         localXPos = sidewaysDelta;
         localYPos = forwardDelta;
-    } else if (orientationDeltaRad != 0) {
+    } else {
         localXPos = (2*sin(orientationDeltaRad))*((sidewaysDelta/orientationDeltaRad)+sidewaysTrackerCenterDist);
         localYPos = (2*sin(orientationDeltaRad))*((forwardDelta/orientationDeltaRad)+forwardTrackerCenterDist);
-    } else {
-        localXPos = 0;
-        localYPos = 0;
     }
 
     float localPolarAngle;
