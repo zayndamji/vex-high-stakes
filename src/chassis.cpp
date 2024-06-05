@@ -363,7 +363,7 @@ float Drive::get_ForwardTracker_position(){
   if (drive_setup==ZERO_TRACKER_ODOM){
     return(get_right_position_in());
   } else {
-    return(-ForwardTracker.get_position()*ForwardTracker_in_to_deg_ratio);
+    return(ForwardTracker.get_position()*ForwardTracker_in_to_deg_ratio);
   }
 }
 
@@ -388,7 +388,7 @@ float Drive::get_SidewaysTracker_position(){
 void Drive::position_track(){
   while(1){
     odom.updatePos(get_ForwardTracker_position(), get_SidewaysTracker_position(), get_absolute_heading());
-    pros::Task::delay(5);
+    pros::Task::delay(10);
   }
 }
 
