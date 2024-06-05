@@ -52,10 +52,14 @@ void autonomous() {
 	chassis.drive_to_point(0, 72);
 	pros::delay(400);
 	chassis.stop(pros::MotorBrake::coast);
-	while(true) {
-		printf("%lf, %lf, %lf, %lf, %lf\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position());
+	// while(true) {
+		printf("%lf, %lf, %lf, %lf, %lf, %d, %d\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position(), chassis.ForwardTracker.get_position(), chassis.SidewaysTracker.get_position());
 		pros::delay(100);
-	}
+	// }
+
+	// chassis.drive_to_point(0, 0);
+	pros::delay(400);
+	chassis.stop(pros::MotorBrake::coast);
 }
 
 /**
@@ -74,7 +78,7 @@ void autonomous() {
 void opcontrol() {
 	while (true) {
 		chassis.control_arcade();
-		printf("%lf, %lf, %lf, %lf, %lf\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position());
-		pros::delay(20);
+		printf("%lf, %lf, %lf, %lf, %lf, %d, %d\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position(), chassis.ForwardTracker.get_position(), chassis.SidewaysTracker.get_position());
+		pros::delay(100);
 	}
 }
