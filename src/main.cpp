@@ -48,6 +48,9 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
+	inertial.set_data_rate(5);
+	chassis.SidewaysTracker.set_data_rate(5);
+	chassis.ForwardTracker.set_data_rate(5);
 	setDefaultOdomConstants();
 	chassis.drive_to_point(0, 72);
 	pros::delay(400);
