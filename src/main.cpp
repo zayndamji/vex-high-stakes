@@ -1,4 +1,6 @@
 #include "main.h"
+#include "config.h"
+#include "lemlib/api.hpp"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -7,13 +9,25 @@
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	inertial.reset();
-	while (inertial.is_calibrating()) {
-		pros::delay(20);
-	}
-	printf("Inertial calibrated.\n");
+	pros::lcd::initialize(); // initialize brain screen
+	chassis.calibrate(); // calibrate sensors
 
-	chassis.set_coordinates(0, 0, 0);
+	inertial.set_data_rate(5);
+	verticalEncoder.set_data_rate(5);
+	horizontalEncoder.set_data_rate(5);
+
+	// print position to brain screen
+	pros::Task screen_task([&]() {
+			while (true) {
+				// print robot location to the brain screen
+				pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
+				pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
+				pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+
+				// delay to save resources
+				pros::delay(20);
+			}
+	});
 }
 
 /**
@@ -21,8 +35,7 @@ void initialize() {
  * the VEX Competition Switch, following either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
  */
-void disabled() {
-}
+void disabled() {}
 
 /**
  * Runs after initialize(), and before autonomous when connected to the Field
@@ -33,8 +46,7 @@ void disabled() {
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {
-}
+void competition_initialize() {}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -48,21 +60,14 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-	inertial.set_data_rate(5);
-	chassis.SidewaysTracker.set_data_rate(5);
-	chassis.ForwardTracker.set_data_rate(5);
-	setDefaultOdomConstants();
-	chassis.drive_to_point(0, 72);
-	pros::delay(400);
-	chassis.stop(pros::MotorBrake::coast);
-	// while(true) {
-		printf("%lf, %lf, %lf, %lf, %lf, %d, %d\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position(), chassis.ForwardTracker.get_position(), chassis.SidewaysTracker.get_position());
-		pros::delay(100);
+	chassis.moveToPoint(0, 72, 10000);
+	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
+	// int i = 0;
+	// while (true) {
+	// 	printf("%d,%lf,%d,%d\n", i, inertial.get_heading(), verticalEncoder.get_position(), horizontalEncoder.get_position());
+	// 	pros::delay(5);
+	// 	i+=5;
 	// }
-
-	// chassis.drive_to_point(0, 0);
-	pros::delay(400);
-	chassis.stop(pros::MotorBrake::coast);
 }
 
 /**
@@ -80,8 +85,11 @@ void autonomous() {
  */
 void opcontrol() {
 	while (true) {
-		chassis.control_arcade();
-		printf("%lf, %lf, %lf, %lf, %lf, %d, %d\n", chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading(), chassis.get_ForwardTracker_position(), chassis.get_SidewaysTracker_position(), chassis.ForwardTracker.get_position(), chassis.SidewaysTracker.get_position());
-		pros::delay(100);
+		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+		int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+
+		chassis.arcade(leftY, rightX);
+
+		pros::delay(25);
 	}
 }

@@ -34,19 +34,13 @@
  */
 #define PROS_USE_LITERALS
 
-#include "pros/apix.h"
-#include "util.h"
-#include "PID.h"
-#include "odom.h"
-#include "chassis.h"
-#include "config.h"
-#include "autons.h"
-#include "stopwatch.h"
+#include "api.h"
 
 /**
  * You should add more #includes here
  */
 //#include "okapi/api.hpp"
+#include "config.h"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do

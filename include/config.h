@@ -1,12 +1,7 @@
-/**
- * \file config.h
- */
-
-#ifndef _GT_CONFIG_H_
-#define _GT_CONFIG_H_
+#pragma once
 
 #include "main.h"
-#include "chassis.h"
+#include "lemlib/api.hpp"
 
 extern pros::Controller controller;
 
@@ -18,10 +13,12 @@ extern pros::Motor rightMotorF;
 extern pros::Motor rightMotorM;
 extern pros::Motor rightMotorB;
 
+extern pros::MotorGroup leftMotorGroup;
+extern pros::MotorGroup rightMotorGroup;
+
 extern pros::IMU inertial;
 
-extern Drive chassis;
-void setDefaultConstants();
-void setDefaultOdomConstants();
+extern pros::Rotation horizontalEncoder;
+extern pros::Rotation verticalEncoder;
 
-#endif // _GT_CONFIG_H_
+extern lemlib::Chassis chassis;
