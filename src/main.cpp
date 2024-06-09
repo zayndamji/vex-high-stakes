@@ -63,7 +63,16 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	chassis.moveToPoint(0, 72, 10000);
+	chassis.setPose(0, 0, 0);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+	chassis.moveToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
 	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
 	// int i = 0;
 	// while (true) {
