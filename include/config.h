@@ -25,3 +25,6 @@ extern lemlib::Chassis chassis;
 
 extern pros::GPS leftGPS;
 extern pros::GPS rightGPS;
+
+double metersToInches(double m);
+double inchesToMeters(double in);

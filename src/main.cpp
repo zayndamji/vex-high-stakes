@@ -4,8 +4,12 @@
 
 Stopwatch stopwatch { "general" };
 
-double metersToInches(double in) {
-	return in * 39.37;
+double metersToInches(double m) {
+	return m * 40.3587;
+}
+
+double inchesToMeters(double in) {
+	return in * 0.02478;
 }
 
 /**

@@ -77,5 +77,5 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
                         sensors // odometry sensors
 );
 
-pros::GPS leftGPS(8);
-pros::GPS rightGPS(14);
+pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
+pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
