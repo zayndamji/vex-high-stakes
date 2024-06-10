@@ -76,3 +76,6 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
                         angularController, // angular PID settings
                         sensors // odometry sensors
 );
+
+pros::GPS leftGPS(8);
+pros::GPS rightGPS(14);

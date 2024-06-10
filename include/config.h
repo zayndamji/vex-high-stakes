@@ -22,3 +22,6 @@ extern pros::Rotation horizontalEncoder;
 extern pros::Rotation verticalEncoder;
 
 extern lemlib::Chassis chassis;
+
+extern pros::GPS leftGPS;
+extern pros::GPS rightGPS;
