@@ -77,14 +77,26 @@ void competition_initialize() {}
 void autonomous() {
 	chassis.setPose(0, 0, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-	chassis.moveToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+
+	// chassis.moveToPoint(-12, 48, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-24, 72, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-56, 84, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-82, 72, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-96, 48, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-82, 12, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(-54, 0, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
+	// chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 70, .minSpeed = 5, .earlyExitRange = 0.5});
+	// chassis.turnToHeading(0, 100000, {.maxSpeed = 70, .minSpeed = 5, .earlyExitRange = 1});
+
+	// chassis.moveToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	// chassis.turnToHeading(90, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	// chassis.moveToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	// chassis.turnToHeading(180, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	// chassis.moveToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	// chassis.turnToHeading(270, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	// chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
+	// chassis.turnToHeading(0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+
 	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
 	// int i = 0;
 	// while (true) {
