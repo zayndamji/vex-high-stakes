@@ -28,20 +28,20 @@ void initialize() {
 
 	// print position to brain screen
 	pros::Task screen_task([&]() {
-			while (true) {
-				lemlib::Pose odomPos = chassis.getPose();
-				pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-				pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+		while (true) {
+			lemlib::Pose odomPos = chassis.getPose();
+			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
 
-				// print robot location to the brain screen
-				pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
-				pros::lcd::print(1, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
-				pros::lcd::print(2, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
-				pros::lcd::print(8, "Program Time: %.3f sec", (stopwatch.get() / 1000.0)); // time
+			// print robot location to the brain screen
+			pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
+			pros::lcd::print(1, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
+			pros::lcd::print(2, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
+			pros::lcd::print(8, "Program Time: %.3f sec", (stopwatch.get() / 1000.0)); // time
 
-				// delay to save resources
-				pros::delay(20);
-			}
+			// delay to save resources
+			pros::delay(20);
+		}
 	});
 }
 
