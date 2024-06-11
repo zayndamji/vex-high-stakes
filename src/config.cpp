@@ -19,7 +19,7 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               10.75, // left to right wheel (center of wheel)
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
                               450, // drivetrain rpm is 450
-                              0 // horizontal drift is 2
+                              2 // horizontal drift is 2
 );
 
 pros::IMU inertial(3);
@@ -62,7 +62,7 @@ lemlib::ControllerSettings lateralController(9.5, // proportional gain (kP)
 // all the above numbers are fake except for the last one
 lemlib::ControllerSettings angularController(3.7, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              35, // derivative gain (kD)
+                                              42, // derivative gain (kD)
                                               0, // anti windup
                                               0, // small error range, in degrees
                                               0, // small error range timeout, in milliseconds
