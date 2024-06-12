@@ -5,11 +5,36 @@
 Stopwatch stopwatch { "general" };
 
 double metersToInches(double m) {
-	return m * 40.3587;
+	return m * 39.3701;
 }
 
 double inchesToMeters(double in) {
-	return in * 0.02478;
+	return in / 39.37;
+}
+
+double average(double num1, double num2) {
+	return (num1 + num2) / 2.0;
+}
+
+void resetUsingGPS() {
+	bool leftGPSValid = leftGPS.get_error() < 0.011;
+	bool rightGPSValid = rightGPS.get_error() < 0.011;
+
+	if (leftGPSValid && !rightGPSValid) {
+		pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+		chassis.setPose(metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), inertial.get_heading());
+	}
+
+	if (rightGPSValid && !leftGPSValid) {
+		pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+		chassis.setPose(metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), inertial.get_heading());
+	}
+
+	if (leftGPSValid && rightGPSValid) {
+		pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+		pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+		chassis.setPose(metersToInches(average(leftGPSData.x, rightGPSData.x)), metersToInches(average(leftGPSData.y, rightGPSData.y)), inertial.get_heading());
+	}
 }
 
 /**
@@ -37,12 +62,42 @@ void initialize() {
 			pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
 			pros::lcd::print(1, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
 			pros::lcd::print(2, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
-			pros::lcd::print(8, "Program Time: %.3f sec", (stopwatch.get() / 1000.0)); // time
+			pros::lcd::print(3, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
+			pros::lcd::print(8, "Program Time: %.3f sec  ", (stopwatch.get() / 1000.0)); // time
 
 			// delay to save resources
-			pros::delay(20);
+			pros::delay(40);
 		}
 	});
+
+	// pros::Task gps_task([&]() {
+	// 	while (inertial.is_calibrating()) {
+	// 		pros::delay(100);
+	// 	}
+
+	// 	while (true) {
+	// 		bool leftGPSValid = leftGPS.get_error() < 0.011;
+	// 		bool rightGPSValid = rightGPS.get_error() < 0.011;
+
+	// 		if (leftGPSValid && !rightGPSValid) {
+	// 			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+	// 			chassis.setPose(metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), inertial.get_heading());
+	// 		}
+
+	// 		if (rightGPSValid && !leftGPSValid) {
+	// 			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+	// 			chassis.setPose(metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), inertial.get_heading());
+	// 		}
+
+	// 		if (leftGPSValid && rightGPSValid) {
+	// 			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+	// 			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+	// 			chassis.setPose(metersToInches(average(leftGPSData.x, rightGPSData.x)), metersToInches(average(leftGPSData.y, rightGPSData.y)), inertial.get_heading());
+	// 		}
+
+	// 		pros::delay(50);
+	// 	}
+	// });
 }
 
 /**
@@ -63,6 +118,11 @@ void disabled() {}
  */
 void competition_initialize() {}
 
+void moveTo(double x, double y, int timeout) {
+	chassis.moveToPoint(x, y, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5}, false);
+	resetUsingGPS();
+}
+
 /**
  * Runs the user autonomous code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -75,8 +135,37 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	chassis.setPose(0, 0, 0);
+	inertial.set_heading(90);
+	chassis.setPose(-40, -54, 90);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	while (true) {
+		moveTo(25.79, -32.702, 5000);
+		moveTo(47.08, 0.752, 5000);
+		moveTo(31.32, 40.842, 5000);
+		moveTo(-22.594, 40.566, 5000);
+		moveTo(-42.501, 18.447, 5000);
+		moveTo(-47.201, -12.796, 5000);
+		moveTo(-26.465, -45.144, 5000);
+
+
+		// moveTo(0, -48);
+		// moveTo(24, -30);
+		// moveTo(40, 0);
+		// moveTo(24, 30);
+		// moveTo(0, 48);
+		// moveTo(-24, 30);
+		// moveTo(-40, 0);
+		// moveTo(-24, -30);
+
+		// chassis.moveToPoint(24, -36, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(48, 0, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(24, 36, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(0, 48, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(-36, 24, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(-44, 0, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+		// chassis.moveToPoint(-36, -40, 100000, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1.5});
+	}
 
 	// chassis.moveToPoint(-12, 48, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
 	// chassis.moveToPoint(-24, 72, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5});
