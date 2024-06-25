@@ -1,6 +1,7 @@
 #include "main.h"
 #include "config.h"
 #include "lemlib/api.hpp"
+#include "pros/rtos.hpp"
 
 Stopwatch stopwatch { "general" };
 
@@ -166,9 +167,30 @@ void autonFullFieldTest() {
  * from where it left off.
  */
 void autonomous() {
-	inertial.set_heading(90);
-	chassis.setPose(-40, -54, 90);
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+	inertial.set_heading(180);
+	chassis.setPose(-60, 12, 180);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+
+	chassis.moveToPoint(-60, 0, 1000, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToHeading(270, 1000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 3}, false);
+	chassis.tank(70, 70, true);
+	pros::delay(500);
+
+	// chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPoint(-30, 20, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPoint(-28, 54, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPoint(-16, 16, 1000, {.maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
+
+	chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// pros::delay(1000);
+	chassis.moveToPose(-30, 20, 210, 1000, {.forwards = false, .lead = 0.45, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// pros::delay(1000);
+	chassis.moveToPose(-28, 54, 180, 1000, {.forwards = false, .lead = 0.45, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// pros::delay(1000);
+	chassis.moveToPose(-6, 6, 135, 1000, {.lead = 0.45, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
 
 	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
 	// int i = 0;
