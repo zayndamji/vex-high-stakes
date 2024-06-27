@@ -124,6 +124,11 @@ void moveTo(double x, double y, int timeout) {
 	resetUsingGPS();
 }
 
+void moveToPose(double x, double y, double theta, int timeout) {
+	chassis.moveToPose(x, y, theta, 100000, {.lead = 0.15, .maxSpeed = 127, .minSpeed = 70, .earlyExitRange = 1}, false);
+	resetUsingGPS();
+}
+
 void autonSquareTest() {
 	inertial.set_heading(0);
 	chassis.setPose(0, 0, 0);
@@ -145,13 +150,21 @@ void autonFullFieldTest() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	while (true) {
-		moveTo(25.79, -32.702, 5000);
-		moveTo(47.08, 0.752, 5000);
-		moveTo(31.32, 40.842, 5000);
-		moveTo(-22.594, 40.566, 5000);
-		moveTo(-42.501, 18.447, 5000);
-		moveTo(-47.201, -12.796, 5000);
-		moveTo(-26.465, -45.144, 5000);
+		moveToPose(0, -48, 90, 5000);
+		moveToPose(36, -24, 45, 5000);
+		moveToPose(48, 0, 0, 5000);
+		moveToPose(36, 24, 315, 5000);
+		moveToPose(0, 48, 285, 5000);
+		moveToPose(-36, 24, 235, 5000);
+		moveToPose(-48, 0, 195, 5000);
+		moveToPose(-36, -24, 135, 5000);
+		// moveTo(25.79, -32.702, 5000);
+		// moveTo(47.08, 0.752, 5000);
+		// moveTo(31.32, 40.842, 5000);
+		// moveTo(-22.594, 40.566, 5000);
+		// moveTo(-42.501, 18.447, 5000);
+		// moveTo(-47.201, -12.796, 5000);
+		// moveTo(-26.465, -45.144, 5000);
 	}
 }
 
@@ -167,14 +180,16 @@ void autonFullFieldTest() {
  * from where it left off.
  */
 void autonomous() {
-	inertial.set_heading(180);
-	chassis.setPose(-60, 12, 180);
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	autonFullFieldTest();
+	
+	// inertial.set_heading(180);
+	// chassis.setPose(-60, 12, 180);
+	// chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-	chassis.moveToPoint(-60, 0, 1000, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.turnToHeading(270, 1000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 3}, false);
-	chassis.tank(70, 70, true);
-	pros::delay(500);
+	// chassis.moveToPoint(-60, 0, 1000, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false);
+	// chassis.turnToHeading(270, 1000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 3}, false);
+	// chassis.tank(70, 70, true);
+	// pros::delay(500);
 
 	// chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
 	// // pros::delay(1000);
@@ -184,13 +199,13 @@ void autonomous() {
 	// // pros::delay(1000);
 	// chassis.moveToPoint(-16, 16, 1000, {.maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
 
-	chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// pros::delay(1000);
-	chassis.moveToPose(-30, 20, 210, 1000, {.forwards = false, .lead = 0.45, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// pros::delay(1000);
-	chassis.moveToPose(-28, 54, 180, 1000, {.forwards = false, .lead = 0.45, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// pros::delay(1000);
-	chassis.moveToPose(-6, 6, 135, 1000, {.lead = 0.45, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
+	// chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPose(-30, 20, 210, 1000, {.forwards = false, .lead = 0.35, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPose(-28, 54, 180, 1000, {.forwards = false, .lead = 0.35, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
+	// // pros::delay(1000);
+	// chassis.moveToPose(-6, 6, 135, 1000, {.lead = 0.35, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
 
 	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
 	// int i = 0;
