@@ -168,6 +168,25 @@ void autonFullFieldTest() {
 	}
 }
 
+void autonR1() {
+	inertial.set_heading(90);
+	chassis.setPose(-50, 24, 90);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	chassis.moveToPose(-28, 24, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	pros::delay(200);
+	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-24, 48, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-12, 52, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-12, 52, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, false);
+	pros::delay(200);
+	chassis.moveToPose(-24, 48, 100, 100000, {.forwards = false, .lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-12, 44, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, false);
+	pros::delay(200);
+	chassis.turnToHeading(250, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-48, 12, 180, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+}
+
 /**
  * Runs the user autonomous code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -180,7 +199,8 @@ void autonFullFieldTest() {
  * from where it left off.
  */
 void autonomous() {
-	autonFullFieldTest();
+	autonR1();
+	// autonFullFieldTest();
 	
 	// inertial.set_heading(180);
 	// chassis.setPose(-60, 12, 180);
