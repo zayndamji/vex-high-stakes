@@ -3,20 +3,20 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Motor leftMotorF(-17, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(-20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-10, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorB(1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(10, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorB(20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
 pros::MotorGroup rightMotorGroup {{ rightMotorF.get_port(), rightMotorM.get_port(), rightMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
 
 lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               &rightMotorGroup, // right motor group
-                              10.75, // left to right wheel (center of wheel)
+                              13, // left to right wheel (center of wheel)
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
                               450, // drivetrain rpm is 450
                               2 // horizontal drift is 2
@@ -79,3 +79,5 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 
 pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
 pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
+
+pros::Motor intake(14, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);

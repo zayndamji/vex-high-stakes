@@ -26,5 +26,7 @@ extern lemlib::Chassis chassis;
 extern pros::GPS leftGPS;
 extern pros::GPS rightGPS;
 
+extern pros::Motor intake;
+
 double metersToInches(double m);
 double inchesToMeters(double in);
