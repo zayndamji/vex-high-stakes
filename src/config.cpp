@@ -81,3 +81,23 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
 
 pros::Motor intake(14, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+
+int intakeDirection = 0;
+void toggle_intake(bool forwards) {
+  // press R1 to toggle intake forward
+	if (forwards && intakeDirection != 1) {
+    intake.move_velocity(550);
+		intakeDirection = 1;
+		return;
+	}
+
+  // press L1 to toggle intake reverse
+	if (!forwards && intakeDirection != -1) {
+		intake.move_velocity(-550);
+		intakeDirection = -1;
+		return;
+	}
+
+	intake.move(0);
+	intakeDirection = 0;
+}

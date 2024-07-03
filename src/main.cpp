@@ -1,7 +1,6 @@
 #include "main.h"
 #include "config.h"
 #include "lemlib/api.hpp"
-#include "pros/rtos.hpp"
 
 Stopwatch stopwatch { "general" };
 
@@ -171,21 +170,15 @@ void autonFullFieldTest() {
 
 void autonR1() {
 	inertial.set_heading(90);
-	chassis.setPose(-50, 24, 90);
+	chassis.setPose(-50, 24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	chassis.moveToPose(-28, 24, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	pros::delay(200);
-	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-28, 24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	pros::delay(1000);
+	chassis.waitUntilDone();
+	chassis.turnToPoint(-24, 48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	toggle_intake(true);
 	chassis.moveToPose(-24, 48, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.turnToPoint(-12, 52, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.moveToPoint(-12, 52, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, false);
-	pros::delay(200);
-	chassis.moveToPose(-24, 48, 100, 100000, {.forwards = false, .lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.moveToPoint(-12, 44, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, false);
-	pros::delay(200);
-	chassis.turnToHeading(250, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.moveToPose(-48, 12, 180, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 }
 
 /**
@@ -252,6 +245,12 @@ void autonomous() {
  */
 void opcontrol() {
 	while (true) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+			toggle_intake(true);
+		} else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+			toggle_intake(false);
+		}
+
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 		int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
