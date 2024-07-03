@@ -134,14 +134,14 @@ void autonSquareTest() {
 	chassis.setPose(0, 0, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	chassis.moveToPoint(0, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToHeading(90, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(12, 12, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToHeading(180, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(12, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToHeading(270, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
-	chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 0.5});
-	chassis.turnToHeading(0, 100000, {.maxSpeed = 127, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(0, 22, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(24, 24, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(22, 24, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(24, 0, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(24, 2, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToPoint(0, 0, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	chassis.moveToPoint(0, 0, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 0.5});
+	chassis.turnToHeading(0, 100000, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 }
 
 void autonFullFieldTest() {
@@ -169,16 +169,31 @@ void autonFullFieldTest() {
 }
 
 void autonR1() {
-	inertial.set_heading(90);
+	inertial.set_heading(270);
 	chassis.setPose(-50, 24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	chassis.moveToPoint(-28, 24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	chassis.waitUntilDone();
+	chassis.moveToPoint(-24, 24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(16);
 	toggle_clamp();
-	chassis.turnToPoint(-24, 48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.waitUntilDone();
+	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	toggle_intake(true);
-	chassis.moveToPose(-24, 48, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-6, 53, 80, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	pros::delay(300);
+	chassis.moveToPoint(-24, 48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-6, 43, 100, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	pros::delay(300);
+	chassis.moveToPose(-48, 16, 45, 100000, {.forwards = false, .lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-48, -6, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	toggle_clamp();
+	chassis.moveToPose(-48, -6, 180, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-64, 0, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	leftMotorGroup.move(-127);
+	rightMotorGroup.move(-127);
+	pros::delay(500);
+	chassis.moveToPose(-24, 0, 90, 100000, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 }
 
 /**
@@ -194,6 +209,7 @@ void autonR1() {
  */
 void autonomous() {
 	autonR1();
+	// autonSquareTest();
 	// autonFullFieldTest();
 	
 	// inertial.set_heading(180);
@@ -249,6 +265,10 @@ void opcontrol() {
 			toggle_intake(true);
 		} else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
 			toggle_intake(false);
+		}
+
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+			toggle_clamp();
 		}
 
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

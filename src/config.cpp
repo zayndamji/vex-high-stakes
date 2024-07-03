@@ -61,14 +61,14 @@ lemlib::ControllerSettings lateralController(9.5, // proportional gain (kP)
 // 3.5 32.0
 // 3.7 35.0
 // all the above numbers are fake except for the last one
-lemlib::ControllerSettings angularController(3.7, // proportional gain (kP)
+lemlib::ControllerSettings angularController(4.0, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              42, // derivative gain (kD)
+                                              30, // derivative gain (kD)
                                               0, // anti windup
-                                              0, // small error range, in degrees
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in degrees
-                                              0, // large error range timeout, in milliseconds
+                                              5, // small error range, in degrees
+                                              100, // small error range timeout, in milliseconds
+                                              10, // large error range, in degrees
+                                              200, // large error range timeout, in milliseconds
                                               0 // maximum acceleration (slew)
 );
 
@@ -105,11 +105,7 @@ void toggle_intake(bool forwards) {
 
 pros::adi::Pneumatics clamp('A', false);
 void toggle_clamp() {
-  if (clamp.is_extended()) {
-    toggle_clamp(false);
-  } else {
-    toggle_clamp(true);
-  }
+  clamp.toggle();
 }
 void toggle_clamp(bool new_state) {
   clamp.set_value(new_state);
