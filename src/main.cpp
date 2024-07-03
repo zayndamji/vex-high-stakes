@@ -60,10 +60,13 @@ void initialize() {
 
 			// print robot location to the brain screen
 			pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
-			pros::lcd::print(1, "Encoders: %.3f, %.3f ", verticalEncoder.get_position(), horizontalEncoder.get_position());
-			// pros::lcd::print(2, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
-			// pros::lcd::print(3, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
-			// pros::lcd::print(4, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
+			pros::lcd::print(1, "Encoders: %.2lf, %.2lf  ", verticalEncoder.get_position()/100.0, horizontalEncoder.get_position()/100.0);
+			pros::lcd::print(2, "Left Drive: %.0lf, %.0lf, %.0lf   ", leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature());
+			pros::lcd::print(3, "Right Drive: %.0lf, %.0lf, %.0lf  ", rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			pros::lcd::print(4, "Intake: %.0lf  ", intake.get_temperature());
+			// pros::lcd::print(5, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
+			// pros::lcd::print(6, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
+			// pros::lcd::print(7, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
 			pros::lcd::print(8, "Program Time: %.3f sec  ", (stopwatch.get() / 1000.0)); // time
 
 			// delay to save resources
@@ -177,23 +180,28 @@ void autonR1() {
 	chassis.waitUntil(16);
 	toggle_clamp();
 	chassis.waitUntilDone();
-	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-24, 56, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	toggle_intake(true);
-	chassis.moveToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.moveToPose(-6, 53, 80, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-24, 56, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-12, 53, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-12, 53, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	pros::delay(300);
-	chassis.moveToPoint(-24, 48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.moveToPose(-6, 43, 100, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-24, 38, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-6, 43, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-6, 43, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	pros::delay(300);
-	chassis.moveToPose(-48, 16, 45, 100000, {.forwards = false, .lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-48, 24, 45, 100000, {.forwards = false, .lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	chassis.turnToPoint(-48, -6, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	toggle_clamp();
 	chassis.moveToPose(-48, -6, 180, 100000, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
-	chassis.turnToPoint(-64, 0, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-64, 6, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	leftMotorGroup.move(-127);
 	rightMotorGroup.move(-127);
 	pros::delay(500);
-	chassis.moveToPose(-24, 0, 90, 100000, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
+	leftMotorGroup.move(-40);
+	rightMotorGroup.move(-40);
+	pros::delay(500);
+	chassis.moveToPose(-12, 12, 135, 100000, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 }
 
 /**
