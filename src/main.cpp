@@ -174,8 +174,8 @@ void autonR1() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	chassis.moveToPoint(-28, 24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	pros::delay(1000);
 	chassis.waitUntilDone();
+	toggle_clamp();
 	chassis.turnToPoint(-24, 48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
 	toggle_intake(true);
 	chassis.moveToPose(-24, 48, 90, 100000, {.lead = 0.15, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);

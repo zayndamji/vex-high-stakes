@@ -1,3 +1,4 @@
+#include "config.h"
 #include "main.h"
 #include "lemlib/api.hpp"
 
@@ -100,4 +101,16 @@ void toggle_intake(bool forwards) {
 
 	intake.move(0);
 	intakeDirection = 0;
+}
+
+pros::adi::Pneumatics clamp('A', false);
+void toggle_clamp() {
+  if (clamp.is_extended()) {
+    toggle_clamp(false);
+  } else {
+    toggle_clamp(true);
+  }
+}
+void toggle_clamp(bool new_state) {
+  clamp.set_value(new_state);
 }

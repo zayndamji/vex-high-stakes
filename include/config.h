@@ -29,6 +29,8 @@ extern lemlib::Chassis chassis;
 extern pros::Motor intake;
 
 void toggle_intake(bool forwards);
+void toggle_clamp();
+void toggle_clamp(bool new_state);
 
 double metersToInches(double m);
 double inchesToMeters(double in);
