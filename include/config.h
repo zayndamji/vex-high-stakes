@@ -23,8 +23,8 @@ extern pros::Rotation verticalEncoder;
 
 extern lemlib::Chassis chassis;
 
-extern pros::GPS leftGPS;
-extern pros::GPS rightGPS;
+// extern pros::GPS leftGPS;
+// extern pros::GPS rightGPS;
 
 extern pros::Motor intake;
 

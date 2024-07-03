@@ -18,24 +18,24 @@ double average(double num1, double num2) {
 }
 
 void resetUsingGPS() {
-	bool leftGPSValid = leftGPS.get_error() < 0.011;
-	bool rightGPSValid = rightGPS.get_error() < 0.011;
+	// bool leftGPSValid = leftGPS.get_error() < 0.011;
+	// bool rightGPSValid = rightGPS.get_error() < 0.011;
 
-	if (leftGPSValid && !rightGPSValid) {
-		pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-		chassis.setPose(metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), inertial.get_heading());
-	}
+	// if (leftGPSValid && !rightGPSValid) {
+	// 	pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+	// 	chassis.setPose(metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), inertial.get_heading());
+	// }
 
-	if (rightGPSValid && !leftGPSValid) {
-		pros::gps_position_s_t rightGPSData = rightGPS.get_position();
-		chassis.setPose(metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), inertial.get_heading());
-	}
+	// if (rightGPSValid && !leftGPSValid) {
+	// 	pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+	// 	chassis.setPose(metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), inertial.get_heading());
+	// }
 
-	if (leftGPSValid && rightGPSValid) {
-		pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-		pros::gps_position_s_t rightGPSData = rightGPS.get_position();
-		chassis.setPose(metersToInches(average(leftGPSData.x, rightGPSData.x)), metersToInches(average(leftGPSData.y, rightGPSData.y)), inertial.get_heading());
-	}
+	// if (leftGPSValid && rightGPSValid) {
+	// 	pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+	// 	pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+	// 	chassis.setPose(metersToInches(average(leftGPSData.x, rightGPSData.x)), metersToInches(average(leftGPSData.y, rightGPSData.y)), inertial.get_heading());
+	// }
 }
 
 /**
@@ -56,18 +56,19 @@ void initialize() {
 	pros::Task screen_task([&]() {
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
-			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
+			// pros::gps_position_s_t leftGPSData = leftGPS.get_position();
+			// pros::gps_position_s_t rightGPSData = rightGPS.get_position();
 
 			// print robot location to the brain screen
 			pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
-			pros::lcd::print(1, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
-			pros::lcd::print(2, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
-			pros::lcd::print(3, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
+			pros::lcd::print(1, "Encoders: %.3f, %.3f ", verticalEncoder.get_position(), horizontalEncoder.get_position());
+			// pros::lcd::print(2, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
+			// pros::lcd::print(3, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
+			// pros::lcd::print(4, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
 			pros::lcd::print(8, "Program Time: %.3f sec  ", (stopwatch.get() / 1000.0)); // time
 
 			// delay to save resources
-			pros::delay(40);
+			pros::delay(20);
 		}
 	});
 

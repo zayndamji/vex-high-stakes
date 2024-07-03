@@ -22,13 +22,13 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(3);
+pros::IMU inertial(19);
 
-pros::Rotation horizontalEncoder(-6);
-pros::Rotation verticalEncoder(16);
+pros::Rotation horizontalEncoder(21);
+pros::Rotation verticalEncoder(-7);
 
-lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -5.5);
-lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, -3.09375);
+lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
+lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
 
 lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel 1, set to null
                             nullptr, // vertical tracking wheel 2, set to nullptr as we are using IMEs
@@ -77,7 +77,7 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
                         sensors // odometry sensors
 );
 
-pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
-pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
+// pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
+// pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
 
 pros::Motor intake(14, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
