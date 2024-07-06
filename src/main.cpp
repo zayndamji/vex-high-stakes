@@ -317,20 +317,25 @@ void autonomous() {
  */
 void opcontrol() {
 	while (true) {
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-			toggle_intake(true);
-		} else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-			toggle_intake(false);
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+			intake.move(127);
+			intakeDirection = 1;
+		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+			intake.move(-127);
+			intakeDirection = -1;
+		} else {
+			intake.move(0);
+			intakeDirection = 0;
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
 			toggle_clamp();
 		}
 
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-		int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+		int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
-		chassis.arcade(leftY, rightX);
+		chassis.arcade(leftY, leftX);
 
 		pros::delay(25);
 	}
