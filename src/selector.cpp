@@ -4,6 +4,7 @@ std::vector<lvgl_button> button_map;
 int color = 0;
 int autonType = 0;
 int matchType = 0;
+lv_obj_t * stats_label;
 
 void refresh_all_buttons() {
   for (int i = 0; i < button_map.size(); i++) {
@@ -120,6 +121,11 @@ void lvgl_screen_init() {
 
   create_button("Quals", 230, 50, 5, 115);
   create_button("Elims", 230, 50, 245, 115);
+
+  stats_label = lv_label_create(lv_scr_act());
+  lv_label_set_text(stats_label, "(0.00, 0.00, 0.00)");
+  lv_obj_center(stats_label);
+  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 180);
 
   refresh_all_buttons();
 }

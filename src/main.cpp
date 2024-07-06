@@ -53,7 +53,13 @@ void initialize() {
 	horizontalEncoder.set_data_rate(5);
 
 	pros::Task screen_task([&]() {
+		char text[80];
 		while (true) {
+			lemlib::Pose odomPos = chassis.getPose();
+
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			lv_label_set_text(stats_label, text);
+
 			pros::delay(200);
 		}
 	});
