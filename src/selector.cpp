@@ -7,10 +7,40 @@ typedef struct {
 } lvgl_button;
 
 std::vector<lvgl_button> button_map;
+int matchType = 0;
+int autonType = 0;
 
-void refresh_button(int index) {
-  lv_obj_add_flag(button_map.at(index).button, LV_OBJ_FLAG_HIDDEN);
-  lv_obj_clear_flag(button_map.at(index).button, LV_OBJ_FLAG_HIDDEN);
+void refresh_all_buttons() {
+  for (int i = 0; i < button_map.size(); i++) {
+    lv_style_set_border_color(button_map.at(i).style, lv_color_white());
+    lv_style_set_text_color(button_map.at(i).style, lv_color_white());
+  }
+
+  if (matchType == 0) {
+    lv_style_set_border_color(button_map.at(0).style, lv_color_hex(0xFF3131));
+    lv_style_set_text_color(button_map.at(0).style, lv_color_hex(0xFF3131));
+  } else if (matchType == 1) {
+    lv_style_set_border_color(button_map.at(1).style, lv_color_hex(0x00FFFF));
+    lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00FFFF));
+  }
+
+  if (autonType == 0) {
+    lv_style_set_border_color(button_map.at(2).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(2).style, lv_color_hex(0x39FF14));
+  } else if (autonType == 1) {
+    lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
+  } else if (autonType == 2) {
+    lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
+  }
+
+  for (int i = 0; i < button_map.size(); i++) {
+    if (!lv_obj_has_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN)) {
+      lv_obj_add_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_clear_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN);
+    }
+  }
 }
 
 static void event_handler(lv_event_t * e) {
@@ -20,23 +50,30 @@ static void event_handler(lv_event_t * e) {
   if (code == LV_EVENT_CLICKED) {
     int index = lv_obj_get_index(obj);
     
-    if (index == 0) {
-      printf("Match\n");
-      lv_style_set_border_color(button_map.at(0).style, lv_color_hex(0x39FF14));
-      lv_style_set_text_color(button_map.at(0).style, lv_color_hex(0x39FF14));
-      lv_style_set_border_color(button_map.at(1).style, lv_color_white());
-      lv_style_set_text_color(button_map.at(1).style, lv_color_white());
-      refresh_button(0);
-      refresh_button(1);
-    } else if (index == 1) {
-      printf("Skills\n");
-      lv_style_set_border_color(button_map.at(1).style, lv_color_hex(0x39FF14));
-      lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x39FF14));
-      lv_style_set_border_color(button_map.at(0).style, lv_color_white());
-      lv_style_set_text_color(button_map.at(0).style, lv_color_white());
-      refresh_button(0);
-      refresh_button(1);
+    switch (index) {
+      case 0:
+        printf("Match\n");
+        matchType = 0;
+        break;
+      case 1:
+        printf("Skills\n");
+        matchType = 1;
+        break;
+      case 2:
+        printf("AWP\n");
+        autonType = 0;
+        break;
+      case 3:
+        printf("Left\n");
+        autonType = 1;
+        break;
+      case 4:
+        printf("Right\n");
+        autonType = 2;
+        break;
     }
+
+    refresh_all_buttons();
   }
 }
 
@@ -63,6 +100,12 @@ void create_button(std::string button_text, int width, int height, int x, int y)
 
 void lvgl_screen_init() {
   // leaking memory rn
-  create_button("Match", 150, 50, 10, 5);
-  create_button("Skills", 150, 50, 165, 5);
+  create_button("Red", 230, 50, 5, 5);
+  create_button("Blue", 230, 50, 245, 5);
+  
+  create_button("AWP", 150, 50, 5, 60);
+  create_button("Left", 150, 50, 160, 60);
+  create_button("Right", 150, 50, 315, 60);
+
+  refresh_all_buttons();
 }
