@@ -219,23 +219,23 @@ void soloAutonWinPointR() {
 	chassis.setPose(-60, 36, 30);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	chassis.moveToPoint(-53, 46, 100000, {.forwards = true, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-53, 46, 100000, {.forwards = true, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	chassis.moveToPose(-24, 24, 270, 100000, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(30);
 	toggle_clamp();
 	toggle_intake(true);
 	chassis.waitUntilDone();
 
-	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-24, 48, 100000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	chassis.moveToPoint(-24, 48, 100000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 
-	chassis.turnToPoint(-48, 0, 100000, {.forwards = true, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-48, 0, 100000, {.forwards = true, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	chassis.moveToPoint(-48, 0, 100000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(48);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
-	chassis.turnToPoint(-24, -24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-24, -24, 100000, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	chassis.moveToPoint(-24, -24, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(10);
 	toggle_intake(true);
@@ -243,9 +243,9 @@ void soloAutonWinPointR() {
 	toggle_clamp();
 	chassis.waitUntilDone();
 
-	chassis.turnToPoint(-24, -48, 100000, {.forwards = true, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-24, -48, 100000, {.forwards = true, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	toggle_intake(true);
-	chassis.moveToPoint(-24, -48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-24, -48, 100000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 
 	chassis.moveToPose(-12, -12, 225, 100000, {.forwards = false, .lead = 0.4, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
 	pros::delay(500);
