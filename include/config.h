@@ -35,3 +35,5 @@ void toggle_clamp(bool new_state);
 
 double metersToInches(double m);
 double inchesToMeters(double in);
+
+void lvgl_screen_init();
