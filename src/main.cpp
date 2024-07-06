@@ -52,6 +52,12 @@ void initialize() {
 	verticalEncoder.set_data_rate(5);
 	horizontalEncoder.set_data_rate(5);
 
+	pros::Task screen_task([&]() {
+		while (true) {
+			pros::delay(200);
+		}
+	});
+
 	// print position to brain screen
 	// pros::Task screen_task([&]() {
 	// 	while (true) {

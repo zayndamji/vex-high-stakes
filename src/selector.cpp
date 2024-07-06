@@ -1,11 +1,5 @@
 #include "main.h"
 
-typedef struct {
-  lv_obj_t * button;
-  lv_obj_t * label;
-  lv_style_t * style;
-} lvgl_button;
-
 std::vector<lvgl_button> button_map;
 int matchType = 0;
 int autonType = 0;
