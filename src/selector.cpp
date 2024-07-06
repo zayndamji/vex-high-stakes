@@ -1,8 +1,9 @@
 #include "main.h"
 
 std::vector<lvgl_button> button_map;
-int matchType = 0;
+int color = 0;
 int autonType = 0;
+int matchType = 0;
 
 void refresh_all_buttons() {
   for (int i = 0; i < button_map.size(); i++) {
@@ -10,12 +11,12 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(i).style, lv_color_white());
   }
 
-  if (matchType == 0) {
+  if (color == 0) {
     lv_style_set_border_color(button_map.at(0).style, lv_color_hex(0xFF3131));
     lv_style_set_text_color(button_map.at(0).style, lv_color_hex(0xFF3131));
-  } else if (matchType == 1) {
-    lv_style_set_border_color(button_map.at(1).style, lv_color_hex(0x00FFFF));
-    lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00FFFF));
+  } else if (color == 1) {
+    lv_style_set_border_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
+    lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
   }
 
   if (autonType == 0) {
@@ -27,6 +28,14 @@ void refresh_all_buttons() {
   } else if (autonType == 2) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
+  }
+
+  if (matchType == 0) {
+    lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
+  } else if (matchType == 1) {
+    lv_style_set_border_color(button_map.at(6).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(6).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -46,12 +55,12 @@ static void event_handler(lv_event_t * e) {
     
     switch (index) {
       case 0:
-        printf("Match\n");
-        matchType = 0;
+        printf("Red\n");
+        color = 0;
         break;
       case 1:
-        printf("Skills\n");
-        matchType = 1;
+        printf("Blue\n");
+        color = 1;
         break;
       case 2:
         printf("AWP\n");
@@ -64,6 +73,14 @@ static void event_handler(lv_event_t * e) {
       case 4:
         printf("Right\n");
         autonType = 2;
+        break;
+      case 5:
+        printf("Quals\n");
+        color = 0;
+        break;
+      case 6:
+        printf("Elims\n");
+        color = 1;
         break;
     }
 
@@ -100,6 +117,9 @@ void lvgl_screen_init() {
   create_button("AWP", 150, 50, 5, 60);
   create_button("Left", 150, 50, 160, 60);
   create_button("Right", 150, 50, 315, 60);
+
+  create_button("Quals", 230, 50, 5, 115);
+  create_button("Elims", 230, 50, 245, 115);
 
   refresh_all_buttons();
 }
