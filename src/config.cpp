@@ -4,12 +4,12 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(10, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor rightMotorB(20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
@@ -23,10 +23,10 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(19);
+pros::IMU inertial(9);
 
 pros::Rotation horizontalEncoder(21);
-pros::Rotation verticalEncoder(-7);
+pros::Rotation verticalEncoder(-14);
 
 lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
 lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
@@ -81,7 +81,7 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
 // pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
 
-pros::Motor intake(14, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor intake(7, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {
@@ -103,7 +103,7 @@ void toggle_intake(bool forwards) {
 	intakeDirection = 0;
 }
 
-pros::adi::Pneumatics clamp('A', false);
+pros::adi::Pneumatics clamp('H', false);
 void toggle_clamp() {
   clamp.toggle();
 }
