@@ -23,7 +23,7 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(9);
+pros::IMU inertial(17);
 
 pros::Rotation horizontalEncoder(21);
 pros::Rotation verticalEncoder(-14);
@@ -82,12 +82,14 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
 
 pros::Motor intake(7, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightIntake(-5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {
   // press R1 to toggle intake forward
 	if (forwards && intakeDirection != 1) {
     intake.move(127);
+    rightIntake.move(127);
 		intakeDirection = 1;
 		return;
 	}
@@ -95,11 +97,13 @@ void toggle_intake(bool forwards) {
   // press L1 to toggle intake reverse
 	if (!forwards && intakeDirection != -1) {
 		intake.move(-127);
+    rightIntake.move(-127);
 		intakeDirection = -1;
 		return;
 	}
 
 	intake.move(0);
+  rightIntake.move(0);
 	intakeDirection = 0;
 }
 
