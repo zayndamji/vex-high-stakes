@@ -348,6 +348,14 @@ void opcontrol() {
 			toggle_clamp();
 		}
 
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+			toggle_climb();
+		}
+
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+			toggle_intake_riser();
+		}
+
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 		int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
