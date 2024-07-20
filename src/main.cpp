@@ -344,11 +344,11 @@ void opcontrol() {
 			intakeDirection = 0;
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
 			toggle_clamp();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
 			toggle_doinker();
 		}
 
