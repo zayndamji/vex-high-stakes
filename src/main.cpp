@@ -344,12 +344,17 @@ void opcontrol() {
 			intakeDirection = 0;
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
 			toggle_clamp();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+			toggle_doinker();
+		}
+
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
 			toggle_climb();
+			toggle_odom_lift();
 		}
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
