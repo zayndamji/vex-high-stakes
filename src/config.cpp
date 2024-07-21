@@ -23,7 +23,7 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(17);
+pros::IMU inertial(4);
 
 pros::Rotation horizontalEncoder(21);
 pros::Rotation verticalEncoder(-14);
@@ -113,4 +113,36 @@ void toggle_clamp() {
 }
 void toggle_clamp(bool new_state) {
   clamp.set_value(new_state);
+}
+
+pros::adi::Pneumatics intakeRiser('G', false);
+void toggle_intake_riser() {
+  intakeRiser.toggle();
+}
+void toggle_intake_riser(bool new_state) {
+  intakeRiser.set_value(new_state);
+}
+
+pros::adi::Pneumatics climb('F', false);
+void toggle_climb() {
+  climb.toggle();
+}
+void toggle_climb(bool new_state) {
+  climb.set_value(new_state);
+}
+
+pros::adi::Pneumatics doinker('E', false);
+void toggle_doinker() {
+  doinker.toggle();
+}
+void toggle_doinker(bool new_state) {
+  doinker.set_value(new_state);
+}
+
+pros::adi::Pneumatics odomLift('D', false);
+void toggle_odom_lift() {
+  odomLift.toggle();
+}
+void toggle_odom_lift(bool new_state) {
+  odomLift.set_value(new_state);
 }

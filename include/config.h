@@ -34,6 +34,18 @@ void toggle_intake(bool forwards);
 void toggle_clamp();
 void toggle_clamp(bool new_state);
 
+void toggle_climb();
+void toggle_climb(bool new_state);
+
+void toggle_doinker();
+void toggle_doinker(bool new_state);
+
+void toggle_odom_lift();
+void toggle_odom_lift(bool new_state);
+
+void toggle_intake_riser();
+void toggle_intake_riser(bool new_state);
+
 double metersToInches(double m);
 double inchesToMeters(double in);
 
