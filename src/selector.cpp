@@ -2,7 +2,7 @@
 
 std::vector<lvgl_button> button_map;
 int color = 0;
-int autonType = 0;
+int autonType = 1;
 int matchType = 0;
 lv_obj_t * stats_label;
 

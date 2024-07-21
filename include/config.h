@@ -48,3 +48,7 @@ typedef struct {
 
 extern std::vector<lvgl_button> button_map;
 extern lv_obj_t * stats_label;
+
+extern int color;
+extern int autonType;
+extern int matchType;

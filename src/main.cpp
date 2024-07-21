@@ -276,10 +276,11 @@ void soloAutonWinPointR() {
  * from where it left off.
  */
 void autonomous() {
-	soloAutonWinPointR();
-	// autonR1();
-	// autonSquareTest();
-	// autonFullFieldTest();
+	if (color == 0 && autonType == 1 && matchType == 0) {
+		autonR1();
+	} else if (color == 0 && autonType == 0 && matchType == 0) {
+		soloAutonWinPointR();
+	}
 	
 	// inertial.set_heading(180);
 	// chassis.setPose(-60, 12, 180);
