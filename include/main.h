@@ -42,6 +42,7 @@
 //#include "okapi/api.hpp"
 #include "config.h"
 #include "stopwatch.h"
+#include "selector.h"
 #include <map>
 
 /**

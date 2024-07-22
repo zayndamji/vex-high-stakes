@@ -1,6 +1,4 @@
 #include "config.h"
-#include "main.h"
-#include "lemlib/api.hpp"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 

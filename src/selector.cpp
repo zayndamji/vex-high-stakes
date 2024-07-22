@@ -1,4 +1,4 @@
-#include "main.h"
+#include "config.h"
 
 std::vector<lvgl_button> button_map;
 int color = 0;
