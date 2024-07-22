@@ -155,45 +155,11 @@ void moveToPose(double x, double y, double theta, int timeout) {
  * from where it left off.
  */
 void autonomous() {
-	// autonTest();
 	if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
 	} else if (color == 0 && autonType == 0 && matchType == 0) {
 		soloAutonWinPointR();
 	}
-	
-	// inertial.set_heading(180);
-	// chassis.setPose(-60, 12, 180);
-	// chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-
-	// chassis.moveToPoint(-60, 0, 1000, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false);
-	// chassis.turnToHeading(270, 1000, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 3}, false);
-	// chassis.tank(70, 70, true);
-	// pros::delay(500);
-
-	// chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPoint(-30, 20, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPoint(-28, 54, 1000, {.forwards = false, .maxSpeed = 70, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPoint(-16, 16, 1000, {.maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
-
-	// chassis.moveToPoint(-50, 0, 1000, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPose(-30, 20, 210, 1000, {.forwards = false, .lead = 0.35, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPose(-28, 54, 180, 1000, {.forwards = false, .lead = 0.35, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1}, false);
-	// // pros::delay(1000);
-	// chassis.moveToPose(-6, 6, 135, 1000, {.lead = 0.35, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1}, false);
-
-	// printf("Milliseconds,Heading,Vertical,Horizontal\n");
-	// int i = 0;
-	// while (true) {
-	// 	printf("%d,%lf,%d,%d\n", i, inertial.get_heading(), verticalEncoder.get_position(), horizontalEncoder.get_position());
-	// 	pros::delay(5);
-	// 	i+=5;
-	// }
 }
 
 /**
