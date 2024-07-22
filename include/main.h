@@ -44,6 +44,7 @@
 #include "stopwatch.h"
 #include "selector.h"
 #include "autons.h"
+#include "drive.h"
 #include <map>
 
 /**
