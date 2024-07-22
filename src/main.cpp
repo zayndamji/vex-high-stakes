@@ -35,6 +35,45 @@ void resetUsingGPS() {
 	// }
 }
 
+bool auto_intake_on = true;
+void auto_intake() {
+	while (auto_intake_on) {
+		if (intakeDirection == 1) {
+			intake.move(127);
+  		rightIntake.move(127);
+
+			int iterator = 0;
+			while (iterator++ < 10 && intakeDirection != 0) {
+				// printf("%lf, %lf, %d, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), intakeDirection, iterator);
+				pros::delay(20);
+			}
+
+			if (intake.get_actual_velocity() < 200 && rightIntake.get_actual_velocity() < 200) {
+				intake.move(-127);
+  			rightIntake.move(-127);
+
+			 	iterator = 0;
+				while (iterator++ < 10 && intakeDirection != 0) {
+					printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "ERROR", iterator);
+					pros::delay(20);
+				}
+			}
+		}
+
+		if (intakeDirection == -1) {
+			intake.move(-127);
+  		rightIntake.move(-127);
+		}
+
+		if (intakeDirection == 0) {
+			intake.move(0);
+  		rightIntake.move(0);
+		}
+
+		pros::delay(20);
+	}
+}
+
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -60,6 +99,8 @@ void initialize() {
 			pros::delay(200);
 		}
 	});
+	
+	pros::Task intake_task(auto_intake);
 }
 
 /**
@@ -125,6 +166,8 @@ void autonomous() {
 void opcontrol() {
 	// toggle_odom_lift();
 
+	auto_intake_on = false;
+
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 			intake.move(127);
@@ -139,6 +182,12 @@ void opcontrol() {
 			rightIntake.move(0);
 			intakeDirection = 0;
 		}
+
+		// if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+		// 	toggle_intake(true);
+		// } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+		// 	toggle_intake(false);
+		// }
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
 			toggle_clamp();
