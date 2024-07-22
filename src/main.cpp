@@ -62,29 +62,6 @@ void initialize() {
 		}
 	});
 
-	// print position to brain screen
-	// pros::Task screen_task([&]() {
-	// 	while (true) {
-	// 		lemlib::Pose odomPos = chassis.getPose();
-	// 		// pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-	// 		// pros::gps_position_s_t rightGPSData = rightGPS.get_position();
-
-	// 		// print robot location to the brain screen
-	// 		pros::lcd::print(0, "Odom: (%.3f, %.3f, %.3f deg)  ", odomPos.x, odomPos.y, odomPos.theta);
-	// 		pros::lcd::print(1, "Encoders: %.2lf, %.2lf  ", verticalEncoder.get_position()/100.0, horizontalEncoder.get_position()/100.0);
-	// 		pros::lcd::print(2, "Left Drive: %.0lf, %.0lf, %.0lf   ", leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature());
-	// 		pros::lcd::print(3, "Right Drive: %.0lf, %.0lf, %.0lf  ", rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-	// 		pros::lcd::print(4, "Intake: %.0lf  ", intake.get_temperature());
-	// 		// pros::lcd::print(5, "GPSL: (%.3f, %.3f, %.3f deg)  ", metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), leftGPS.get_heading());
-	// 		// pros::lcd::print(6, "GPSR: (%.3f, %.3f, %.3f deg)  ", metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), rightGPS.get_heading());
-	// 		// pros::lcd::print(7, "Accuracy: %.3f, %.3f  ", leftGPS.get_error(), rightGPS.get_error());
-	// 		pros::lcd::print(8, "Program Time: %.3f sec  ", (stopwatch.get() / 1000.0)); // time
-
-	// 		// delay to save resources
-	// 		pros::delay(20);
-	// 	}
-	// });
-
 	// pros::Task gps_task([&]() {
 	// 	while (inertial.is_calibrating()) {
 	// 		pros::delay(100);
