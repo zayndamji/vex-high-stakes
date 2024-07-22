@@ -61,35 +61,6 @@ void initialize() {
 			pros::delay(200);
 		}
 	});
-
-	// pros::Task gps_task([&]() {
-	// 	while (inertial.is_calibrating()) {
-	// 		pros::delay(100);
-	// 	}
-
-	// 	while (true) {
-	// 		bool leftGPSValid = leftGPS.get_error() < 0.011;
-	// 		bool rightGPSValid = rightGPS.get_error() < 0.011;
-
-	// 		if (leftGPSValid && !rightGPSValid) {
-	// 			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-	// 			chassis.setPose(metersToInches(leftGPSData.x), metersToInches(leftGPSData.y), inertial.get_heading());
-	// 		}
-
-	// 		if (rightGPSValid && !leftGPSValid) {
-	// 			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
-	// 			chassis.setPose(metersToInches(rightGPSData.x), metersToInches(rightGPSData.y), inertial.get_heading());
-	// 		}
-
-	// 		if (leftGPSValid && rightGPSValid) {
-	// 			pros::gps_position_s_t leftGPSData = leftGPS.get_position();
-	// 			pros::gps_position_s_t rightGPSData = rightGPS.get_position();
-	// 			chassis.setPose(metersToInches(average(leftGPSData.x, rightGPSData.x)), metersToInches(average(leftGPSData.y, rightGPSData.y)), inertial.get_heading());
-	// 		}
-
-	// 		pros::delay(50);
-	// 	}
-	// });
 }
 
 /**
