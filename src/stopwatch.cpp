@@ -1,4 +1,4 @@
-#include "config.h"
+#include "main.h"
 
 Stopwatch::Stopwatch(std::string name) {
   this->name = name;
