@@ -91,6 +91,17 @@ void autonR1() {
 	rightMotorGroup.move(0);
 }
 
+void autonR2() {
+	inertial.set_heading(270);
+	chassis.setPose(-50, -60, 270);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	chassis.moveToPoint(-30, -60, 100000, {.forwards = false, .maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, false);
+	chassis.moveToPose(-3, -48, 260, 100000, {.forwards = false, .lead = 0.2, .maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, false);
+	pros::delay(200);
+	toggle_clamp();
+}
+
 void soloAutonWinPointR() {
 	inertial.set_heading(30);
 	chassis.setPose(-60, 36, 30);

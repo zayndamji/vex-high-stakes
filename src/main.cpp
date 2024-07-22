@@ -145,6 +145,8 @@ void moveToPose(double x, double y, double theta, int timeout) {
 void autonomous() {
 	if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
+	} else if (color == 0 && autonType == 2 && matchType == 0) {
+		autonR2();
 	} else if (color == 0 && autonType == 0 && matchType == 0) {
 		soloAutonWinPointR();
 	}
