@@ -210,6 +210,8 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	// toggle_odom_lift();
+
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 			intake.move(127);
