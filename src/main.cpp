@@ -43,7 +43,6 @@ void resetUsingGPS() {
  */
 void initialize() {
 	lvgl_screen_init(); // initialize lvgl screen
-	// pros::lcd::initialize(); // initialize brain screen
 	chassis.calibrate(); // calibrate sensors
 
 	inertial.set_data_rate(5);
