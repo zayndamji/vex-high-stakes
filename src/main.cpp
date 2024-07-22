@@ -48,7 +48,7 @@ void auto_intake() {
 				pros::delay(20);
 			}
 
-			if (intake.get_actual_velocity() < 200 && rightIntake.get_actual_velocity() < 200) {
+			if (intake.get_actual_velocity() < 200 && rightIntake.get_actual_velocity() < 200 && intakeDirection != 0 && !intakeRiserState) {
 				intake.move(-127);
   			rightIntake.move(-127);
 

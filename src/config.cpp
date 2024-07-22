@@ -110,11 +110,14 @@ void toggle_clamp(bool new_state) {
 }
 
 pros::adi::Pneumatics intakeRiser('G', false);
+bool intakeRiserState = false;
 void toggle_intake_riser() {
   intakeRiser.toggle();
+  intakeRiserState = !intakeRiserState;
 }
 void toggle_intake_riser(bool new_state) {
   intakeRiser.set_value(new_state);
+  intakeRiserState = new_state;
 }
 
 pros::adi::Pneumatics climb('F', false);
