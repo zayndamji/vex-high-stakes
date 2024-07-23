@@ -41,7 +41,7 @@ async function run() {
   await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
 
   await goToApplication("Camo Stud");
-  await sleep(4000);
+  await sleep(3000);
   await type(Key.R, [Key.LeftSuper]);
 
   while (step < 2) {
@@ -59,6 +59,6 @@ async function run() {
 
   const recentFile = fs.readdirSync(recordingsDir).at(-1);
   spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
-  await sleep(500);
+  await sleep(1000);
   await type(Key.Space);
 } run();
