@@ -1,6 +1,6 @@
 const {mouse, straightTo, Point, Button, keyboard, Key, clipboard, screen, Region} = require('@nut-tree/nut-js');
-mouse.config.mouseSpeed = 10000;
-keyboard.config.autoDelayMs = 10;
+mouse.config.mouseSpeed = 50000;
+keyboard.config.autoDelayMs = 0;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
