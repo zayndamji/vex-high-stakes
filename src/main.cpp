@@ -53,7 +53,7 @@ void auto_intake() {
   			rightIntake.move(-127);
 
 			 	iterator = 0;
-				while (iterator++ < 10 && intakeDirection != 0) {
+				while (iterator++ < 15 && intakeDirection != 0) {
 					printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "ERROR", iterator);
 					pros::delay(20);
 				}
