@@ -53,11 +53,13 @@ async function run() {
     await sleep(20);
   }
 
-  await type(Key.R, [Key.LeftSuper]);
-  step = 5;
-
   await goToApplication("Visual");
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
+  step = 5;
+
+  await goToApplication("Camo");
+  await sleep(500);
+  await type(Key.R, [Key.LeftSuper]);
   step = 6;
 
   if (process.argv[2] != '--no-music') {
