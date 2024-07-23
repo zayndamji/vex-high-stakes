@@ -143,6 +143,9 @@ void moveToPose(double x, double y, double theta, int timeout) {
  * from where it left off.
  */
 void autonomous() {
+	stopwatch.reset();
+	printf("Autonomous started.\n");
+
 	if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
 	} else if (color == 0 && autonType == 2 && matchType == 0) {
@@ -150,6 +153,8 @@ void autonomous() {
 	} else if (color == 0 && autonType == 0 && matchType == 0) {
 		soloAutonWinPointR();
 	}
+
+	printf("Autonomous ended at: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
 /**
@@ -168,6 +173,7 @@ void autonomous() {
 void opcontrol() {
 	// toggle_odom_lift();
 
+	autonomous();
 	auto_intake_on = false;
 
 	while (true) {
