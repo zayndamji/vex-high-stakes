@@ -96,10 +96,29 @@ void autonR2() {
 	chassis.setPose(-50, -60, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	chassis.moveToPoint(-30, -60, 100000, {.forwards = false, .maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, false);
-	chassis.moveToPose(-3, -48, 260, 100000, {.forwards = false, .lead = 0.2, .maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, false);
-	pros::delay(200);
+	chassis.moveToPoint(-20, -60, 100000, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-14, -48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-14, -48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.turnToPoint(-6, -48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	chassis.moveToPoint(-6, -48, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(6);
 	toggle_clamp();
+	chassis.waitUntilDone();
+	toggle_intake(true);
+
+	chassis.moveToPoint(-22, -48, 100000, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	toggle_clamp();
+	pros::delay(200);
+
+	chassis.turnToPoint(-24, -22, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false);
+	toggle_intake(true);
+	chassis.moveToPoint(-24, -22, 100000, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(20);
+	toggle_clamp();
+	chassis.waitUntilDone();
+	toggle_intake(true);
+
+	pros::delay(1000);
 }
 
 void soloAutonWinPointR() {
