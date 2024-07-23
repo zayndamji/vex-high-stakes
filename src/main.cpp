@@ -1,4 +1,6 @@
 #include "main.h"
+#include "config.h"
+#include "pros/misc.hpp"
 
 Stopwatch stopwatch { "general" };
 
@@ -93,7 +95,7 @@ void initialize() {
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf, %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), rightIntake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 			lv_label_set_text(stats_label, text);
 
 			pros::delay(200);
@@ -148,6 +150,12 @@ void autonomous() {
 
 	// autonTest();
 
+	printf("Temperatures: I%.0lf,%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
+					intake.get_temperature(), rightIntake.get_temperature(),
+					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
+					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+
 	if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
 	} else if (color == 0 && autonType == 2 && matchType == 0) {
@@ -156,7 +164,7 @@ void autonomous() {
 		soloAutonWinPointR();
 	}
 
-	printf("Autonomous ended at: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
+	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
 /**

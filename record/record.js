@@ -28,7 +28,7 @@ async function run() {
       step = 1;
     }
 
-    if (chunk.startsWith('Autonomous ended at:')) {
+    if (chunk.startsWith('Autonomous Duration:')) {
       step = 2;
       proc.kill();
     }
