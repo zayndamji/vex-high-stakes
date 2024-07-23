@@ -146,6 +146,8 @@ void autonomous() {
 	stopwatch.reset();
 	printf("Autonomous started.\n");
 
+	// autonTest();
+
 	if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
 	} else if (color == 0 && autonType == 2 && matchType == 0) {
