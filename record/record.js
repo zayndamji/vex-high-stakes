@@ -8,11 +8,12 @@ async function goToApplication(name) {
   await type(Key.Space, [Key.LeftSuper]);
   await type(name);
   await type(Key.Enter);
+  await sleep(100);
 }
 
 async function run() {
   if (process.argv[2] != '--no-music') {
-    await goToApplication("Microsoft");
+    await goToApplication("Microsoft Ed");
     await type(Key.Space);
   }
 
@@ -39,13 +40,13 @@ async function run() {
   }
 
   if (process.argv[2] != '--no-music') {
-    await goToApplication("Visual");
+    await goToApplication("Visual Studio Co");
   }
   await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
   step = 2;
 
-  await goToApplication("Camo");
-  await sleep(3000);
+  await goToApplication("Camo Stud");
+  await sleep(4000);
   await type(Key.R, [Key.LeftSuper]);
   step = 3;
 
@@ -53,21 +54,21 @@ async function run() {
     await sleep(20);
   }
 
-  await goToApplication("Visual");
+  await goToApplication("Visual Studio Co");
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
   step = 5;
 
-  await goToApplication("Camo");
-  await sleep(500);
+  await goToApplication("Camo Stud");
+  await sleep(1500);
   await type(Key.R, [Key.LeftSuper]);
   step = 6;
 
   if (process.argv[2] != '--no-music') {
-    await goToApplication("Microsoft");
+    await goToApplication("Microsoft Ed");
     await type(Key.Space);
   }
 
-  await goToApplication("Finder");
+  await goToApplication("Find");
   await sleep(500);
   await type(Key.G, [Key.LeftShift, Key.LeftSuper]);
   await type(recordingsDir);
