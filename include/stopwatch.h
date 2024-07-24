@@ -15,3 +15,5 @@ class Stopwatch {
     uint32_t startTime;
     std::string name;
 };
+
+extern Stopwatch stopwatch;

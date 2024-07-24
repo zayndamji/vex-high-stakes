@@ -84,6 +84,9 @@ void auto_intake() {
  */
 void initialize() {
 	lvgl_screen_init(); // initialize lvgl screen
+
+	printf("Program start.\n");
+
 	chassis.calibrate(); // calibrate sensors
 
 	inertial.set_data_rate(5);
@@ -156,12 +159,12 @@ void autonomous() {
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	if (color == 0 && autonType == 1 && matchType == 0) {
+	if (color == 0 && autonType == 0 && matchType == 0) {
+		soloAutonWinPointR();
+	} else if (color == 0 && autonType == 1 && matchType == 0) {
 		autonR1();
 	} else if (color == 0 && autonType == 2 && matchType == 0) {
 		autonR2();
-	} else if (color == 0 && autonType == 0 && matchType == 0) {
-		soloAutonWinPointR();
 	}
 
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
