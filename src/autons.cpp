@@ -152,13 +152,13 @@ void soloAutonWinPoint() {
 	setPosition(-62, 12, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	moveToPose(-62, -6, 358, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(-62, -8, 358, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-62, 12, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1}, false);
 
-	moveToPoint(-58, 45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true, 1000);
-	pros::delay(100);
+	moveToPoint(-59, 43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true, 1000);
+	pros::delay(200);
 	toggle_intake(true);
-	pros::delay(500);
+	pros::delay(400);
 	toggle_intake(true);
 	chassis.waitUntilDone();
 
@@ -167,16 +167,17 @@ void soloAutonWinPoint() {
 	toggle_clamp();
 	chassis.waitUntilDone();
 
-	turnToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
 
 	moveToPoint(-47, 28, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-49, 6, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-50, 0, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 	toggle_clamp();
 
-	moveToPoint(-49, 6, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-50, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 	intakeRiserState = true;
 	toggle_intake(true);
@@ -206,9 +207,8 @@ void soloAutonWinPoint() {
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(100);
 
-	moveToPose(-11, -3, 215, {.forwards = false, .lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(-11, -3, 205, {.forwards = false, .lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
-	printf("Actual Auton Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 	turnToHeading(215, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 }
 
