@@ -14,6 +14,9 @@ async function goToApplication(name) {
 }
 
 async function run() {
+  let log = new Date(Date.now()).toLocaleString() + '\n';
+  console.log(log);
+
   await type(Key.AudioPause);
 
   let step = 0;
@@ -23,13 +26,18 @@ async function run() {
   proc.stdout.on('data', (chunk) => {
     chunk = chunk.toString().trim();
     console.log(chunk);
+    log += chunk + '\n';
 
     if (chunk == 'Established terminal connection') {
       step = 1;
     }
 
-    if (chunk.startsWith('Autonomous Duration:')) {
+    if (chunk.startsWith('Program start.')) {
       step = 2;
+    }
+
+    if (chunk.startsWith('Autonomous Duration:')) {
+      step = 3;
       proc.kill();
     }
   });
@@ -41,10 +49,11 @@ async function run() {
   await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
 
   await goToApplication("Camo Stud");
-  await sleep(3000);
+
+  await sleep(2000);
   await type(Key.R, [Key.LeftSuper]);
 
-  while (step < 2) {
+  while (step < 3) {
     await sleep(20);
   }
 
@@ -61,4 +70,6 @@ async function run() {
   spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
   await sleep(1000);
   await type(Key.Space);
+
+  fs.writeFileSync(path.join(recordingsDir, recentFile.replace('.mov', '.txt')), log);
 } run();
