@@ -126,16 +126,6 @@ void disabled() {}
  */
 void competition_initialize() {}
 
-void moveTo(double x, double y, int timeout) {
-	chassis.moveToPoint(x, y, 100000, {.maxSpeed = 70, .minSpeed = 70, .earlyExitRange = 1.5}, false);
-	resetUsingGPS();
-}
-
-void moveToPose(double x, double y, double theta, int timeout) {
-	chassis.moveToPose(x, y, theta, 100000, {.lead = 0.15, .maxSpeed = 127, .minSpeed = 70, .earlyExitRange = 1}, false);
-	resetUsingGPS();
-}
-
 /**
  * Runs the user autonomous code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
