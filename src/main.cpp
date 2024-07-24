@@ -149,12 +149,12 @@ void autonomous() {
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	if (color == 0 && autonType == 0 && matchType == 0) {
-		soloAutonWinPointR();
-	} else if (color == 0 && autonType == 1 && matchType == 0) {
-		autonR1();
-	} else if (color == 0 && autonType == 2 && matchType == 0) {
-		autonR2();
+	if (autonType == 0 && matchType == 0) {
+		soloAutonWinPoint();
+	} else if (autonType == 1 && matchType == 0) {
+		auton1();
+	} else if (autonType == 2 && matchType == 0) {
+		auton2();
 	}
 
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));

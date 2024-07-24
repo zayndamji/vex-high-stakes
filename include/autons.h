@@ -1,6 +1,6 @@
 // void autonSquareTest();
 // void autonFullFieldTest();
-void autonR1();
-void autonR2();
-void soloAutonWinPointR();
+void auton1();
+void auton2();
+void soloAutonWinPoint();
 void autonTest();

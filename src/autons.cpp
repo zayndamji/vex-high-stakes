@@ -42,7 +42,7 @@ void autonFullFieldTest() {
 	}
 }
 
-void autonR1() {
+void auton1() {
 	setPosition(-50, 24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
@@ -93,7 +93,7 @@ void autonR1() {
 	rightMotorGroup.move(0);
 }
 
-void autonR2() {
+void auton2() {
 	setPosition(-50, -24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
@@ -148,7 +148,7 @@ void autonR2() {
 	moveToPoint(-10, -10, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 }
 
-void soloAutonWinPointR() {
+void soloAutonWinPoint() {
 	setPosition(-62, 12, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
