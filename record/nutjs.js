@@ -87,5 +87,5 @@ async function screenshot(outfile) {
 }
 
 module.exports = {
-  goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, setClipboard, screenshot, multiClick, doubleClick
+  goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, setClipboard, screenshot, multiClick, doubleClick, keyboard
 };

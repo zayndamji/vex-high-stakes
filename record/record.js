@@ -1,4 +1,4 @@
-const { goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, screenshot, multiClick, doubleClick } = require('./nutjs');
+const { goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, screenshot, multiClick, doubleClick, keyboard } = require('./nutjs');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -14,8 +14,8 @@ async function goToApplication(name) {
 }
 
 async function run() {
-  let log = new Date(Date.now()).toLocaleString() + '\n';
-  console.log(log);
+  let fullLog = new Date(Date.now()).toLocaleString() + '\n';
+  let log = fullLog;
 
   await type(Key.AudioPause);
 
@@ -26,7 +26,7 @@ async function run() {
   proc.stdout.on('data', (chunk) => {
     chunk = chunk.toString().trim();
     console.log(chunk);
-    log += chunk + '\n';
+    fullLog += chunk + '\n';
 
     if (chunk == 'Established terminal connection') {
       step = 1;
@@ -36,7 +36,12 @@ async function run() {
       step = 2;
     }
 
+    if (chunk.startsWith('Temperatures:') || chunk.startsWith('Battery Level:')) {
+      log += chunk + '\n';
+    }
+
     if (chunk.startsWith('Autonomous Duration:')) {
+      log += chunk + '\n';
       step = 3;
       proc.kill();
     }
@@ -67,9 +72,39 @@ async function run() {
   await type(Key.AudioPause);
 
   const recentFile = fs.readdirSync(recordingsDir).at(-1);
+
+  fs.writeFileSync(path.join(recordingsDir, recentFile.replace('.mov', '.txt')), fullLog);
+  console.log('\n' + log);
+
+  await goToApplication('Slac');
+  await sleep(500);
+  await goto(230, 247);
+  await click();
+  await sleep(200);
+
+  await type(Key.U, [Key.LeftSuper]);
+  await sleep(200);
+  await goto(391, 442);
+  await click();
+  await sleep(200);
+  await goto(550, 325);
+  await doubleClick();
+  await sleep(500);
+
+  await type(Key.U, [Key.LeftSuper]);
+  await sleep(200);
+  await goto(391, 442);
+  await click();
+  await sleep(200);
+  await goto(550, 307);
+  await doubleClick();
+  await sleep(500);
+
+  await type(log.replace(/\n/gi, ' | '));
+  await type(Key.Enter);
+  await sleep(200);
+
   spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
   await sleep(1000);
   await type(Key.Space);
-
-  fs.writeFileSync(path.join(recordingsDir, recentFile.replace('.mov', '.txt')), log);
 } run();
