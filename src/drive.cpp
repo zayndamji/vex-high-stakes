@@ -24,6 +24,7 @@ void moveToPoint(float x, float y, lemlib::MoveToPointParams params, bool async,
 
 void moveToPose(float x, float y, float theta, lemlib::MoveToPoseParams params, bool async, int timeout) {
   if (color == 1) {
+    theta = 360-theta;
     x = -x;
   }
 
