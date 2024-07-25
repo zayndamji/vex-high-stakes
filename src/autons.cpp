@@ -143,9 +143,10 @@ void auton2() {
 	pros::delay(900);
 
 	toggle_intake(true);
-	moveToPoint(-26, -22, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-10, -10, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-10, -10, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-22, -22, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-11, -11, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-11, -11, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 }
 
 void soloAutonWinPoint() {
