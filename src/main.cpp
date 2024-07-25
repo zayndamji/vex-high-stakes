@@ -46,22 +46,23 @@ void auto_intake() {
 
 			int iterator = 0;
 			while (iterator++ < 10 && intakeDirection != 0) {
-				// printf("%lf, %lf, %d, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), intakeDirection, iterator);
 				pros::delay(20);
 			}
+			printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "OK", iterator);
 
 			iterator = 0;
-			while (iterator++ < 4 && intake.get_actual_velocity() < 50 && rightIntake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
+			while (iterator++ < 2 && intake.get_actual_velocity() < 50 && rightIntake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
 				pros::delay(20);
+				printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "STUCK", iterator);
 			}
 
-			if (iterator == 4) {
+			if (iterator == 3) {
 				intake.move(-127);
 				rightIntake.move(-127);
 
 				iterator = 0;
 				while (iterator++ < 15 && intakeDirection != 0) {
-					printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "ERROR", iterator);
+					printf("%lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "REV", iterator);
 					pros::delay(20);
 				}
 			}
