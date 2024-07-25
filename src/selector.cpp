@@ -68,11 +68,11 @@ static void event_handler(lv_event_t * e) {
         autonType = 0;
         break;
       case 3:
-        printf("Left\n");
+        printf("Zone 1\n");
         autonType = 1;
         break;
       case 4:
-        printf("Right\n");
+        printf("Zone 2\n");
         autonType = 2;
         break;
       case 5:
@@ -116,8 +116,8 @@ void lvgl_screen_init() {
   create_button("Blue", 230, 50, 245, 5);
   
   create_button("AWP", 150, 50, 5, 60);
-  create_button("Left", 150, 50, 160, 60);
-  create_button("Right", 150, 50, 315, 60);
+  create_button("Zone 1", 150, 50, 160, 60);
+  create_button("Zone 2", 150, 50, 315, 60);
 
   create_button("Quals", 230, 50, 5, 115);
   create_button("Elims", 230, 50, 245, 115);

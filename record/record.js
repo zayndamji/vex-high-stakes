@@ -1,4 +1,4 @@
-const { goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, screenshot, multiClick, doubleClick, keyboard } = require('./nutjs');
+const { goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getClipboard, screenshot, multiClick, doubleClick, keyboard, setClipboard } = require('./nutjs');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -36,7 +36,11 @@ async function run() {
       step = 2;
     }
 
-    if (chunk.startsWith('Temperatures:') || chunk.startsWith('Battery Level:')) {
+    if (chunk.startsWith('Temperatures:') ||
+        chunk.startsWith('Battery Level:') ||
+        chunk.startsWith('Autonomous Color:') ||
+        chunk.startsWith('Autonomous Type:') ||
+        chunk.startsWith('Match Type:')) {
       log += chunk + '\n';
     }
 
@@ -100,7 +104,8 @@ async function run() {
   await doubleClick();
   await sleep(500);
 
-  await type(log.replace(/\n/gi, ' | '));
+  await setClipboard(log);
+  await type(Key.V, [Key.LeftSuper]);
   await type(Key.Enter);
   await sleep(200);
 
