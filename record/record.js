@@ -2,6 +2,7 @@ const { goto, dragto, click, type, waitUntilMouseMovement, Key, rightClick, getC
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const { spawn } = require('child_process');
 const fs = require('fs');
+const sendFiles = require('./slack');
 const path = require('path');
 
 const recordingsDir = process.env.RECORDINGS_DIR;
@@ -73,41 +74,19 @@ async function run() {
 
   await type(Key.AudioPause);
 
+  spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
+  await sleep(1000);
+  await type(Key.Space);
+
+  // upload log and media to Slack
+
   const recentFile = fs.readdirSync(recordingsDir).at(-1);
 
   fs.writeFileSync(path.join(recordingsDir, recentFile.replace('.mov', '.txt')), fullLog);
   console.log('\n' + log);
 
-  await goToApplication('Slac');
-  await sleep(500);
-  await goto(230, 247);
-  await click();
-  await sleep(200);
-
-  await type(Key.U, [Key.LeftSuper]);
-  await sleep(200);
-  await goto(391, 442);
-  await click();
-  await sleep(200);
-  await goto(550, 325);
-  await doubleClick();
-  await sleep(500);
-
-  await type(Key.U, [Key.LeftSuper]);
-  await sleep(200);
-  await goto(391, 442);
-  await click();
-  await sleep(200);
-  await goto(550, 307);
-  await doubleClick();
-  await sleep(500);
-
-  await setClipboard(log);
-  await type(Key.V, [Key.LeftSuper]);
-  await type(Key.Enter);
-  await sleep(200);
-
-  spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
-  await sleep(1000);
-  await type(Key.Space);
+  await sendFiles(log, [
+    path.join(recordingsDir, recentFile),
+    path.join(recordingsDir, recentFile.replace('.mov', '.txt'))
+  ]);
 } run();
