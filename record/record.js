@@ -38,9 +38,7 @@ async function run() {
 
     if (chunk.startsWith('Temperatures:') ||
         chunk.startsWith('Battery Level:') ||
-        chunk.startsWith('Autonomous Color:') ||
-        chunk.startsWith('Autonomous Type:') ||
-        chunk.startsWith('Match Type:')) {
+        chunk.startsWith('Autonomous Type:')) {
       log += chunk + '\n';
     }
 

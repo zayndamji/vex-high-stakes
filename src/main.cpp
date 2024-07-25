@@ -156,9 +156,9 @@ void autonomous() {
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	printf("Autonomous Color: %s\n", ((color == 0) ? "Red" : "Blue"));
-	printf("Autonomous Type: %s\n", ((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")));
-	printf("Match Type: %s\n", ((matchType == 0) ? "Quals" : "Elims"));
+	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
+																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
+																				((matchType == 0) ? "Quals" : "Elims"));
 
 	if (autonType == 0 && matchType == 0) {
 		soloAutonWinPoint();
