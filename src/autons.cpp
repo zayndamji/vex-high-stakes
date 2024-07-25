@@ -167,7 +167,7 @@ void soloAutonWinPoint() {
 	turnToHeading(350, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(1200);
-	moveToPoint(-25, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-25, 45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
 
 	moveToPoint(-47, 28, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -188,15 +188,14 @@ void soloAutonWinPoint() {
 
 	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
-	pros::delay(400);
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	
-	turnToPoint(-12, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
+	turnToPoint(-15, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
 
-	moveToPoint(-12, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-12, -12, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 }
 
