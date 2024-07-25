@@ -158,7 +158,7 @@ void autonomous() {
 
 	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
 																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
-																				((matchType == 0) ? "Quals" : "Elims"));
+																				((matchType == 0) ? "Quals" : ((matchType == 1) ? "Elims" : "Skills")));
 
 	if (autonType == 0 && matchType == 0) {
 		soloAutonWinPoint();
@@ -166,6 +166,8 @@ void autonomous() {
 		auton1();
 	} else if (autonType == 2 && matchType == 0) {
 		auton2();
+	} else if (autonType == 2 && matchType == 0) {
+		skills();
 	}
 
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));

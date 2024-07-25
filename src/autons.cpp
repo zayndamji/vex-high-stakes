@@ -200,4 +200,8 @@ void soloAutonWinPoint() {
 	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 }
 
+void skills() {
+	
+}
+
 void autonTest() { }
