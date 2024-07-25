@@ -166,7 +166,7 @@ void autonomous() {
 		auton1();
 	} else if (autonType == 2 && matchType == 0) {
 		auton2();
-	} else if (autonType == 2 && matchType == 0) {
+	} else if (matchType == 2) {
 		skills();
 	}
 
