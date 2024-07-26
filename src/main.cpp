@@ -156,9 +156,13 @@ void autonomous() {
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
-																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
-																				((matchType == 0) ? "Quals" : ((matchType == 1) ? "Elims" : "Skills")));
+	if (matchType != 2) {
+		printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
+																					((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
+																					((matchType == 0) ? "Quals" : "Elims"));
+	} else {
+		printf("Autonomous Type: Skills\n");
+	}
 	
 	if (matchType == 2) {
 		skills();
