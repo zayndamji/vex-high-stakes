@@ -18,7 +18,7 @@ async function run() {
   let fullLog = new Date(Date.now()).toLocaleString() + '\n';
   let log = fullLog;
 
-  await type(Key.AudioPause);
+  // await type(Key.AudioPause);
 
   let step = 0;
 
@@ -72,15 +72,15 @@ async function run() {
   await sleep(1500);
   await type(Key.R, [Key.LeftSuper]);
 
-  await type(Key.AudioPause);
+  // await type(Key.AudioPause);
+
+  const recentFile = fs.readdirSync(recordingsDir).at(-1);
 
   spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
   await sleep(1000);
   await type(Key.Space);
 
   // upload log and media to Slack
-
-  const recentFile = fs.readdirSync(recordingsDir).at(-1);
 
   fs.writeFileSync(path.join(recordingsDir, recentFile.replace('.mov', '.txt')), fullLog);
   console.log('\n' + log);
