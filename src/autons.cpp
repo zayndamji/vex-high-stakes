@@ -2,6 +2,7 @@
 #include "drive.h"
 #include "main.h"
 #include "pros/rtos.hpp"
+#include "selector.h"
 
 void autonSquareTest() {
 	inertial.set_heading(0);
@@ -84,13 +85,18 @@ void auton1() {
 	rightMotorGroup.move(-20);
 	pros::delay(1200);
 
-	toggle_intake(true);
-	moveToPose(-11, 13, 135, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1});
-	leftMotorGroup.move(20);
-	rightMotorGroup.move(20);
-	pros::delay(600);
-	leftMotorGroup.move(0);
-	rightMotorGroup.move(0);
+	if (matchType == 0) {
+		toggle_intake(true);
+		moveToPose(-11, 13, 135, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1});
+		leftMotorGroup.move(20);
+		rightMotorGroup.move(20);
+		pros::delay(600);
+		leftMotorGroup.move(0);
+		rightMotorGroup.move(0);
+	} else {
+		leftMotorGroup.move(0);
+		rightMotorGroup.move(0);
+	}
 }
 
 void auton2() {
@@ -142,11 +148,16 @@ void auton2() {
 	toggle_intake(true);
 	pros::delay(900);
 
-	toggle_intake(true);
-	moveToPoint(-22, -22, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-11, -11, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-11, -11, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	if (matchType == 0) {
+		toggle_intake(true);
+		moveToPoint(-22, -22, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-11, -11, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-11, -11, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	} else {
+		leftMotorGroup.move(0);
+		rightMotorGroup.move(0);
+	}
 }
 
 void soloAutonWinPoint() {
@@ -196,8 +207,10 @@ void soloAutonWinPoint() {
 	toggle_clamp();
 	toggle_intake(true);
 
-	moveToPoint(-12, -12, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
-	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	if (matchType == 0) {
+		moveToPoint(-12, -12, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
+		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	}
 }
 
 void skills() {

@@ -159,15 +159,17 @@ void autonomous() {
 	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
 																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
 																				((matchType == 0) ? "Quals" : ((matchType == 1) ? "Elims" : "Skills")));
-
-	if (autonType == 0 && matchType == 0) {
-		soloAutonWinPoint();
-	} else if (autonType == 1 && matchType == 0) {
-		auton1();
-	} else if (autonType == 2 && matchType == 0) {
-		auton2();
-	} else if (matchType == 2) {
+	
+	if (matchType == 2) {
 		skills();
+	}
+
+	if (autonType == 0) {
+		soloAutonWinPoint();
+	} else if (autonType == 1) {
+		auton1();
+	} else if (autonType == 2) {
+		auton2();
 	}
 
 	toggle_odom_lift();
