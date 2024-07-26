@@ -76,8 +76,8 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
                         sensors // odometry sensors
 );
 
-// pros::GPS leftGPS(8, inchesToMeters(-3.25), inchesToMeters(4.75));
-// pros::GPS rightGPS(14, inchesToMeters(3.25), inchesToMeters(4.75));
+pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
+pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
 
 pros::Motor intake(7, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor rightIntake(-5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);

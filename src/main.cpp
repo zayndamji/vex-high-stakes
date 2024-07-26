@@ -10,7 +10,7 @@ double metersToInches(double m) {
 }
 
 double inchesToMeters(double in) {
-	return in / 39.37;
+	return in / 39.3701;
 }
 
 double average(double num1, double num2) {
@@ -164,7 +164,7 @@ void autonomous() {
 		skills();
 	}
 
-	if (autonType == 0) {
+	else if (autonType == 0) {
 		soloAutonWinPoint();
 	} else if (autonType == 1) {
 		auton1();
