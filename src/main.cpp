@@ -172,8 +172,6 @@ void autonomous() {
 		auton2();
 	}
 
-	toggle_odom_lift();
-
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
@@ -191,10 +189,9 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	// toggle_odom_lift();
-
 	autonomous();
 	auto_intake_on = false;
+	toggle_odom_lift();
 
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
