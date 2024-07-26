@@ -170,6 +170,8 @@ void autonomous() {
 		skills();
 	}
 
+	toggle_odom_lift();
+
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
