@@ -214,26 +214,15 @@ void soloAutonWinPoint() {
 }
 
 void skills() {
-	setPosition(-54.5, -3, 90);
+	setPosition(-62.75, -3, 90);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	turnToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-	chassis.waitUntil(30);
-	toggle_intake(true);
-	chassis.waitUntilDone();
-	moveToPoint(-48, 2, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	toggle_clamp();
+	leftMotorGroup.move(-50);
+	rightMotorGroup.move(-50);
 	pros::delay(200);
 	toggle_intake(true);
-	chassis.waitUntilDone();
-	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-
-	toggle_clamp();
-	leftMotorGroup.move(-60);
-	rightMotorGroup.move(-60);
-	pros::delay(400);
-	toggle_intake(true);
-	pros::delay(600);
+	pros::delay(500);
 
 	moveToPoint(-24, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
@@ -255,7 +244,7 @@ void skills() {
 	turnToPoint(-48, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, -56, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(0, -58, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPose(-56, 56, 135, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(-56, 56, 45, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	leftMotorGroup.move(-40);
@@ -264,13 +253,11 @@ void skills() {
 	toggle_clamp();
 	pros::delay(400);
 
-	moveToPoint(0, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-44, 24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake(true);
-	moveToPose(-48, 24, 90, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, 24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(-48, 24, 180, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	pros::delay(200);
-	toggle_intake(true);
 
 	turnToPoint(-48, 56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -282,9 +269,12 @@ void skills() {
 	moveToPoint(-56, 48, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(0, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(500);
 
+	turnToPoint(-56, 56, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPose(-56, 56, 135, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	leftMotorGroup.move(-40);
 	rightMotorGroup.move(-40);
@@ -292,15 +282,13 @@ void skills() {
 	toggle_clamp();
 	pros::delay(400);
 
-	moveToPoint(0, 58, {.maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 1});
+	moveToPoint(24, 48, {.maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 1});
 	toggle_intake(true);
-	turnToPoint(26, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(26, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	pros::delay(300);
+	turnToPoint(24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(500);
 	toggle_intake(true);
 	chassis.waitUntilDone();
-	pros::delay(100);
-	toggle_intake(true);
 
 	turnToPoint(48, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(48, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
@@ -343,10 +331,9 @@ void skills() {
 
 	moveToPoint(58, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(58, 24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(58, 24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	chassis.waitUntil(21);
+	moveToPoint(58, 24, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
-	chassis.waitUntilDone();
+	pros::delay(200);
 }
 
 void autonTest() { }
