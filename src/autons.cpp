@@ -201,8 +201,8 @@ void soloAutonWinPoint() {
 	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(1200);
 	
-	pros::delay(800);
 	turnToPoint(-15, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
