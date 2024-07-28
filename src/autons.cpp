@@ -111,19 +111,23 @@ void auton1() {
 }
 
 void auton2() {
+	// setup auton
 	setPosition(-50, -24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
+	// clamp onto goal M2
 	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1.5});
 	chassis.waitUntil(14);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	
+	// turn and intake ring 9
 	turnToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(300);
 	moveToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
+	// drop goal M2
 	turnToHeading(0, {.direction = lemlib::AngularDirection::CCW_COUNTERCLOCKWISE, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_clamp();
@@ -131,20 +135,25 @@ void auton2() {
 	chassis.waitUntilDone();
 	pros::delay(100);
 
+	// clamp onto goal M3 and score ring 9
 	turnToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1}, true);
 	chassis.waitUntil(15);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	toggle_intake(true);
 
+	// go towards alliance stake and drop goal
 	moveToPoint(-43, -28, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-47, 2, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake_riser();
 	toggle_clamp();
 
+	// intake ring 5
+	toggle_intake_riser();
 	moveToPoint(-47, 2, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
+
+	// push ring out of the way
 	intakeRiserState = true;
 	moveToPoint(-47, -1, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-54, -1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -153,8 +162,9 @@ void auton2() {
 	toggle_intake(true);
 	turnToHeading(120, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_clamp();
 
+	// score on alliance stake using voltage control
+	toggle_clamp();
 	leftMotorGroup.move(-40);
 	rightMotorGroup.move(-40);
 	pros::delay(500);
