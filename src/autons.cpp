@@ -59,9 +59,9 @@ void auton1() {
 	toggle_intake(true);
 	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 45, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
+	pros::delay(300);
 
 	// turn and drive to ring 2, wait there to intake
-	pros::delay(300);
 	turnToPoint(-12, 45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-12, 45, {.maxSpeed = 30, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
