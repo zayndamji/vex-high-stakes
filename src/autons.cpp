@@ -44,49 +44,60 @@ void autonFullFieldTest() {
 }
 
 void auton1() {
+	// setup auton
 	setPosition(-50, 24, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
+	// clamp onto mobile goal 1
 	moveToPoint(-24, 24, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	chassis.waitUntil(16);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
+	// turn towards ring 1, turn on intake, and intake the ring
 	turnToPoint(-24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 45, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
 
+	// turn and drive to ring 2, wait there to intake
 	pros::delay(300);
 	turnToPoint(-12, 45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-12, 45, {.maxSpeed = 30, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
 
+	// turn and drive to ring 3, wait there to intake
 	moveToPoint(-24, 45, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-10, 51, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
 
+	// go towards ring 5 and unclamp goal
 	moveToPoint(-44, 28, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-48, 0, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake_riser();
 	toggle_clamp();
 
+	// intake top ring on ring stack 5 using intake riser
+	toggle_intake_riser();
 	moveToPoint(-48, 2, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
+
+	// turn towards alliance stake and get very close
 	intakeRiserState = true;
 	turnToPoint(-72, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = false;
 	toggle_intake(true);
-
 	toggle_clamp();
 	moveToPose(-61, 0, 90, {.forwards = false, .lead = 0.2, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// use voltage control for last part of movement
 	toggle_intake(true);
 	leftMotorGroup.move(-20);
 	rightMotorGroup.move(-20);
 	pros::delay(1200);
+	toggle_intake(true);
 
 	if (matchType == 0) {
-		toggle_intake(true);
+		// contact ladder
 		moveToPose(-11, 13, 135, {.lead = 0.2, .maxSpeed = 127, .minSpeed = 20, .earlyExitRange = 1});
 		leftMotorGroup.move(20);
 		rightMotorGroup.move(20);
