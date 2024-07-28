@@ -108,10 +108,10 @@ void auton2() {
 	toggle_clamp();
 	chassis.waitUntilDone();
 	
-	turnToPoint(-24, -45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(300);
-	moveToPoint(-24, -45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToHeading(0, {.direction = lemlib::AngularDirection::CCW_COUNTERCLOCKWISE, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(100);
@@ -120,31 +120,33 @@ void auton2() {
 	chassis.waitUntilDone();
 	pros::delay(100);
 
-	turnToPoint(-6, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-6, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	chassis.waitUntil(15);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	toggle_intake(true);
 
 	moveToPoint(-43, -28, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-47, -1, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-47, 2, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 	toggle_clamp();
 
-	moveToPoint(-47, -1, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-47, 2, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 	intakeRiserState = true;
-	turnToHeading(120, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-61, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-47, -1, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-54, -1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-54, -1, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = false;
 	toggle_intake(true);
+	turnToHeading(120, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 
-	moveToPose(-61, 1, 90, {.forwards = false, .lead = 0.2, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	leftMotorGroup.move(-20);
-	rightMotorGroup.move(-20);
-	pros::delay(300);
+	leftMotorGroup.move(-40);
+	rightMotorGroup.move(-40);
+	pros::delay(500);
 	toggle_intake(true);
 	pros::delay(900);
 
@@ -315,17 +317,16 @@ void skills() {
 	pros::delay(500);
 	toggle_intake(true);
 	intakeRiserState = false;
-	moveToPoint(48, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
-	turnToHeading(310, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(300, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	pros::delay(200);
-	leftMotorGroup.move(-60);
-	rightMotorGroup.move(-60);
-	pros::delay(600);
+	leftMotorGroup.move(-30);
+	rightMotorGroup.move(-30);
+	pros::delay(1000);
 	leftMotorGroup.move(60);
 	rightMotorGroup.move(60);
-	pros::delay(200);
+	pros::delay(300);
 
 	moveToPose(45, 0, 0, {.lead = 0.3, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -341,8 +342,8 @@ void skills() {
 	toggle_intake(true);
 	turnToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 60, .earlyExitRange = 1});
-	leftMotorGroup.move(-40);
-	rightMotorGroup.move(-40);
+	leftMotorGroup.move(-30);
+	rightMotorGroup.move(-30);
 	pros::delay(1700);
 
 	moveToPose(24, 24, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
