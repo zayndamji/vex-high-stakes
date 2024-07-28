@@ -1,5 +1,6 @@
 #include "main.h"
 #include "config.h"
+#include "pros/misc.h"
 #include "pros/misc.hpp"
 #include "selector.h"
 
@@ -197,14 +198,25 @@ void opcontrol() {
 	auto_intake_on = false;
 	toggle_odom_lift();
 
+	int speed = 127;
 	while (true) {
+		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+		// 	speed += 5;
+		// 	if (speed > 125) speed = 127;
+		// 	controller.print(2, 0, "%d   ", speed);
+		// } else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+		// 	speed -= 5;
+		// 	if (speed < 0) speed = 0;
+		// 	controller.print(2, 0, "%d   ", speed);
+		// }
+		
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-			intake.move(127);
-			rightIntake.move(127);
+			intake.move(speed);
+			rightIntake.move(speed);
 			intakeDirection = 1;
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-			intake.move(-127);
-			rightIntake.move(-127);
+			intake.move(-speed);
+			rightIntake.move(-speed);
 			intakeDirection = -1;
 		} else {
 			intake.move(0);
