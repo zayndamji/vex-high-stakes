@@ -91,7 +91,7 @@ void auto_intake() {
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	lvgl_screen_init(); // initialize lvgl screen
+	// lvgl_screen_init(); // initialize lvgl screen
 
 	// printf("Program start.\n");
 
@@ -101,17 +101,17 @@ void initialize() {
 	verticalEncoder.set_data_rate(5);
 	horizontalEncoder.set_data_rate(5);
 
-	pros::Task screen_task([&]() {
-		char text[80];
-		while (true) {
-			lemlib::Pose odomPos = chassis.getPose();
+	// pros::Task screen_task([&]() {
+	// 	char text[80];
+	// 	while (true) {
+	// 		lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf, %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), rightIntake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-			lv_label_set_text(stats_label, text);
+	// 		sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf, %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), rightIntake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	// 		lv_label_set_text(stats_label, text);
 
-			pros::delay(200);
-		}
-	});
+	// 		pros::delay(200);
+	// 	}
+	// });
 	
 	pros::Task intake_task(auto_intake);
 }
