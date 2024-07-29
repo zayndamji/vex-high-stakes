@@ -184,9 +184,11 @@ void auton2() {
 }
 
 void soloAutonWinPoint() {
+	// setup auton
 	setPosition(-62, 24, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
+	// curve into partner robot and intake their preload
 	moveToPoint(-59, 43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true, 1000);
 	pros::delay(100);
 	toggle_intake(true);
@@ -194,43 +196,50 @@ void soloAutonWinPoint() {
 	toggle_intake(true);
 	chassis.waitUntilDone();
 
+	// clamp onto mobile goal 1
 	moveToPose(-24, 24, 270, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(32);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
+	// turn towards and intake ring 1
 	turnToHeading(350, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(1200);
 	moveToPoint(-25, 45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
 
+	// move towards ring stack 5 and intake top ring
 	moveToPoint(-47, 28, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-50, 0, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake_riser();
 	toggle_clamp();
-
+	toggle_intake_riser();
 	moveToPoint(-50, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
+	
+	// pick up mobile goal 2 and score ring
 	intakeRiserState = true;
-
 	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	intakeRiserState = false;
 	toggle_intake(true);
 	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(27);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
+	// pick up ring 9
 	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(1200);
 	
+	// turn towards ladder
 	turnToPoint(-15, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
 
 	if (matchType == 0) {
+		// contact ladder
 		moveToPoint(-12, -12, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	}
@@ -339,7 +348,7 @@ void skills() {
 	toggle_intake(true);
 	intakeRiserState = false;
 
-	turnToHeading(300, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	pros::delay(200);
 	leftMotorGroup.move(-30);
@@ -370,8 +379,8 @@ void skills() {
 	moveToPose(24, 24, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_odom_lift();
 	toggle_climb();
-	leftMotorGroup.move(50);
-	rightMotorGroup.move(50);
+	leftMotorGroup.move(80);
+	rightMotorGroup.move(80);
 	pros::delay(1600);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
