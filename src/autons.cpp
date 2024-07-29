@@ -246,13 +246,13 @@ void soloAutonWinPoint() {
 }
 
 void skills() {
-	setPosition(-62.75, -3, 90);
+	setPosition(-58, -3, 90);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	toggle_clamp();
 	leftMotorGroup.move(-50);
 	rightMotorGroup.move(-50);
-	pros::delay(200);
+	pros::delay(500);
 	toggle_intake(true);
 	pros::delay(500);
 
@@ -341,50 +341,53 @@ void skills() {
 	moveToPoint(48, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
 
-	turnToPoint(48, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(48, -54, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = true;
-	moveToPoint(48, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, -54, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(500);
 	toggle_intake(true);
 	intakeRiserState = false;
 
-	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(295, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	pros::delay(200);
-	leftMotorGroup.move(-30);
-	rightMotorGroup.move(-30);
+	leftMotorGroup.move(60);
+	rightMotorGroup.move(60);
+	pros::delay(200);
+	leftMotorGroup.move(-40);
+	rightMotorGroup.move(-40);
 	pros::delay(1000);
 	leftMotorGroup.move(60);
 	rightMotorGroup.move(60);
 	pros::delay(300);
 
-	moveToPose(45, 0, 0, {.lead = 0.3, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPose(45, -1, 0, {.lead = 0.3, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(61, 2, 270, {.forwards = false, .lead = 0.3, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-40);
 	rightMotorGroup.move(-40);
-	pros::delay(700);
+	pros::delay(300);
 	toggle_intake(true);
-	pros::delay(1700);
+	pros::delay(2000);
 
 	moveToPoint(57, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
 	turnToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 60, .earlyExitRange = 1});
-	leftMotorGroup.move(-30);
-	rightMotorGroup.move(-30);
+	leftMotorGroup.move(-25);
+	rightMotorGroup.move(-25);
 	pros::delay(1700);
 
 	moveToPose(24, 24, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_odom_lift();
 	toggle_climb();
-	leftMotorGroup.move(80);
-	rightMotorGroup.move(80);
-	pros::delay(1600);
+	leftMotorGroup.move(60);
+	rightMotorGroup.move(60);
+	pros::delay(700);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
-	pros::delay(400);
 	toggle_climb();
 }
 
