@@ -171,10 +171,8 @@ void autonomous() {
 
 	else if (autonType == 0) {
 		soloAutonWinPoint();
-	} else if (autonType == 1 && matchType == 0) {
+	} else if (autonType == 1) {
 		auton1();
-	} else if (autonType == 1 && matchType == 1) {
-		auton1Elims();
 	} else if (autonType == 2) {
 		auton2();
 	}
