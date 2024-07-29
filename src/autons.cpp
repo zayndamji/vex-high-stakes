@@ -110,6 +110,27 @@ void auton1() {
 	}
 }
 
+void auton1Elims() {
+	// setup auton
+	setPosition(-50, 24, 270);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	// clamp onto mobile goal 1
+	moveToPoint(-25, 24, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(16);
+	toggle_clamp();
+	chassis.waitUntilDone();
+
+	turnToPoint(-12, 42, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+	moveToPoint(-12, 42, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
+	turnToPoint(-12, 50, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	moveToPoint(-12, 50, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	pros::delay(300);
+}
+
 void auton2() {
 	// setup auton
 	setPosition(-50, -24, 270);
