@@ -341,29 +341,26 @@ void skills() {
 	moveToPoint(48, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
 
-	turnToPoint(48, -54, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(53, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = true;
-	moveToPoint(48, -54, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(500);
-	toggle_intake(true);
-	intakeRiserState = false;
+	moveToPoint(53, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToHeading(295, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	intakeRiserState = false;
+	toggle_intake(true);
 	toggle_clamp();
-	pros::delay(200);
-	leftMotorGroup.move(60);
-	rightMotorGroup.move(60);
 	pros::delay(200);
 	leftMotorGroup.move(-40);
 	rightMotorGroup.move(-40);
 	pros::delay(1000);
 	leftMotorGroup.move(60);
 	rightMotorGroup.move(60);
-	pros::delay(300);
+	pros::delay(400);
 
-	moveToPose(45, -1, 0, {.lead = 0.3, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(45, -1, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPose(61, 2, 270, {.forwards = false, .lead = 0.3, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(61, 2, {.forwards = false, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
+	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-40);
 	rightMotorGroup.move(-40);
@@ -380,14 +377,9 @@ void skills() {
 	rightMotorGroup.move(-25);
 	pros::delay(1700);
 
-	moveToPose(24, 24, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_odom_lift();
 	toggle_climb();
-	leftMotorGroup.move(60);
-	rightMotorGroup.move(60);
-	pros::delay(700);
-	leftMotorGroup.move(0);
-	rightMotorGroup.move(0);
+	moveToPose(6, 6, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+	toggle_odom_lift();
 	toggle_climb();
 }
 
