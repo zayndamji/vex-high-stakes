@@ -50,12 +50,12 @@ void auto_intake() {
 			while (iterator++ < 10 && intakeDirection != 0) {
 				pros::delay(20);
 			}
-			printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "OK", iterator);
+			// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "OK", iterator);
 
 			iterator = 0;
 			while (iterator++ < 2 && intake.get_actual_velocity() < 50 && rightIntake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
 				pros::delay(20);
-				printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "STUCK", iterator);
+				// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "STUCK", iterator);
 			}
 
 			if (iterator == 3) {
@@ -64,7 +64,7 @@ void auto_intake() {
 
 				iterator = 0;
 				while (iterator++ < 20 && intakeDirection != 0) {
-					printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "REV", iterator);
+					// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "REV", iterator);
 					pros::delay(20);
 				}
 			}
@@ -93,7 +93,7 @@ void auto_intake() {
 void initialize() {
 	lvgl_screen_init(); // initialize lvgl screen
 
-	printf("Program start.\n");
+	// printf("Program start.\n");
 
 	chassis.calibrate(); // calibrate sensors
 
@@ -147,7 +147,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 	stopwatch.reset();
-	printf("Autonomous started.\n");
+	// printf("Autonomous started.\n");
 
 	// autonTest();
 
