@@ -167,15 +167,17 @@ void auton2() {
 
 	// turn towards alliance stake and get very close
 	intakeRiserState = true;
-	turnToPoint(-57, -6, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(100, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-55, -3, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
-	moveToPoint(-57, -6, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-55, -3, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(300);
 	intakeRiserState = false;
 	toggle_intake(true);
 	chassis.waitUntilDone();
-	turnToPoint(-61, -2, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-61, -2, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+
+	turnToPoint(-59, -2, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-59, -2, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// use voltage control for last part of movement
