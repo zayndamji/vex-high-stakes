@@ -56,7 +56,7 @@ async function run() {
 
   await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
 
-  await goToApplication("Camo Stud");
+  await goToApplication("Camo");
 
   await sleep(2000);
   await type(Key.R, [Key.LeftSuper]);
@@ -68,7 +68,7 @@ async function run() {
   await goToApplication("Visual Studio Co");
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
 
-  await goToApplication("Camo Stud");
+  await goToApplication("Camo");
   await sleep(1500);
   await type(Key.R, [Key.LeftSuper]);
 

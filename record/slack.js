@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { WebClient } = require('@slack/web-api');
 const token = process.env.SLACK_TOKEN;
-console.log(token);
+// console.log(token);
 const web = new WebClient(token);
 
 async function sendFiles(msg, files, channelId = process.env.SLACK_CHANNEL_ID) {
