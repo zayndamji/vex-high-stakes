@@ -62,18 +62,21 @@ void auton1() {
 	moveToPoint(-11, 41, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5}, false, 300);
 
 	// intake ring 2
-	turnToPoint(-8.5, 54, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	moveToPoint(-8.5, 54, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	pros::delay(300);
+	turnToPoint(-8.5, 56, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	intakeRiserState = true;
+	moveToPoint(-8.5, 56, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	pros::delay(500);
 
 	// intake ring 1
-	moveToPoint(-24, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	moveToPoint(-24, 24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	intakeRiserState = false;
 	turnToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(100);
 
 	// go towards ring 5 and unclamp goal
-	moveToPoint(-45, 28, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-46.5, 28, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
 	toggle_clamp();
 	turnToPoint(-48, 5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -86,16 +89,18 @@ void auton1() {
 	intakeRiserState = true;
 	turnToHeading(100, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
-	moveToPoint(-56, 3, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-54, 3, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(500);
 	intakeRiserState = false;
 	toggle_intake(true);
 	chassis.waitUntilDone();
-	turnToHeading(75, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(70, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-61, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// use voltage control for last part of movement
-	leftMotorGroup.move(-100);
-	rightMotorGroup.move(-100);
+	leftMotorGroup.move(-60);
+	rightMotorGroup.move(-60);
 	pros::delay(200);
 	toggle_intake(true);
 	pros::delay(600);
@@ -116,7 +121,7 @@ void auton1() {
 		moveToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		pros::delay(200);
 		turnToHeading(135, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-14, 14, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-13, 13, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(135, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
