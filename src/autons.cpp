@@ -208,7 +208,7 @@ void soloAutonWinPoint() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// curve into partner robot and intake their preload
-	moveToPoint(-59, 43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true, 1000);
+	moveToPoint(-57, 43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true, 1000);
 	pros::delay(100);
 	toggle_intake(true);
 	pros::delay(400);
@@ -259,7 +259,7 @@ void soloAutonWinPoint() {
 
 	if (matchType == 0) {
 		// contact ladder
-		moveToPoint(-12, -12, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-13, -13, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	}
 }
