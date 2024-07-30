@@ -8,10 +8,8 @@ const path = require('path');
 const recordingsDir = process.env.RECORDINGS_DIR;
 
 async function goToApplication(name) {
-  await type(Key.Space, [Key.LeftSuper]);
-  await type(name);
-  await type(Key.Enter);
-  await sleep(100);
+  spawn('open', ['/Applications/' + name + '.app'], { stdio: ['inherit', 'inherit', 'inherit'] });
+  await sleep(200);
 }
 
 async function run() {
@@ -56,7 +54,7 @@ async function run() {
 
   await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
 
-  await goToApplication("Camo");
+  await goToApplication("Camo Studio");
 
   await sleep(2000);
   await type(Key.R, [Key.LeftSuper]);
@@ -65,10 +63,10 @@ async function run() {
     await sleep(20);
   }
 
-  await goToApplication("Visual Studio Co");
+  await goToApplication("Visual Studio Code");
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
 
-  await goToApplication("Camo");
+  await goToApplication("Camo Studio");
   await sleep(1500);
   await type(Key.R, [Key.LeftSuper]);
 
