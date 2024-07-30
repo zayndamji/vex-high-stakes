@@ -397,7 +397,7 @@ void skills() {
 	pros::delay(1700);
 
 	toggle_climb();
-	moveToPose(6, 6, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+	moveToPose(4, 4, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
 	toggle_odom_lift();
 	toggle_climb();
 }
