@@ -96,13 +96,17 @@ void auton1() {
 	turnToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-56, -1, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-60, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	if (color == 1) {
+		turnToPoint(-60, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	} else {
+		turnToPoint(-60, 1, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	}
 
 	// score on alliance stake using voltage control
 	toggle_clamp();
-	leftMotorGroup.move(-60);
-	rightMotorGroup.move(-60);
-	pros::delay(300);
+	leftMotorGroup.move(-40);
+	rightMotorGroup.move(-40);
+	pros::delay(500);
 	toggle_intake(true);
 	pros::delay(700);
 
@@ -122,7 +126,7 @@ void auton1() {
 		toggle_intake(true);
 		pros::delay(200);
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-12, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-13, 13, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
