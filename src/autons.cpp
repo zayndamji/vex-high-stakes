@@ -62,15 +62,14 @@ void auton1() {
 	moveToPoint(-11, 41, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5}, false, 300);
 
 	// intake ring 2
-	turnToPoint(-8.5, 56, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	turnToPoint(-8, 48, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	intakeRiserState = true;
-	moveToPoint(-8.5, 56, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	moveToPoint(-8, 48, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	pros::delay(500);
 
 	// intake ring 1
-	moveToPoint(-24, 24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	moveToPoint(-24, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 	intakeRiserState = false;
-	turnToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(100);
 
@@ -78,33 +77,34 @@ void auton1() {
 	moveToPoint(-46.5, 28, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
 	toggle_clamp();
-	turnToPoint(-48, 5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-47, 4, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
-	// intake top ring on ring stack 5 using intake riser
+	// intake ring 5
 	toggle_intake_riser();
-	moveToPoint(-48, 5, {.maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-47, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 
-	// turn towards alliance stake and get very close
+	// push ring out of the way
 	intakeRiserState = true;
-	turnToHeading(100, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_clamp();
-	moveToPoint(-54, 3, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	pros::delay(500);
+	turnToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = false;
+	moveToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(300);
 	toggle_intake(true);
 	chassis.waitUntilDone();
-	turnToHeading(70, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-61, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
-	// use voltage control for last part of movement
+	turnToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-56, -1, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-60, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+
+	// score on alliance stake using voltage control
+	toggle_clamp();
 	leftMotorGroup.move(-60);
 	rightMotorGroup.move(-60);
-	pros::delay(200);
+	pros::delay(300);
 	toggle_intake(true);
-	pros::delay(600);
-	toggle_intake(true);
+	pros::delay(700);
 
 	if (matchType == 1) {
 		// knock down stack
@@ -118,11 +118,12 @@ void auton1() {
 		turnToHeading(225, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		// contact ladder
-		moveToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_intake(true);
 		pros::delay(200);
-		turnToHeading(135, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-13, 13, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		turnToHeading(135, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-12, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
 
