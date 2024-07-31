@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Test",
+    "project_name": "Match",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -299,7 +299,7 @@
     },
     "upload_options": {
       "description": "Barcbots Getting There code for High Stakes.",
-      "slot": 3,
+      "slot": 1,
       "icon": "pros"
     },
     "use_early_access": false
