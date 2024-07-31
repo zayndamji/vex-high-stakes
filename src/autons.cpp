@@ -133,16 +133,16 @@ void auton2() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto goal M2
-	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1.5});
-	chassis.waitUntil(14);
+	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(16);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	
 	// turn and intake ring 9
-	turnToPoint(-24, -44.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(300);
-	moveToPoint(-24, -44.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// drop goal M2
 	turnToHeading(0, {.direction = lemlib::AngularDirection::CCW_COUNTERCLOCKWISE, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
@@ -153,8 +153,13 @@ void auton2() {
 	pros::delay(100);
 
 	// clamp onto goal M3 and score ring 9
-	turnToPoint(-5, -46, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-5, -46, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1}, true);
+	if (color == 1) {
+		turnToPoint(-5, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+		moveToPoint(-5, -48, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
+	} else {
+		turnToPoint(-5, -46, {.forwards = false, .maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
+		moveToPoint(-5, -46, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
+	}
 	chassis.waitUntil(15);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -179,7 +184,7 @@ void auton2() {
 
 	turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-56, 3.5, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, 500);
 	turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 	// score on alliance stake using voltage control
@@ -188,14 +193,14 @@ void auton2() {
 	rightMotorGroup.move(-40);
 	pros::delay(400);
 	toggle_intake(true);
-	pros::delay(900);
+	pros::delay(1100);
 
 	if (matchType == 0) {
 		// contact ladder
 		moveToPoint(-26, -22, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-10, -10, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-11, -11, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		leftMotorGroup.move(0);
