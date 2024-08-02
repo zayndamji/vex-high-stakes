@@ -357,14 +357,13 @@ void skills() {
 
 	// intake and save rings 3, 8 for future scoring
 	moveToPoint(0, 58, {.maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 1});
-	pros::delay(100);
 	toggle_intake(true);
 	turnToPoint(26, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(26, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(300);
 	toggle_intake(true);
 	chassis.waitUntilDone();
-	pros::delay(100);
+	pros::delay(50);
 	toggle_intake(true);
 
 	// clamp onto mobile goal 3
@@ -419,14 +418,14 @@ void skills() {
 	moveToPoint(57, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
-	turnToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(63, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 60, .earlyExitRange = 1});
+	turnToPoint(61, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(61, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 60, .earlyExitRange = 1});
 	leftMotorGroup.move(-25);
 	rightMotorGroup.move(-25);
 	pros::delay(1700);
 
 	toggle_climb();
-	moveToPose(4, 4, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+	moveToPose(5, 5, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
 	toggle_odom_lift();
 	toggle_climb();
 }
