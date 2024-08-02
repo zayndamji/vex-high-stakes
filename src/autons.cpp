@@ -418,7 +418,7 @@ void skills() {
 	// score ring 24 on blue alliance stake
 	moveToPoint(45, -1, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(61, 2, {.forwards = false, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(61, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-40);
