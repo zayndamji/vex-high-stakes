@@ -76,7 +76,7 @@ void auton1() {
 	// go towards ring 5 and unclamp goal
 	moveToPoint(-46.5, 28, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
-	toggle_clamp();
+	if (withAllianceStake) toggle_clamp();
 
 	if (withAllianceStake) {
 		turnToPoint(-47, 4, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
@@ -120,6 +120,7 @@ void auton1() {
 		turnToPoint(-54, 63, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_doinker();
 		moveToPoint(-58, 63, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) toggle_clamp();
 		leftMotorGroup.move(50);
 		rightMotorGroup.move(50);
 		pros::delay(300);
@@ -131,6 +132,7 @@ void auton1() {
 		toggle_intake(true);
 		pros::delay(200);
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) toggle_clamp();
 		moveToPoint(-13, 13, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
