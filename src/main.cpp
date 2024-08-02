@@ -151,19 +151,19 @@ void autonomous() {
 
 	// autonTest();
 
-	printf("Temperatures: I%.0lf,%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
-					intake.get_temperature(), rightIntake.get_temperature(),
-					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
-					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+	// printf("Temperatures: I%.0lf,%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
+	// 				intake.get_temperature(), rightIntake.get_temperature(),
+	// 				leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
+	// 				rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	// printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	if (matchType != 2) {
-		printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
-																					((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
-																					((matchType == 0) ? "Quals" : "Elims"));
-	} else {
-		printf("Autonomous Type: Skills\n");
-	}
+	// if (matchType != 2) {
+	// 	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
+	// 																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
+	// 																				((matchType == 0) ? "Quals" : "Elims"));
+	// } else {
+	// 	printf("Autonomous Type: Skills\n");
+	// }
 	
 	if (matchType == 2) {
 		skills();
@@ -177,7 +177,7 @@ void autonomous() {
 		auton2();
 	}
 
-	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
+	// printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
 /**

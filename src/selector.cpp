@@ -59,35 +59,35 @@ static void event_handler(lv_event_t * e) {
     
     switch (index) {
       case 0:
-        printf("Red\n");
+        // printf("Red\n");
         color = 0;
         break;
       case 1:
-        printf("Blue\n");
+        // printf("Blue\n");
         color = 1;
         break;
       case 2:
-        printf("AWP\n");
+        // printf("AWP\n");
         autonType = 0;
         break;
       case 3:
-        printf("Zone 1\n");
+        // printf("Zone 1\n");
         autonType = 1;
         break;
       case 4:
-        printf("Zone 2\n");
+        // printf("Zone 2\n");
         autonType = 2;
         break;
       case 5:
-        printf("Quals\n");
+        // printf("Quals\n");
         matchType = 0;
         break;
       case 6:
-        printf("Elims\n");
+        // printf("Elims\n");
         matchType = 1;
         break;
       case 7:
-        printf("Skills\n");
+        // printf("Skills\n");
         matchType = 2;
         break;
     }
@@ -123,8 +123,8 @@ void lvgl_screen_init() {
   create_button("Blue", 230, 40, 245, 5);
   
   create_button("AWP", 150, 40, 5, 50);
-  create_button("Zone 1", 150, 40, 160, 50);
-  create_button("Zone 2", 150, 40, 315, 50);
+  create_button("Negative", 150, 40, 160, 50);
+  create_button("Positive", 150, 40, 315, 50);
 
   create_button("Quals", 150, 40, 5, 95);
   create_button("Elims", 150, 40, 160, 95);
