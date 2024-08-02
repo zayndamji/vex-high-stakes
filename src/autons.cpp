@@ -179,41 +179,50 @@ void auton2() {
 	// go towards alliance stake and drop goal
 	moveToPoint(-46, -28, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-47, -4, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_clamp();
+	if (withAllianceStake) toggle_clamp();
 
-	// intake ring 5
-	toggle_intake_riser();
-	moveToPoint(-47, -4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake_riser();
+	if (withAllianceStake) {
+		// intake ring 5
+		toggle_intake_riser();
+		moveToPoint(-47, -4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_intake_riser();
 
-	// push ring out of the way
-	intakeRiserState = true;
-	turnToPoint(-52, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	intakeRiserState = false;
-	toggle_intake(true);
-	moveToPoint(-52, -8, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
+		// push ring out of the way
+		intakeRiserState = true;
+		turnToPoint(-52, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		intakeRiserState = false;
+		toggle_intake(true);
+		moveToPoint(-52, -8, {.forwards = false, .maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 
-	turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, 500);
-	turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, 500);
+		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
-	// score on alliance stake using voltage control
-	toggle_clamp();
-	leftMotorGroup.move(-40);
-	rightMotorGroup.move(-40);
-	pros::delay(400);
-	toggle_intake(true);
-	pros::delay(1100);
+		// score on alliance stake using voltage control
+		toggle_clamp();
+		leftMotorGroup.move(-40);
+		rightMotorGroup.move(-40);
+		pros::delay(400);
+		toggle_intake(true);
+		pros::delay(1100);
+	}
 
 	if (matchType == 0) {
 		// contact ladder
+		if (!withAllianceStake) turnToPoint(-26, -22, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-26, -22, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) toggle_clamp();
 		moveToPoint(-11, -11, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
+		if (!withAllianceStake) {
+			toggle_clamp();
+			moveToPoint(-46, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		}
+		
 		leftMotorGroup.move(0);
 		rightMotorGroup.move(0);
 	}
