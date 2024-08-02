@@ -395,15 +395,16 @@ void skills() {
 	// score ring 20 on mobile goal 3
 	turnToPoint(48, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(48, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(800);
+	pros::delay(400);
+	moveToPoint(36, -46, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// intake and save ring 24 for future scoring
-	turnToPoint(53, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(50, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = true;
-	moveToPoint(53, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(50, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// place mobile goal 3 in corner
-	turnToHeading(295, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(290, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = false;
 	toggle_intake(true);
 	toggle_clamp();
@@ -418,7 +419,7 @@ void skills() {
 	// score ring 24 on blue alliance stake
 	moveToPoint(45, -1, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(61, 0, {.forwards = false, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
+	moveToPoint(61, 0.5, {.forwards = false, .maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 5, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-40);
