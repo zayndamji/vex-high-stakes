@@ -17,3 +17,4 @@ extern lv_obj_t * stats_label;
 extern int color;
 extern int autonType;
 extern int matchType;
+extern int withAllianceStake;

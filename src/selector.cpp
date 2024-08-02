@@ -1,9 +1,10 @@
 #include "main.h"
 
 std::vector<lvgl_button> button_map;
-int color = 0;
+int color = 1;
 int autonType = 1;
 int matchType = 0;
+int withAllianceStake = 1;
 lv_obj_t * stats_label;
 
 void refresh_all_buttons() {
@@ -40,6 +41,14 @@ void refresh_all_buttons() {
   } else if (matchType == 2) {
     lv_style_set_border_color(button_map.at(7).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(7).style, lv_color_hex(0x39FF14));
+  }
+
+  if (withAllianceStake == 0) {
+    lv_style_set_border_color(button_map.at(8).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(8).style, lv_color_hex(0x39FF14));
+  } else if (withAllianceStake == 1) {
+    lv_style_set_border_color(button_map.at(9).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(9).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -90,6 +99,14 @@ static void event_handler(lv_event_t * e) {
         // printf("Skills\n");
         matchType = 2;
         break;
+      case 8:
+        // printf("No Alliance Stake\n");
+        withAllianceStake = 0;
+        break;
+      case 9:
+        // printf("Alliance Stake\n");
+        withAllianceStake = 1;
+        break;
     }
 
     refresh_all_buttons();
@@ -119,21 +136,24 @@ void create_button(std::string button_text, int width, int height, int x, int y)
 
 void lvgl_screen_init() {
   // leaking memory rn
-  create_button("Red", 230, 40, 5, 5);
-  create_button("Blue", 230, 40, 245, 5);
+  create_button("Red", 230, 30, 5, 5);
+  create_button("Blue", 230, 30, 245, 5);
   
-  create_button("AWP", 150, 40, 5, 50);
-  create_button("Negative", 150, 40, 160, 50);
-  create_button("Positive", 150, 40, 315, 50);
+  create_button("AWP", 150, 30, 5, 40);
+  create_button("Negative", 150, 30, 160, 40);
+  create_button("Positive", 150, 30, 315, 40);
 
-  create_button("Quals", 150, 40, 5, 95);
-  create_button("Elims", 150, 40, 160, 95);
-  create_button("Skills", 150, 40, 315, 95);
+  create_button("Quals", 150, 30, 5, 75);
+  create_button("Elims", 150, 30, 160, 75);
+  create_button("Skills", 150, 30, 315, 75);
+
+  create_button("No Alliance", 230, 30, 245, 110);
+  create_button("Alliance", 230, 30, 5, 110);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "(0.00, 0.00, 0.00)");
   lv_obj_center(stats_label);
-  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 180);
+  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 195);
 
   refresh_all_buttons();
 }
