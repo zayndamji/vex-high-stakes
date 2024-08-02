@@ -127,8 +127,8 @@ void auton1() {
 		moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
 		pros::delay(200);
-		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		if (!withAllianceStake) toggle_clamp();
+		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-13, 13, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
