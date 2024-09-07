@@ -25,7 +25,7 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
 pros::IMU inertial(7);
 
 pros::Rotation horizontalEncoder(1);
-pros::Rotation verticalEncoder(-2);
+pros::Rotation verticalEncoder(2);
 
 lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
 lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
