@@ -78,25 +78,25 @@ void auto_intake() {
 	}
 }
 
-bool isTracking = false;
-double sumOfDistance = 0;
-double oldX = 0, oldY = 0;
-void distanceTrack() {
-	while (true) {
-		if (isTracking) {
-			lemlib::Pose pose = chassis.getPose();
-			double x = pose.x;
-			double y = pose.y;
+// bool isTracking = false;
+// double sumOfDistance = 0;
+// double oldX = 0, oldY = 0;
+// void distanceTrack() {
+// 	while (true) {
+// 		if (isTracking) {
+// 			lemlib::Pose pose = chassis.getPose();
+// 			double x = pose.x;
+// 			double y = pose.y;
 
-			sumOfDistance += sqrt(pow((x - oldX), 2) + pow((y - oldY), 2));
+// 			sumOfDistance += sqrt(pow((x - oldX), 2) + pow((y - oldY), 2));
 
-			oldX = x;
-			oldY = y;
-		}
+// 			oldX = x;
+// 			oldY = y;
+// 		}
 
-		pros::delay(20);
-	}
-}
+// 		pros::delay(20);
+// 	}
+// }
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -128,7 +128,7 @@ void initialize() {
 	});
 	
 	pros::Task intake_task(auto_intake);
-	pros::Task distance_track(distanceTrack);
+	// pros::Task distance_track(distanceTrack);
 
 	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 }
@@ -247,23 +247,23 @@ void opcontrol() {
 			arm.move(0);
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-			lemlib::Pose pose = chassis.getPose();
-			double x = pose.x;
-			double y = pose.y;
-			double theta = pose.theta;
+		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+		// 	lemlib::Pose pose = chassis.getPose();
+		// 	double x = pose.x;
+		// 	double y = pose.y;
+		// 	double theta = pose.theta;
 
-			if (isTracking) {
-				double error = sqrt(pow(x, 2) + pow(y, 2));
-				printf("%lf,(%lf %lf %lf),%lf\n", sumOfDistance, x, y, theta, error);
-			}
+		// 	if (isTracking) {
+		// 		double error = sqrt(pow(x, 2) + pow(y, 2));
+		// 		printf("%lf,(%lf %lf %lf),%lf\n", sumOfDistance, x, y, theta, error);
+		// 	}
 
-			isTracking = !isTracking;
-			chassis.setPose(0, 0, 0);
-			sumOfDistance = 0;
-			oldX = 0;
-			oldY = 0;
-		}
+		// 	isTracking = !isTracking;
+		// 	chassis.setPose(0, 0, 0);
+		// 	sumOfDistance = 0;
+		// 	oldX = 0;
+		// 	oldY = 0;
+		// }
 
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 		int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
