@@ -1,6 +1,7 @@
 #pragma once
 
 #include "main.h"
+#include "pros/rotation.hpp"
 
 extern pros::Controller controller;
 
@@ -22,25 +23,28 @@ extern pros::Rotation verticalEncoder;
 
 extern lemlib::Chassis chassis;
 
-extern pros::GPS leftGPS;
-extern pros::GPS rightGPS;
+// extern pros::GPS leftGPS;
+// extern pros::GPS rightGPS;
 
 extern pros::Motor intake;
-extern pros::Motor rightIntake;
+// extern pros::Motor rightIntake;
 extern int intakeDirection;
-
 void toggle_intake(bool forwards);
+
+extern pros::Motor arm;
+extern pros::Rotation armEncoder;
+
 void toggle_clamp();
 void toggle_clamp(bool new_state);
 
-void toggle_climb();
-void toggle_climb(bool new_state);
+// void toggle_climb();
+// void toggle_climb(bool new_state);
 
 void toggle_doinker();
 void toggle_doinker(bool new_state);
 
-void toggle_odom_lift();
-void toggle_odom_lift(bool new_state);
+// void toggle_odom_lift();
+// void toggle_odom_lift(bool new_state);
 
 extern bool intakeRiserState;
 void toggle_intake_riser();

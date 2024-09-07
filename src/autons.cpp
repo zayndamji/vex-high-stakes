@@ -456,10 +456,10 @@ void skills() {
 	rightMotorGroup.move(-25);
 	pros::delay(1700);
 
-	toggle_climb();
-	moveToPose(5, 5, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
-	toggle_odom_lift();
-	toggle_climb();
+	// toggle_climb();
+	// moveToPose(5, 5, 225, {.lead = 0.2, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+	// toggle_odom_lift();
+	// toggle_climb();
 }
 
 void autonTest() { }

@@ -1,13 +1,14 @@
+#include "config.h"
 #include "main.h"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Motor leftMotorF(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-15, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor leftMotorB(-13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(16, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor rightMotorB(20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
@@ -21,10 +22,10 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(4);
+pros::IMU inertial(7);
 
-pros::Rotation horizontalEncoder(21);
-pros::Rotation verticalEncoder(-14);
+pros::Rotation horizontalEncoder(1);
+pros::Rotation verticalEncoder(-2);
 
 lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
 lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
@@ -76,11 +77,10 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
                         sensors // odometry sensors
 );
 
-pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
-pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
+// pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
+// pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
 
-pros::Motor intake(7, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightIntake(-5, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor intake(-8, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {
@@ -98,10 +98,12 @@ void toggle_intake(bool forwards) {
 
 	intakeDirection = 0;
   intake.move(0);
-  rightIntake.move(0);
 }
 
-pros::adi::Pneumatics clamp('H', false);
+pros::Motor arm(11, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Rotation armEncoder(5);
+
+pros::adi::Pneumatics clamp('A', false);
 void toggle_clamp() {
   clamp.toggle();
 }
@@ -109,7 +111,7 @@ void toggle_clamp(bool new_state) {
   clamp.set_value(new_state);
 }
 
-pros::adi::Pneumatics intakeRiser('G', false);
+pros::adi::Pneumatics intakeRiser('C', false);
 bool intakeRiserState = false;
 void toggle_intake_riser() {
   intakeRiser.toggle();
@@ -120,15 +122,15 @@ void toggle_intake_riser(bool new_state) {
   intakeRiserState = new_state;
 }
 
-pros::adi::Pneumatics climb('F', false);
-void toggle_climb() {
-  climb.toggle();
-}
-void toggle_climb(bool new_state) {
-  climb.set_value(new_state);
-}
+// pros::adi::Pneumatics climb('F', false);
+// void toggle_climb() {
+//   climb.toggle();
+// }
+// void toggle_climb(bool new_state) {
+//   climb.set_value(new_state);
+// }
 
-pros::adi::Pneumatics doinker('E', false);
+pros::adi::Pneumatics doinker('B', false);
 void toggle_doinker() {
   doinker.toggle();
 }
@@ -136,10 +138,10 @@ void toggle_doinker(bool new_state) {
   doinker.set_value(new_state);
 }
 
-pros::adi::Pneumatics odomLift('D', false);
-void toggle_odom_lift() {
-  odomLift.toggle();
-}
-void toggle_odom_lift(bool new_state) {
-  odomLift.set_value(new_state);
-}
+// pros::adi::Pneumatics odomLift('D', false);
+// void toggle_odom_lift() {
+//   odomLift.toggle();
+// }
+// void toggle_odom_lift(bool new_state) {
+//   odomLift.set_value(new_state);
+// }

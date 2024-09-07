@@ -1,5 +1,6 @@
 #include "main.h"
 #include "config.h"
+#include "lemlib/util.hpp"
 #include "pros/misc.h"
 #include "pros/misc.hpp"
 #include "selector.h"
@@ -44,27 +45,22 @@ void auto_intake() {
 	while (auto_intake_on) {
 		if (intakeDirection == 1) {
 			intake.move(127);
-  		rightIntake.move(127);
 
 			int iterator = 0;
 			while (iterator++ < 10 && intakeDirection != 0) {
 				pros::delay(20);
 			}
-			// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "OK", iterator);
 
 			iterator = 0;
-			while (iterator++ < 3 && intake.get_actual_velocity() < 50 && rightIntake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
+			while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
 				pros::delay(20);
-				// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "STUCK", iterator);
 			}
 
 			if (iterator == 4) {
 				intake.move(-127);
-				rightIntake.move(-127);
 
 				iterator = 0;
 				while (iterator++ < 20 && intakeDirection != 0) {
-					// printf("Intake: %lf, %lf, %s, %d\n", intake.get_actual_velocity(), rightIntake.get_actual_velocity(), "REV", iterator);
 					pros::delay(20);
 				}
 			}
@@ -72,16 +68,20 @@ void auto_intake() {
 
 		if (intakeDirection == -1) {
 			intake.move(-127);
-  		rightIntake.move(-127);
 		}
 
 		if (intakeDirection == 0) {
 			intake.move(0);
-  		rightIntake.move(0);
 		}
 
 		pros::delay(20);
 	}
+}
+
+void moveToPointFront(double x, double y, double heading) {
+	double xNew = 7 * sin(lemlib::degToRad(heading));
+	double yNew = 7 * cos(lemlib::degToRad(heading));
+	printf("%lf, %lf\n", xNew, yNew);
 }
 
 /**
@@ -106,7 +106,7 @@ void initialize() {
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf, %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), rightIntake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 			lv_label_set_text(stats_label, text);
 
 			pros::delay(1000);
@@ -114,6 +114,8 @@ void initialize() {
 	});
 	
 	pros::Task intake_task(auto_intake);
+
+	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 }
 
 /**
@@ -196,7 +198,6 @@ void autonomous() {
 void opcontrol() {
 	// autonomous();
 	auto_intake_on = false;
-	toggle_odom_lift();
 
 	int speed = 127;
 	while (true) {
@@ -212,15 +213,12 @@ void opcontrol() {
 		
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 			intake.move(speed);
-			rightIntake.move(speed);
 			intakeDirection = 1;
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
 			intake.move(-speed);
-			rightIntake.move(-speed);
 			intakeDirection = -1;
 		} else {
 			intake.move(0);
-			rightIntake.move(0);
 			intakeDirection = 0;
 		}
 
@@ -238,12 +236,16 @@ void opcontrol() {
 			toggle_doinker();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-			toggle_climb();
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+			toggle_intake_riser();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-			toggle_intake_riser();
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
+			arm.move(127);
+		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+			arm.move(-127);
+		} else {
+			arm.move(0);
 		}
 
 		int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
