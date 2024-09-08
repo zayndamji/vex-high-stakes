@@ -72,7 +72,7 @@ async function run() {
 
   await type(Key.AudioPause);
 
-  const recentFile = fs.readdirSync(recordingsDir).at(-1);
+  const recentFile = fs.readdirSync(recordingsDir).sort().at(-1);
 
   spawn('open', [path.join(recordingsDir, recentFile)], { stdio: ['inherit', 'inherit', 'inherit'] });
   await sleep(1000);
