@@ -156,7 +156,7 @@ void auto_arm() {
 void initialize() {
 	lvgl_screen_init(); // initialize lvgl screen
 
-	// printf("Program start.\n");
+	printf("Program start.\n");
 
 	chassis.calibrate(); // calibrate sensors
 
@@ -169,11 +169,11 @@ void initialize() {
 	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
 	pros::Task screen_task([&]() {
-		char text[80];
+		char text[100];
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nArm: %.0lf | Intake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, arm.get_temperature(), intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 			lv_label_set_text(stats_label, text);
 
 			pros::delay(1000);
@@ -216,23 +216,23 @@ void competition_initialize() {}
  */
 void autonomous() {
 	stopwatch.reset();
-	// printf("Autonomous started.\n");
+	printf("Autonomous started.\n");
 
 	// autonTest();
 
-	// printf("Temperatures: I%.0lf,%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
-	// 				intake.get_temperature(), rightIntake.get_temperature(),
-	// 				leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
-	// 				rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-	// printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+	printf("Temperatures: A%.0lf I%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
+					arm.get_temperature(), intake.get_temperature(),
+					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
+					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	// if (matchType != 2) {
-	// 	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
-	// 																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Zone 1" : "Zone 2")),
-	// 																				((matchType == 0) ? "Quals" : "Elims"));
-	// } else {
-	// 	printf("Autonomous Type: Skills\n");
-	// }
+	if (matchType != 2) {
+		printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
+																					((autonType == 0) ? "AWP" : ((autonType == 1) ? "Negative" : "Positive")),
+																					((matchType == 0) ? "Quals" : "Elims"));
+	} else {
+		printf("Autonomous Type: Skills\n");
+	}
 	
 	if (matchType == 2) {
 		skills();
@@ -246,7 +246,7 @@ void autonomous() {
 		auton2();
 	}
 
-	// printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
+	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
 /**
@@ -263,7 +263,8 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	// autonomous();
+	autonomous();
+
 	auto_intake_on = false;
 
 	int speed = 127;
