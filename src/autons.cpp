@@ -44,6 +44,7 @@ void autonFullFieldTest() {
 }
 
 void auton1() {
+	// test code for corner
 	// setPosition(0, 0, 0);
 	// toggle_clamp();
 	// pros::delay(1000);

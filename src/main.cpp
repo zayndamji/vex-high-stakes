@@ -1,8 +1,11 @@
 #include "main.h"
 #include "config.h"
+#include "drive.h"
+#include "lemlib/chassis/chassis.hpp"
 #include "lemlib/util.hpp"
 #include "pros/misc.h"
 #include "pros/misc.hpp"
+#include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "selector.h"
 
@@ -215,6 +218,16 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+	chassis.setPose(0, 0, 0);
+	turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(1000);
+	turnToHeading(270, {.direction = AngularDirection::CW_CLOCKWISE, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(1000);
+	turnToHeading(0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// moveToPoint(0, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5});
+	pros::delay(100000);
+
 	stopwatch.reset();
 	printf("Autonomous started.\n");
 
