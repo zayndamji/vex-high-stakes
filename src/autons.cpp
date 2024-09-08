@@ -88,35 +88,35 @@ void auton1() {
 	if (withAllianceStake) toggle_clamp();
 
 	if (withAllianceStake) {
-		turnToPoint(-47, 4, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-47, 5.5, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
 		// intake ring 5
 		toggle_intake_riser();
-		moveToPoint(-47, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
+		moveToPoint(-47, 5.5, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
 		pros::delay(550);
 		toggle_intake_riser();
 		intakeRiserState = true;
 		chassis.waitUntilDone();
 
 		// push ring out of the way
-		moveToPoint(-47, 12, {.forwards = false, .maxSpeed = 90, .minSpeed = 30, .earlyExitRange = 1});
+		moveToPoint(-50, 10, {.forwards = false, .maxSpeed = 90, .minSpeed = 30, .earlyExitRange = 1});
 		intakeRiserState = false;
 		toggle_intake(true);
 
 		turnToPoint(-57, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-57, -8, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
-		moveToPoint(-53, -2, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-54, -1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
 		toggle_clamp();
-		leftMotorGroup.move(-60);
-		rightMotorGroup.move(-60);
-		pros::delay(350);
-		leftMotorGroup.move(-30);
-		rightMotorGroup.move(-30);
+		leftMotorGroup.move(-40);
+		rightMotorGroup.move(-40);
+		pros::delay(500);
+		leftMotorGroup.move(-20);
+		rightMotorGroup.move(-20);
 		toggle_intake(true);
-		pros::delay(450);
+		pros::delay(500);
 		toggle_clamp();
 	}
 
