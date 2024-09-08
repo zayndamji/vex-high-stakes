@@ -3,6 +3,7 @@
 #include "lemlib/util.hpp"
 #include "pros/misc.h"
 #include "pros/misc.hpp"
+#include "pros/rtos.hpp"
 #include "selector.h"
 
 Stopwatch stopwatch { "general" };
@@ -78,6 +79,50 @@ void auto_intake() {
 	}
 }
 
+int auto_arm_state = 0;
+bool auto_arm_on = true;
+void auto_arm() {
+	while (auto_arm_on) {
+		double arm_pos = armEncoder.get_position()/100.0;
+
+		if (auto_arm_state == 0) {
+			if (arm_pos > 10) {
+				arm.move(-127);
+			} else {
+				arm.move(0);
+			}
+		}
+
+		else if (auto_arm_state == 1) {
+			double diff = arm_pos - 31;
+			double speed = -((diff/30.0)*127);
+
+			if (arm_pos > 32) {
+				arm.move(speed);
+			} else if (arm_pos < 30) {
+				arm.move(speed);
+			} else {
+				arm.move(0);
+			}
+		}
+
+		else {
+			double diff = arm_pos - 149;
+			double speed = -((diff/30.0)*127);
+
+			if (arm_pos > 151) {
+				arm.move(speed);
+			} else if (arm_pos < 147) {
+				arm.move(speed);
+			} else {
+				arm.move(0);
+			}
+		}
+
+		pros::delay(10);
+	}
+}
+
 // bool isTracking = false;
 // double sumOfDistance = 0;
 // double oldX = 0, oldY = 0;
@@ -114,6 +159,10 @@ void initialize() {
 	inertial.set_data_rate(5);
 	verticalEncoder.set_data_rate(5);
 	horizontalEncoder.set_data_rate(5);
+	armEncoder.set_data_rate(5);
+	
+	armEncoder.set_position(0);
+	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
 	pros::Task screen_task([&]() {
 		char text[80];
@@ -129,8 +178,7 @@ void initialize() {
 	
 	pros::Task intake_task(auto_intake);
 	// pros::Task distance_track(distanceTrack);
-
-	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	pros::Task arm_task(auto_arm);
 }
 
 /**
@@ -239,12 +287,18 @@ void opcontrol() {
 			toggle_intake_riser();
 		}
 
-		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
-			arm.move(127);
-		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-			arm.move(-127);
-		} else {
-			arm.move(0);
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+			if (auto_arm_state == 1) {
+				intake.move(-127);
+				pros::delay(40);
+				intake.move(0);
+			}
+
+			auto_arm_state = std::min(auto_arm_state+1, 2);
+		}
+		
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+			auto_arm_state = std::max(auto_arm_state-1, 0);
 		}
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
