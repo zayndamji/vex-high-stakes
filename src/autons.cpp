@@ -54,13 +54,15 @@ void auton1() {
 	// moveToPoint(0, 0, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 	// pros::delay(100000);
 
-	// setup auton 2 Y, -7 X
-	setPosition(-55, 26, 270);
+	// setup auton 7.25 Y, -7.5 X
+	setPosition(-55.5, 31.25, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto mobile goal 1
-	moveToPoint(-24, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	chassis.waitUntil(22.5);
+	moveToPoint(-42, 31.25, {.forwards = false, .maxSpeed = 127, .minSpeed = 30, .earlyExitRange = 1.5});
+	turnToPoint(-26, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-26, 26, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5});
+	chassis.waitUntil(13);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
@@ -99,17 +101,16 @@ void auton1() {
 		chassis.waitUntilDone();
 
 		// push ring out of the way
-		intakeRiserState = true;
 		turnToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
-		intakeRiserState = false;
 		moveToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1}, true);
 		pros::delay(300);
 		toggle_intake(true);
+		intakeRiserState = false;
 		chassis.waitUntilDone();
 
 		turnToPoint(-56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, -1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
