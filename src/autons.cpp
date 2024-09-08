@@ -99,13 +99,17 @@ void auton1() {
 		chassis.waitUntilDone();
 
 		// push ring out of the way
-		moveToPoint(-50, 10, {.forwards = false, .maxSpeed = 90, .minSpeed = 30, .earlyExitRange = 1});
+		intakeRiserState = true;
+		turnToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 		intakeRiserState = false;
+		moveToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1}, true);
+		pros::delay(300);
 		toggle_intake(true);
+		chassis.waitUntilDone();
 
-		turnToPoint(-57, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-57, -8, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
-		moveToPoint(-54, -1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
