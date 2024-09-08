@@ -11,6 +11,8 @@ void setPosition(float x, float y, float theta) {
 
   inertial.set_heading(theta);
   chassis.setPose(x, y, theta);
+
+  printf("Timestamp: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
 }
 
 void moveToPoint(float x, float y, lemlib::MoveToPointParams params, bool async, int timeout) {
@@ -28,6 +30,7 @@ void moveToPoint(float x, float y, lemlib::MoveToPointParams params, bool async,
     printf("moveToPoint (%.1lf, %.1lf) - actual end location: (%.1lf, %.1lf, %.1lf)\n", x, y, chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
     // printf("GPS Pos: left (%.1lf, %.1lf, %.1lf) err %.4lf right (%.1lf, %.1lf, %.1lf) err %.4lf \n", leftGPS.get_position_x()*39.3701, leftGPS.get_position_y()*39.3701, leftGPS.get_heading(), leftGPS.get_error(), rightGPS.get_position_x()*39.3701, rightGPS.get_position_y()*39.3701, rightGPS.get_heading(), rightGPS.get_error());
     // printf("Diff between GPS and Odom: left (%.1lf, %.1lf) right (%.1lf, %.1lf)\n", (leftGPS.get_position_x()*39.3701)-chassis.getPose().x, (leftGPS.get_position_y()*39.3701)-chassis.getPose().y, (rightGPS.get_position_x()*39.3701)-chassis.getPose().x, (rightGPS.get_position_y()*39.3701)-chassis.getPose().y);
+    printf("Timestamp: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
   }
 }
 
@@ -47,6 +50,7 @@ void moveToPose(float x, float y, float theta, lemlib::MoveToPoseParams params, 
     printf("moveToPose (%.1lf, %.1lf, %.1lf) - actual end location: (%.1lf, %.1lf, %.1lf)\n", x, y, theta, chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
     // printf("GPS Pos: left (%.1lf, %.1lf, %.1lf) err %.4lf right (%.1lf, %.1lf, %.1lf) err %.4lf \n", leftGPS.get_position_x()*39.3701, leftGPS.get_position_y()*39.3701, leftGPS.get_heading(), leftGPS.get_error(), rightGPS.get_position_x()*39.3701, rightGPS.get_position_y()*39.3701, rightGPS.get_heading(), rightGPS.get_error());
     // printf("Diff between GPS and Odom: left (%.1lf, %.1lf) right (%.1lf, %.1lf)\n", (leftGPS.get_position_x()*39.3701)-chassis.getPose().x, (leftGPS.get_position_y()*39.3701)-chassis.getPose().y, (rightGPS.get_position_x()*39.3701)-chassis.getPose().x, (rightGPS.get_position_y()*39.3701)-chassis.getPose().y);
+    printf("Timestamp: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
   }
 }
 
@@ -65,6 +69,7 @@ void turnToPoint(float x, float y, lemlib::TurnToPointParams params, bool async,
     printf("turnToPoint (%.1lf, %.1lf) - end heading: %.1lf\n", x, y, chassis.getPose().theta);
     // printf("GPS Pos: left (%.1lf, %.1lf, %.1lf) err %.4lf right (%.1lf, %.1lf, %.1lf) err %.4lf \n", leftGPS.get_position_x()*39.3701, leftGPS.get_position_y()*39.3701, leftGPS.get_heading(), leftGPS.get_error(), rightGPS.get_position_x()*39.3701, rightGPS.get_position_y()*39.3701, rightGPS.get_heading(), rightGPS.get_error());
     // printf("Diff between GPS and Odom: left (%.1lf, %.1lf) right (%.1lf, %.1lf)\n", (leftGPS.get_position_x()*39.3701)-chassis.getPose().x, (leftGPS.get_position_y()*39.3701)-chassis.getPose().y, (rightGPS.get_position_x()*39.3701)-chassis.getPose().x, (rightGPS.get_position_y()*39.3701)-chassis.getPose().y);
+    printf("Timestamp: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
   }
 }
 
@@ -83,5 +88,6 @@ void turnToHeading(float theta, lemlib::TurnToHeadingParams params, bool async, 
     printf("turnToHeading %.1lf - actual end heading: %.1lf\n", theta, chassis.getPose().theta);
     // printf("GPS Pos: left (%.1lf, %.1lf, %.1lf) err %.4lf right (%.1lf, %.1lf, %.1lf) err %.4lf \n", leftGPS.get_position_x()*39.3701, leftGPS.get_position_y()*39.3701, leftGPS.get_heading(), leftGPS.get_error(), rightGPS.get_position_x()*39.3701, rightGPS.get_position_y()*39.3701, rightGPS.get_heading(), rightGPS.get_error());
     // printf("Diff between GPS and Odom: left (%.1lf, %.1lf) right (%.1lf, %.1lf)\n", (leftGPS.get_position_x()*39.3701)-chassis.getPose().x, (leftGPS.get_position_y()*39.3701)-chassis.getPose().y, (rightGPS.get_position_x()*39.3701)-chassis.getPose().x, (rightGPS.get_position_y()*39.3701)-chassis.getPose().y);
+    printf("Timestamp: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
   }
 }
