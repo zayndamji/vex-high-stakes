@@ -248,7 +248,7 @@ void auton2() {
 
 void soloAutonWinPoint() {
 	// setup auton
-	setPosition(-62, 24, 0);
+	setPosition(-60, 24, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// curve into partner robot and intake their preload
@@ -260,7 +260,7 @@ void soloAutonWinPoint() {
 	chassis.waitUntilDone();
 
 	// clamp onto mobile goal 1
-	moveToPose(-24, 24, 270, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPose(-24, 24, 285, {.forwards = false, .lead = 0.3, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(32);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -280,11 +280,15 @@ void soloAutonWinPoint() {
 	moveToPoint(-50, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
 	
-	// pick up mobile goal 2 and score ring
+	// point towards mobile goal 2
 	intakeRiserState = true;
-	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	intakeRiserState = false;
+	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(400);
 	toggle_intake(true);
+	intakeRiserState = false;
+	chassis.waitUntilDone();
+
+	// clamp onto mobile goal 2 & score ring
 	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(27);
 	toggle_clamp();
@@ -303,7 +307,7 @@ void soloAutonWinPoint() {
 
 	if (matchType == 0) {
 		// contact ladder
-		moveToPoint(-13, -13, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-18, -18, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	}
 }
