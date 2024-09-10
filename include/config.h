@@ -30,9 +30,11 @@ extern pros::Motor intake;
 // extern pros::Motor rightIntake;
 extern int intakeDirection;
 void toggle_intake(bool forwards);
+extern bool auto_intake_on;
 
 extern pros::Motor arm;
 extern pros::Rotation armEncoder;
+extern int auto_arm_state;
 
 void toggle_clamp();
 void toggle_clamp(bool new_state);

@@ -121,7 +121,9 @@ void auto_arm() {
 				arm.move(0);
 			}
 
-			if (std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) {
+			if ((std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) &&
+					auto_arm_state == 2 &&
+					matchType != 2) {
 				auto_arm_state = 1;
 			}
 		}
