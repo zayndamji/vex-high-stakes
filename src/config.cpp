@@ -98,12 +98,14 @@ int intakeDirection = 0;
 void toggle_intake(bool forwards) {
   // press R1 to toggle intake forward
 	if (forwards && intakeDirection != 1) {
+    intake.move(127);
 		intakeDirection = 1;
 		return;
 	}
 
   // press L1 to toggle intake reverse
 	if (!forwards && intakeDirection != -1) {
+    intake.move(-127);
 		intakeDirection = -1;
 		return;
 	}
