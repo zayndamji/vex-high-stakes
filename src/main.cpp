@@ -46,36 +46,40 @@ void resetUsingGPS() {
 
 bool auto_intake_on = true;
 void auto_intake() {
-	while (auto_intake_on) {
-		if (intakeDirection == 1) {
-			intake.move(127);
+	while (true) {
+		while (auto_intake_on) {
+			if (intakeDirection == 1) {
+				intake.move(127);
 
-			int iterator = 0;
-			while (iterator++ < 10 && intakeDirection != 0) {
-				pros::delay(20);
-			}
-
-			iterator = 0;
-			while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
-				pros::delay(20);
-			}
-
-			if (iterator == 4) {
-				intake.move(-127);
-
-				iterator = 0;
-				while (iterator++ < 20 && intakeDirection != 0) {
+				int iterator = 0;
+				while (iterator++ < 10 && intakeDirection != 0) {
 					pros::delay(20);
 				}
+
+				iterator = 0;
+				while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
+					pros::delay(20);
+				}
+
+				if (iterator == 4) {
+					intake.move(-127);
+
+					iterator = 0;
+					while (iterator++ < 20 && intakeDirection != 0) {
+						pros::delay(20);
+					}
+				}
 			}
-		}
 
-		if (intakeDirection == -1) {
-			intake.move(-127);
-		}
+			if (intakeDirection == -1) {
+				intake.move(-127);
+			}
 
-		if (intakeDirection == 0) {
-			intake.move(0);
+			if (intakeDirection == 0) {
+				intake.move(0);
+			}
+
+			pros::delay(20);
 		}
 
 		pros::delay(20);
@@ -85,50 +89,54 @@ void auto_intake() {
 int auto_arm_state = 0;
 bool auto_arm_on = true;
 void auto_arm() {
-	while (auto_arm_on) {
-		double arm_pos = armEncoder.get_position()/100.0;
+	while (true) {
+		while (auto_arm_on) {
+			double arm_pos = armEncoder.get_position()/100.0;
 
-		if (auto_arm_state == 0) {
-			if (arm_pos > 10) {
-				arm.move(-127);
-			} else {
-				arm.move(0);
+			if (auto_arm_state == 0) {
+				if (arm_pos > 10) {
+					arm.move(-127);
+				} else {
+					arm.move(0);
+				}
 			}
+
+			else if (auto_arm_state == 1) {
+				double diff = arm_pos - 31;
+				double speed = -((diff/30.0)*127);
+
+				if (arm_pos > 32) {
+					arm.move(speed);
+				} else if (arm_pos < 30) {
+					arm.move(speed);
+				} else {
+					arm.move(0);
+				}
+			}
+
+			else {
+				double diff = arm_pos - 149;
+				double speed = -((diff/30.0)*127);
+
+				if (arm_pos > 151) {
+					arm.move(speed);
+				} else if (arm_pos < 147) {
+					arm.move(speed);
+				} else {
+					arm.move(0);
+				}
+
+				if ((std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) &&
+						auto_arm_state == 2 &&
+						matchType != 2) {
+					auto_arm_state = 1;
+				}
+			}
+
+			pros::delay(10);
 		}
 
-		else if (auto_arm_state == 1) {
-			double diff = arm_pos - 31;
-			double speed = -((diff/30.0)*127);
-
-			if (arm_pos > 32) {
-				arm.move(speed);
-			} else if (arm_pos < 30) {
-				arm.move(speed);
-			} else {
-				arm.move(0);
-			}
-		}
-
-		else {
-			double diff = arm_pos - 149;
-			double speed = -((diff/30.0)*127);
-
-			if (arm_pos > 151) {
-				arm.move(speed);
-			} else if (arm_pos < 147) {
-				arm.move(speed);
-			} else {
-				arm.move(0);
-			}
-
-			if ((std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) &&
-					auto_arm_state == 2 &&
-					matchType != 2) {
-				auto_arm_state = 1;
-			}
-		}
-
-		pros::delay(10);
+		pros::delay(20);
 	}
 }
 
