@@ -492,8 +492,8 @@ void skills() {
 	turnToPoint(46, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(46, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(58, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(58, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(56, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(56, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -513,13 +513,13 @@ void skills() {
 	// place goal in corner
 	turnToPoint(66, -66, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
+	pros::delay(200);
 	leftMotorGroup.move(40);
 	rightMotorGroup.move(40);
 	pros::delay(300);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
 	pros::delay(100);
-	toggle_clamp();
 	leftMotorGroup.move(-127);
 	rightMotorGroup.move(-127);
 	pros::delay(1000);
