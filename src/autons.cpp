@@ -127,20 +127,18 @@ void auton1() {
 	}
 
 	if (matchType == 1) {
-		moveToPoint(-56, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		turnToPoint(-50, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-50, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-		chassis.waitUntil(24);
-		toggle_clamp();
-		chassis.waitUntilDone();
+		if (withAllianceStake) {
+			moveToPoint(-51, 0, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-50, 32, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-50, 32, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+			chassis.waitUntil(28);
+			toggle_clamp();
+			chassis.waitUntilDone();
+		} else {
+			pros::delay(5500);
+		}
 
-		moveToPoint(-50, 50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		turnToHeading(315, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		leftMotorGroup.move(80);
-		rightMotorGroup.move(80);
-		pros::delay(500);
-		leftMotorGroup.move(0);
-		rightMotorGroup.move(0);
+		moveToPoint(-60, -56, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		// contact ladder
 		if (!withAllianceStake) turnToPoint(-21, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
