@@ -161,7 +161,7 @@ void auton2() {
 	// clamp onto mobile goal 2
 	moveToPoint(-42, -31.25, {.forwards = false, .maxSpeed = 127, .minSpeed = 30, .earlyExitRange = 1.5});
 	turnToPoint(-26, -26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-26, -26, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5});
+	moveToPoint(-26, -26, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5});
 	chassis.waitUntil(13);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -182,7 +182,7 @@ void auton2() {
 
 	// clamp onto goal M3 and score ring 9
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-7.5, chassis.getPose().y, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
+	moveToPoint(-7, chassis.getPose().y, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
 	chassis.waitUntil(14.5);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -237,13 +237,17 @@ void auton2() {
 		moveToPoint(-17, -17, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
 		turnToHeading(45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
-		if (!withAllianceStake) {
+		if (withAllianceStake) {
 			toggle_clamp();
-			moveToPoint(-46, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-52, 0, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-52, -32, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-52, -32, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+			chassis.waitUntil(28);
+			toggle_clamp();
+			chassis.waitUntilDone();
 		}
-		
-		leftMotorGroup.move(0);
-		rightMotorGroup.move(0);
+
+		moveToPoint(-16, -50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
 
