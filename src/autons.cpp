@@ -96,7 +96,7 @@ void auton1() {
 		// intake ring 5
 		toggle_intake_riser();
 		moveToPoint(-47, 5.5, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
-		pros::delay(550);
+		pros::delay(850);
 		toggle_intake_riser();
 		intakeRiserState = true;
 		chassis.waitUntilDone();
@@ -111,7 +111,7 @@ void auton1() {
 
 		turnToPoint(-56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, -0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -2, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
@@ -135,10 +135,11 @@ void auton1() {
 			toggle_clamp();
 			chassis.waitUntilDone();
 		} else {
-			pros::delay(5500);
+			// pros::delay(5500);
 		}
 
-		moveToPoint(-60, -56, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_intake(true);
+		moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		// contact ladder
 		if (!withAllianceStake) turnToPoint(-21, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
@@ -146,7 +147,7 @@ void auton1() {
 		toggle_intake(true);
 		if (!withAllianceStake) toggle_clamp();
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-16.5, 22, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
+		moveToPoint(-15.5, 20, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
@@ -211,7 +212,7 @@ void auton2() {
 
 		turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, 4, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
+		moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
