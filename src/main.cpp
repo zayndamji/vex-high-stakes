@@ -51,24 +51,24 @@ void auto_intake() {
 			if (intakeDirection == 1) {
 				intake.move(127);
 
-				int iterator = 0;
-				while (iterator++ < 10 && intakeDirection != 0) {
-					pros::delay(20);
-				}
+				// int iterator = 0;
+				// while (iterator++ < 10 && intakeDirection != 0) {
+				// 	pros::delay(20);
+				// }
 
-				iterator = 0;
-				while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
-					pros::delay(20);
-				}
+				// iterator = 0;
+				// while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
+				// 	pros::delay(20);
+				// }
 
-				if (iterator == 4) {
-					intake.move(-127);
+				// if (iterator == 4) {
+				// 	intake.move(-127);
 
-					iterator = 0;
-					while (iterator++ < 20 && intakeDirection != 0) {
-						pros::delay(20);
-					}
-				}
+				// 	iterator = 0;
+				// 	while (iterator++ < 20 && intakeDirection != 0) {
+				// 		pros::delay(20);
+				// 	}
+				// }
 			}
 
 			if (intakeDirection == -1) {
@@ -286,7 +286,7 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	// autonomous();
+	autonomous();
 
 	auto_intake_on = false;
 
