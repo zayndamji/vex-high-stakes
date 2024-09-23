@@ -347,42 +347,43 @@ void skills() {
 	// intake and score rings 14, 19
 	turnToPoint(-27, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-27, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// toggle_intake(true); // off
+	turnToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true); // off
 
-	// old neutral stake code
-	// // intake ring 23
-	// turnToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// intakeRiserState = true;
-	// toggle_intake(true); // on
-	// moveToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	// pros::delay(700);
-	// // auto_arm_state = 1;
-	// chassis.waitUntilDone();
-	// turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// pros::delay(1200);
-	// toggle_intake(true); // off
+	// intake ring 23
+	turnToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true); // on
+	moveToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(700);
+	auto_arm_state = 1;
+	chassis.waitUntilDone();
+	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(1200);
+	toggle_intake(true); // off
 	
-	// // score ring 23 on neutral stake
-	// leftMotorGroup.move(40);
-	// rightMotorGroup.move(40);
-	// toggle_intake(false);
-	// pros::delay(60);
-	// toggle_intake(false);
-	// // auto_arm_state = 2;
-	// pros::delay(800);
-	// moveToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// // auto_arm_state = 0;
+	// score ring 23 on neutral stake
+	leftMotorGroup.move(40);
+	rightMotorGroup.move(40);
+	toggle_intake(false);
+	pros::delay(60);
+	toggle_intake(false);
+	auto_arm_state = 2;
+	pros::delay(800);
+	moveToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	auto_arm_state = 0;
+	toggle_intake(true); // on
 
-	// score ring 23
-	turnToPoint(0, -57, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	intakeRiserState = true;
-	// toggle_intake(true); // on
-	moveToPoint(0, -57, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// without neutral stake code
+	// // score ring 23
+	// turnToPoint(0, -57, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// intakeRiserState = true;
+	// // toggle_intake(true); // on
+	// moveToPoint(0, -57, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// turnToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// moveToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// score rings 18, 17, 16, 22
-	intakeRiserState = false;
-	turnToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(0, -48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(400);
