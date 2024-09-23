@@ -346,20 +346,20 @@ void skills() {
 
 	// intake and score rings 14, 19
 	turnToPoint(-27, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-27, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-27, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(23, -47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(23, -47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // off
 
 	// intake ring 23
-	turnToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(3.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
-	moveToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(3.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(700);
 	auto_arm_state = 1;
 	chassis.waitUntilDone();
 	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(1200);
+	pros::delay(400);
 	toggle_intake(true); // off
 	
 	// score ring 23 on neutral stake
@@ -385,13 +385,13 @@ void skills() {
 
 	// score rings 18, 17, 16, 22
 	turnToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(400);
-	moveToPoint(-45, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(400);
-	moveToPoint(-58, -48, {.maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
+	moveToPoint(-45, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
+	moveToPoint(-58, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-50, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-50, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-50, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	
 	// place goal in corner
 	turnToHeading(85, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -406,8 +406,8 @@ void skills() {
 	// clamp onto mobile goal 3
 	turnToPoint(-48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-48, 12, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 12, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, 10, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 10, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, 22, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(6);
 	toggle_clamp();
@@ -415,25 +415,24 @@ void skills() {
 
 	// intake rings 11, 13
 	turnToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(300);
+	moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(0, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(0, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(1000);
+	moveToPoint(0, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(600);
 	toggle_intake(true); // off
-	moveToPoint(-22, 22, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-22, 22, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	// intake rings 7, 5, 6, 2
 	toggle_intake(true); // on
 	turnToPoint(-24, 44, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-24, 44, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, 44, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-45, 47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-45, 47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(400);
-	moveToPoint(-58, 47, {.maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(600);
+	moveToPoint(-45, 47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
+	moveToPoint(-58, 47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
 	turnToPoint(-50, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-50, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-50, 58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	// place goal in corner
 	turnToHeading(115, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
@@ -483,8 +482,8 @@ void skills() {
 
 	// clamp onto mobile goal 3
 	turnToPoint(30, 16, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(30, 16, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(51, -1, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(30, 16, {.forwards = false, .maxSpeed = 127, .minSpeed = 60, .earlyExitRange = 1});
+	moveToPoint(51, -1, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
 	chassis.waitUntil(21);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -492,33 +491,34 @@ void skills() {
 
 	// score rings 9, 10, 8
 	turnToPoint(40, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(40, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(40, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(46, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(46, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(46, 46, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(56, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(56, 46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(56, 46, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(24, 48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	// score rings 15, 20, 24
 	turnToPoint(42, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(42, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(42, 0, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(24, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(24, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(24, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(45, -45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(45, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, -36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(56, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(24, -56, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // off
 
 	// place goal in corner
-	moveToPoint(24, -54, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(110, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
-	moveToPoint(58, -60, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
-	turnToHeading(0, {.maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 4});
+	moveToPoint(58, -60, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
+	turnToHeading(0, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 5});
 	turnToHeading(315, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
 	toggle_clamp();
@@ -530,9 +530,9 @@ void skills() {
 	rightMotorGroup.move(0);
 
 	// score ring on blue alliance stake
-	moveToPose(36, 0.5, 0, {.lead = 0.4, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(56, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(56, 0.5, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(40, 1, 0, {.lead = 0.4, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(56, 1, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-50);
