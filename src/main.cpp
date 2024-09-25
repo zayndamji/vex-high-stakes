@@ -171,6 +171,8 @@ void initialize() {
 
 	printf("Program start.\n");
 
+	if (autonType == 0) toggle_intake_riser();
+
 	chassis.calibrate(); // calibrate sensors
 
 	inertial.set_data_rate(5);
