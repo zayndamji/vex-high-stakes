@@ -76,13 +76,11 @@ void auton1() {
 
 	// intake ring 2
 	turnToPoint(-10, 52, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	intakeRiserState = true;
 	moveToPoint(-10, 52, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	pros::delay(500);
 
 	// intake ring 1
 	moveToPoint(-24, 30, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	intakeRiserState = false;
 	turnToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 20, .earlyExitRange = 2});
 	moveToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -98,20 +96,16 @@ void auton1() {
 		moveToPoint(-47, 5.5, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
 		pros::delay(850);
 		toggle_intake_riser();
-		intakeRiserState = true;
 		chassis.waitUntilDone();
 
 		// push ring out of the way
 		turnToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1}, true);
-		pros::delay(300);
 		toggle_intake(true);
-		intakeRiserState = false;
-		chassis.waitUntilDone();
+		moveToPoint(-52, 8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
 		turnToPoint(-56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, -2, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
@@ -140,6 +134,18 @@ void auton1() {
 
 		toggle_intake(true);
 		moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+		// auto_intake_on = false;
+		// intake.move(90);
+		// moveToPoint(-60, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		// moveToPoint(-60, -60, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		// auto_intake_on = true;
+		// turnToHeading(225, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		// leftMotorGroup.move(40);
+		// rightMotorGroup.move(40);
+		// pros::delay(500);
+		// leftMotorGroup.move(0);
+		// rightMotorGroup.move(0);
 	} else {
 		// contact ladder
 		if (!withAllianceStake) turnToPoint(-21, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
