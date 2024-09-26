@@ -178,17 +178,18 @@ void auton2() {
 	moveToPoint(-24, -43.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// drop goal M2
-	turnToHeading(0, {.direction = lemlib::AngularDirection::CCW_COUNTERCLOCKWISE, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	turnToHeading(90, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_clamp();
 	toggle_intake(true);
 	chassis.waitUntilDone();
+	turnToHeading(0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(100);
 
 	// clamp onto goal M3 and score ring 9
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-7, chassis.getPose().y, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
-	chassis.waitUntil(14.5);
+	moveToPoint(-6, chassis.getPose().y, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
+	chassis.waitUntil(15.5);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	pros::delay(200);
@@ -210,15 +211,12 @@ void auton2() {
 		// push ring out of the way
 		intakeRiserState = true;
 		turnToPoint(-52, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-52, -8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1}, true);
-		pros::delay(300);
 		toggle_intake(true);
-		intakeRiserState = false;
-		chassis.waitUntilDone();
+		moveToPoint(-52, -8, {.forwards = false, .maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
 		turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
+		moveToPoint(-56, 3.5, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
@@ -252,8 +250,8 @@ void auton2() {
 			chassis.waitUntilDone();
 		}
 
-		turnToPoint(-58, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-58, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-24, -50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-24, -50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
 
