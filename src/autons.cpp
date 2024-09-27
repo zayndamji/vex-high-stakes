@@ -255,7 +255,7 @@ void auton2() {
 	}
 }
 
-void soloAutonWinPoint() {
+void soloAutonWinPointNew() {
 	// setup auton
 	setPosition(-52.25, 16.5, 180);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -316,7 +316,7 @@ void soloAutonWinPoint() {
 	toggle_intake(true); // on
 }
 
-void soloAutonWinPointOld() {
+void soloAutonWinPoint() {
 	// setup auton
 	setPosition(-60, 24, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -349,13 +349,12 @@ void soloAutonWinPointOld() {
 	toggle_intake_riser();
 	moveToPoint(-50, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake_riser();
+	pros::delay(300);
 	
 	// point towards mobile goal 2
-	intakeRiserState = true;
 	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(400);
 	toggle_intake(true);
-	intakeRiserState = false;
 	chassis.waitUntilDone();
 
 	// clamp onto mobile goal 2 & score ring
@@ -368,7 +367,7 @@ void soloAutonWinPointOld() {
 	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(1200);
+	pros::delay(500);
 	
 	// turn towards ladder
 	turnToPoint(-15, -12, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
