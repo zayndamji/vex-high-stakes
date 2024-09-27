@@ -418,9 +418,9 @@ void skills() {
 	toggle_intake(true); // off
 
 	// intake ring 23
-	turnToPoint(3.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(4, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
-	moveToPoint(3.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(4, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	auto_arm_state = 1;
 	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
@@ -451,8 +451,8 @@ void skills() {
 	turnToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-45, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-58, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(400);
+	moveToPoint(-58, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-50, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-50, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	
@@ -491,8 +491,8 @@ void skills() {
 	moveToPoint(-24, 44, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-45, 47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-45, 47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-58, 47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(400);
+	moveToPoint(-58, 47, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-50, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-50, 58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -570,15 +570,16 @@ void skills() {
 	moveToPoint(24, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(44, -44, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(44, -44, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(30, -56, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(48, -56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(34, -48, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(48, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
-	moveToPoint(48, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(48, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // off
 
 	// place goal in corner
-	turnToHeading(110, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(58, -60, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
+	leftMotorGroup.move(50);
+	rightMotorGroup.move(50);
+	pros::delay(600);
 	turnToHeading(0, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 5});
 	turnToHeading(315, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
@@ -615,9 +616,8 @@ void skills() {
 	chassis.waitUntilDone();
 
 	// place goal in corner
-	turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(30, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
-	pros::delay(200);
 	moveToPoint(64, 57, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
 	turnToHeading(270, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 5});
 	turnToHeading(225, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
