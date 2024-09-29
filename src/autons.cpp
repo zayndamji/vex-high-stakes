@@ -105,7 +105,7 @@ void auton1() {
 
 		turnToPoint(-56, 1, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, -8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, -0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-56, -1, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
@@ -116,7 +116,7 @@ void auton1() {
 		leftMotorGroup.move(-20);
 		rightMotorGroup.move(-20);
 		toggle_intake(true);
-		pros::delay(500);
+		pros::delay(800);
 		toggle_clamp();
 	}
 
@@ -216,7 +216,7 @@ void auton2() {
 
 		turnToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 		moveToPoint(-56, 8, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-56, 3.5, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
+		moveToPoint(-56, 2, {.maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1});
 		turnToHeading(90, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 		// score on alliance stake using voltage control
@@ -376,7 +376,7 @@ void soloAutonWinPoint() {
 
 	if (matchType == 0) {
 		// contact ladder
-		moveToPoint(-18, -18, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-16, -16, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
 	}
 }
@@ -417,9 +417,9 @@ void skills() {
 	toggle_intake(true); // off
 
 	// intake ring 23
-	turnToPoint(4, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
-	moveToPoint(4, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	auto_arm_state = 1;
 	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
@@ -591,9 +591,9 @@ void skills() {
 	rightMotorGroup.move(0);
 
 	// score ring on blue alliance stake
-	moveToPose(40, 1.25, 0, {.lead = 0.4, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(56, 1.25, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(56, 1.25, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(40, 1.5, 0, {.lead = 0.4, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(56, 1.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(56, 1.5, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	leftMotorGroup.move(-50);
