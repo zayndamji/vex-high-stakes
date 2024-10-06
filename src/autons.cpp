@@ -148,18 +148,13 @@ void auton1() {
 		// rightMotorGroup.move(0);
 	} else {
 		// contact ladder
-		if (!withAllianceStake) turnToPoint(-20, 20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-20, 20, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) turnToPoint(-21, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-26, 17, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
-		turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		leftMotorGroup.move(40);
-		rightMotorGroup.move(40);
-		pros::delay(400);
-		leftMotorGroup.move(20);
-		rightMotorGroup.move(20);
-		pros::delay(200);
-		leftMotorGroup.move(0);
-		rightMotorGroup.move(0);
+		if (!withAllianceStake) toggle_clamp();
+		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-15.5, 20, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
+		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
 
@@ -237,18 +232,13 @@ void auton2() {
 
 	if (matchType == 0) {
 		// contact ladder
-		if (!withAllianceStake) turnToPoint(-20, -20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-20, -20, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) turnToPoint(-21, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-28, -15, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
-		turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		leftMotorGroup.move(40);
-		rightMotorGroup.move(40);
-		pros::delay(400);
-		leftMotorGroup.move(20);
-		rightMotorGroup.move(20);
-		pros::delay(200);
-		leftMotorGroup.move(0);
-		rightMotorGroup.move(0);
+		if (!withAllianceStake) toggle_clamp();
+		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-17, -17, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
+		turnToHeading(45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		if (withAllianceStake) {
 			toggle_clamp();
