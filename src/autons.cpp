@@ -417,9 +417,9 @@ void skills() {
 	toggle_intake(true); // off
 
 	// intake ring 23
-	turnToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(2.5, -57.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
-	moveToPoint(2.5, -56.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(2.5, -57.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	auto_arm_state = 1;
 	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
@@ -450,28 +450,28 @@ void skills() {
 	turnToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-45, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(400);
+	// pros::delay(400);
 	moveToPoint(-58, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-50, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-50, -58, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	
 	// place goal in corner
 	turnToHeading(85, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(500);
-	leftMotorGroup.move(-40);
-	rightMotorGroup.move(-40);
+	pros::delay(400);
+	leftMotorGroup.move(-60);
+	rightMotorGroup.move(-60);
 	toggle_clamp();
-	pros::delay(700);
+	pros::delay(300);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
 
 	// clamp onto mobile goal 3
-	turnToPoint(-48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-48, 10, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 10, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-50, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-50, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 0, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
 	moveToPoint(-48, 22, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
-	chassis.waitUntil(6);
+	chassis.waitUntil(16);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
@@ -479,8 +479,7 @@ void skills() {
 	turnToPoint(-24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(0, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(0, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(500);
+	moveToPoint(0, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});\
 	toggle_intake(true); // off
 	moveToPoint(-22, 22, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -509,43 +508,37 @@ void skills() {
 	rightMotorGroup.move(80);
 	pros::delay(200);
 
-	// old neutral stake code
-	// // intake ring 3
-	// turnToPoint(-4, 57.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// intakeRiserState = true;
-	// moveToPoint(-4, 57.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
-	// pros::delay(700);
-	// // auto_arm_state = 1;
-	// chassis.waitUntilDone();
-	// pros::delay(200); // outtake behind
-	// turnToHeading(0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// pros::delay(1000);
-	// toggle_intake(true); // off
+	// intake ring 3
+	turnToPoint(-7, 56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-7, 56, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	auto_arm_state = 1;
+	turnToHeading(0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(800);
+	toggle_intake(true); // off
 	
-	// // score ring 3 on neutral stake
-	// leftMotorGroup.move(40);
-	// rightMotorGroup.move(40);
-	// toggle_intake(false);
-	// pros::delay(60);
-	// toggle_intake(false);
-	// // auto_arm_state = 2;
-	// pros::delay(800);
-	// moveToPoint(0, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	// // auto_arm_state = 0;
+	// score ring 3 on neutral stake
+	leftMotorGroup.move(40);
+	rightMotorGroup.move(40);
+	toggle_intake(false);
+	pros::delay(60);
+	toggle_intake(false);
+	auto_arm_state = 2;
+	pros::delay(800);
+	moveToPoint(0, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	auto_arm_state = 0;
+	toggle_intake(true); // on
 
 	// intake ring 12
-	turnToPoint(0, 40, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(0, 40, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	intakeRiserState = false;
 	moveToPoint(24, 24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // off
 
 	// clamp onto mobile goal 3
-	turnToPoint(30, 16, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(30, 16, {.forwards = false, .maxSpeed = 127, .minSpeed = 60, .earlyExitRange = 1});
-	moveToPoint(51, -1, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
-	chassis.waitUntil(21);
+	turnToPoint(30, 12, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(30, 12, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
+	moveToPoint(48, 0, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(18);
 	toggle_clamp();
 	chassis.waitUntilDone();
 	toggle_intake(true); // on
