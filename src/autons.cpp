@@ -158,6 +158,20 @@ void auton1() {
 	}
 }
 
+void auton2New() {
+	// setup auton -3.5 X, -7.5 degrees
+	setPosition(-51.5, -60, 262.5);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	moveToPoint(-20, -54, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-6, -50, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-6, -50, {.forwards = false, .maxSpeed = 40, .minSpeed = 30, .earlyExitRange = 1}, true);
+	chassis.waitUntil(8);
+	toggle_clamp();
+	chassis.waitUntilDone();
+	pros::delay(5000);
+}
+
 void auton2() {
 	// setup auton -7.25 Y, -7.5 X
 	setPosition(-55.5, -31.25, 270);
