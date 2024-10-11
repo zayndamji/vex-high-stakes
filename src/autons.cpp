@@ -84,11 +84,11 @@ void auton1() {
 	turnToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 20, .earlyExitRange = 2});
 	moveToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
-	// go towards ring 5 and unclamp goal
-	moveToPoint(-44.5, 29, {.forwards = false, .maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
-	if (withAllianceStake) toggle_clamp();
-
 	if (withAllianceStake) {
+		// go towards ring 5 and unclamp goal
+		moveToPoint(-44.5, 29, {.forwards = false, .maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_clamp();
+
 		turnToPoint(-48.5, 5.5, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
 
 		// intake ring 5
@@ -128,12 +128,36 @@ void auton1() {
 			chassis.waitUntil(28);
 			toggle_clamp();
 			chassis.waitUntilDone();
+			toggle_intake(true);
+			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		} else {
-			// pros::delay(5500);
-		}
+			turnToPoint(-47.5, 50, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-47.5, 50, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-68, 68, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			leftMotorGroup.move(127);
+			rightMotorGroup.move(127);
+			pros::delay(150);
+			leftMotorGroup.move(30);
+			rightMotorGroup.move(30);
+			pros::delay(1500);
 
-		toggle_intake(true);
-		moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-62, -62, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			// toggle_doinker();
+			moveToPoint(-62, -62, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+			pros::delay(300);
+			toggle_intake(true);
+			chassis.waitUntilDone();
+
+			// if (color == 0) {
+			// 	turnToHeading(215, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+
+			// 	leftMotorGroup.move(80);
+			// 	rightMotorGroup.move(80);
+			// 	pros::delay(600);
+
+			// 	turnToHeading(45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			// }
+		}
 
 		// auto_intake_on = false;
 		// intake.move(90);
