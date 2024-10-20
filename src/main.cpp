@@ -6,6 +6,7 @@
 #include "pros/misc.h"
 #include "pros/misc.hpp"
 #include "pros/motors.h"
+#include "pros/optical.h"
 #include "pros/rtos.hpp"
 #include "selector.h"
 
@@ -183,6 +184,8 @@ void initialize() {
 	armEncoder.set_position(0);
 	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
+	optical.set_led_pwm(100);
+
 	pros::Task screen_task([&]() {
 		char text[100];
 		while (true) {
@@ -288,6 +291,35 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	// auto_intake_on = false;
+	// while (true) {
+	// 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+	// 		intake.move(127);
+	// 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+	// 		intake.move(-127);
+	// 	} else {
+	// 		intake.move(0);
+	// 	}
+
+	// 	double hue = optical.get_hue();
+	// 	double saturation = optical.get_saturation();
+	// 	if ((hue > 340 || hue < 10) &&
+	// 			saturation > 0.35) {
+	// 		printf("RED RING!!! %lf %lf\n", hue, saturation);
+	// 	}
+	// 	if ((hue > 200 && hue < 220) &&
+	// 			saturation > 0.35) {
+	// 		printf("BLUE RING!!! %lf %lf\n", hue, saturation);
+	// 	} 
+	// 	pros::delay(200);
+
+	// 	// printf("%lf, %lf, %lf, %lf\n", optical.get_rgb().red, optical.get_rgb().green, optical.get_rgb().blue, optical.get_rgb().brightness);
+	// 	// pros::delay(500);
+
+	// 	// printf("%lf, %lf, %lf\n", optical.get_hue(), optical.get_saturation(), optical.get_brightness());
+	// 	// pros::delay(500);
+	// }
+
 	// autonomous();
 
 	auto_intake_on = false;

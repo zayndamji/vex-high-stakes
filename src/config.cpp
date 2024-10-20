@@ -3,6 +3,8 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
+pros::Optical optical(3);
+
 pros::Motor leftMotorF(-19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor leftMotorM(-15, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor leftMotorB(-13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
