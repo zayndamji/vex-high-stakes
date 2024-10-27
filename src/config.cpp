@@ -5,12 +5,12 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 pros::Optical optical(3);
 
-pros::Motor leftMotorF(-19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(-15, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-14, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(16, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor rightMotorB(20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
@@ -94,7 +94,7 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
 // pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
 
-pros::Motor intake(-8, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::MotorGroup intake({ -8, 9 }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {

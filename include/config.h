@@ -28,7 +28,7 @@ extern lemlib::Chassis chassis;
 // extern pros::GPS leftGPS;
 // extern pros::GPS rightGPS;
 
-extern pros::Motor intake;
+extern pros::MotorGroup intake;
 // extern pros::Motor rightIntake;
 extern int intakeDirection;
 void toggle_intake(bool forwards);
