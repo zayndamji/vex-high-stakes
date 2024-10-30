@@ -2,6 +2,7 @@
 #include "config.h"
 #include "drive.h"
 #include "lemlib/chassis/chassis.hpp"
+#include "lemlib/logger/logger.hpp"
 #include "lemlib/util.hpp"
 #include "pros/misc.h"
 #include "pros/misc.hpp"
@@ -201,6 +202,8 @@ void initialize() {
 	pros::Task intake_task(auto_intake);
 	// pros::Task distance_track(distanceTrack);
 	pros::Task arm_task(auto_arm);
+
+	// lemlib::infoSink()->setLowestLevel(lemlib::Level::DEBUG);
 }
 
 /**
@@ -261,6 +264,11 @@ void autonomous() {
 	} else {
 		printf("Autonomous Type: Skills\n");
 	}
+
+	// chassis.setPose({ 0, 0, 0});
+	// moveToPoint(0, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// return;
 	
 	if (matchType == 2) {
 		skills();
