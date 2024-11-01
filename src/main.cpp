@@ -265,10 +265,35 @@ void autonomous() {
 		printf("Autonomous Type: Skills\n");
 	}
 
-	// chassis.setPose({ 0, 0, 0});
-	// moveToPoint(0, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	chassis.setPose({ 0, 0, 0});
+	pros::Task([&]{
+		while (true) {
+			if (chassis.isInMotion()) {
+				printf("MOTION STARTED\n");
+				int i = 0;
+				while (chassis.isInMotion()) {
+					std::vector<double> left = leftMotorGroup.get_actual_velocity_all();
+					double avgLeft = (left.at(0) + left.at(1) + left.at(2)) / 3;
 
-	// return;
+					std::vector<double> right = rightMotorGroup.get_actual_velocity_all();
+					double avgRight = (right.at(0) + right.at(1) + right.at(2)) / 3;
+
+					printf("%d,%lf,%lf,%lf,%lf,%lf\n", i*20, chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta, avgLeft, avgRight);
+					pros::delay(20);
+					i++;
+				}
+				printf("MOTION ENDED");
+			}
+
+			pros::delay(10);
+		}
+	});
+	
+	moveToPoint(0, 72, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	leftMotorGroup.move(0);
+	rightMotorGroup.move(0);
+
+	return;
 	
 	if (matchType == 2) {
 		skills();
