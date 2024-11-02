@@ -459,7 +459,6 @@ void skills() {
 	turnToPoint(2.5, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
 	moveToPoint(2.5, -58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	auto_arm_state = 1;
 	turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(700);
 	toggle_intake(true); // off
@@ -470,14 +469,12 @@ void skills() {
 	toggle_intake(false);
 	pros::delay(60);
 	toggle_intake(false);
-	auto_arm_state = 2;
 	pros::delay(800);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
 	pros::delay(100);
 	moveToPoint(0, -50, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(200);
-	auto_arm_state = 0;
 	chassis.waitUntilDone();
 	toggle_intake(true); // on
 
@@ -555,7 +552,6 @@ void skills() {
 	// intake ring 3
 	turnToPoint(-5, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-5, 58, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	auto_arm_state = 1;
 	turnToHeading(0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(700);
 	toggle_intake(true); // off
@@ -566,14 +562,12 @@ void skills() {
 	toggle_intake(false);
 	pros::delay(60);
 	toggle_intake(false);
-	auto_arm_state = 2;
 	pros::delay(800);
 	leftMotorGroup.move(0);
 	rightMotorGroup.move(0);
 	pros::delay(100);
 	moveToPoint(0, 48, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(200);
-	auto_arm_state = 0;
 	chassis.waitUntilDone();
 	toggle_intake(true); // on
 

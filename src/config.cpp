@@ -118,9 +118,6 @@ void toggle_intake(bool forwards) {
   intake.move(0);
 }
 
-pros::Motor arm(11, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
-pros::Rotation armEncoder(5);
-
 pros::adi::Pneumatics clamp('A', false);
 void toggle_clamp() {
   clamp.toggle();

@@ -88,60 +88,6 @@ void auto_intake() {
 	}
 }
 
-int auto_arm_state = 0;
-bool auto_arm_on = true;
-void auto_arm() {
-	while (true) {
-		while (auto_arm_on) {
-			double arm_pos = armEncoder.get_position()/100.0;
-
-			if (auto_arm_state == 0) {
-				if (arm_pos > 10) {
-					arm.move(-127);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			else if (auto_arm_state == 1) {
-				double diff = arm_pos - 31;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 32) {
-					arm.move(speed);
-				} else if (arm_pos < 30) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			else {
-				double diff = arm_pos - 149;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 151) {
-					arm.move(speed);
-				} else if (arm_pos < 147) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-
-				if ((std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) &&
-						auto_arm_state == 2 &&
-						matchType != 2) {
-					auto_arm_state = 1;
-				}
-			}
-
-			pros::delay(10);
-		}
-
-		pros::delay(20);
-	}
-}
-
 // bool isTracking = false;
 // double sumOfDistance = 0;
 // double oldX = 0, oldY = 0;
@@ -180,10 +126,6 @@ void initialize() {
 	inertial.set_data_rate(5);
 	verticalEncoder.set_data_rate(5);
 	horizontalEncoder.set_data_rate(5);
-	armEncoder.set_data_rate(5);
-	
-	armEncoder.set_position(0);
-	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
 	optical.set_led_pwm(100);
 
@@ -201,7 +143,6 @@ void initialize() {
 	
 	pros::Task intake_task(auto_intake);
 	// pros::Task distance_track(distanceTrack);
-	pros::Task arm_task(auto_arm);
 
 	// lemlib::infoSink()->setLowestLevel(lemlib::Level::DEBUG);
 }
@@ -251,8 +192,8 @@ void autonomous() {
 
 	// autonTest();
 
-	printf("Temperatures: A%.0lf I%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
-					arm.get_temperature(), intake.get_temperature(),
+	printf("Temperatures: I%.0lf %.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
+					intake1.get_temperature(), intake2.get_temperature(),
 					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
@@ -380,22 +321,6 @@ void opcontrol() {
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
 			toggle_intake_riser();
-		}
-
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-			if (auto_arm_state == 1) {
-				intake.move(-127);
-				pros::delay(40);
-				intake.move(0);
-
-				chassis.setPose(0, 0, chassis.getPose().theta);
-			}
-
-			auto_arm_state = std::min(auto_arm_state+1, 2);
-		}
-		
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-			auto_arm_state = std::max(auto_arm_state-1, 0);
 		}
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
