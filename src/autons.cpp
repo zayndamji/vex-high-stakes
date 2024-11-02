@@ -45,16 +45,6 @@ void autonFullFieldTest() {
 }
 
 void auton1() {
-	// test code for corner
-	// setPosition(0, 0, 0);
-	// toggle_clamp();
-	// pros::delay(1000);
-	// toggle_intake(true);
-	// moveToPoint(0, 28, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, false, 4000);
-	// pros::delay(500);
-	// moveToPoint(0, 0, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	// pros::delay(100000);
-
 	// setup auton 7.25 Y, -7.5 X
 	setPosition(-55.5, 31.25, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
