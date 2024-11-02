@@ -192,7 +192,7 @@ void initialize() {
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf %.01lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake.get_temperature(0), intake.get_temperature(1), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf %.01lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake1.get_temperature(), intake2.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 			lv_label_set_text(stats_label, text);
 
 			pros::delay(1000);
