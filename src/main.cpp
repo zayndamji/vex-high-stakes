@@ -46,48 +46,6 @@ void resetUsingGPS() {
 	// }
 }
 
-bool auto_intake_on = true;
-void auto_intake() {
-	while (true) {
-		while (auto_intake_on) {
-			if (intakeDirection == 1) {
-				intake.move(127);
-
-				// int iterator = 0;
-				// while (iterator++ < 10 && intakeDirection != 0) {
-				// 	pros::delay(20);
-				// }
-
-				// iterator = 0;
-				// while (iterator++ < 3 && intake.get_actual_velocity() < 50 && intakeDirection != 0 && !intakeRiserState) {
-				// 	pros::delay(20);
-				// }
-
-				// if (iterator == 4) {
-				// 	intake.move(-127);
-
-				// 	iterator = 0;
-				// 	while (iterator++ < 20 && intakeDirection != 0) {
-				// 		pros::delay(20);
-				// 	}
-				// }
-			}
-
-			if (intakeDirection == -1) {
-				intake.move(-127);
-			}
-
-			if (intakeDirection == 0) {
-				intake.move(0);
-			}
-
-			pros::delay(20);
-		}
-
-		pros::delay(20);
-	}
-}
-
 // bool isTracking = false;
 // double sumOfDistance = 0;
 // double oldX = 0, oldY = 0;
@@ -141,7 +99,6 @@ void initialize() {
 		}
 	});
 	
-	pros::Task intake_task(auto_intake);
 	// pros::Task distance_track(distanceTrack);
 
 	// lemlib::infoSink()->setLowestLevel(lemlib::Level::DEBUG);
@@ -295,8 +252,6 @@ void opcontrol() {
 	// }
 
 	// autonomous();
-
-	auto_intake_on = false;
 
 	int speed = 127;
 	while (true) {

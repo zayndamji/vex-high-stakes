@@ -33,7 +33,6 @@ extern pros::Motor intake2;
 extern pros::MotorGroup intake;
 extern int intakeDirection;
 void toggle_intake(bool forwards);
-extern bool auto_intake_on;
 
 void toggle_clamp();
 void toggle_clamp(bool new_state);
