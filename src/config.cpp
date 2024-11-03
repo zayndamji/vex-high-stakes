@@ -94,9 +94,9 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
 // pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
 
-pros::Motor intake1(-8, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor intake2(9, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::MotorGroup intake({ intake1.get_port(), intake2.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor intakeLeft(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor intakeRight(-9, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::MotorGroup intake({ intakeLeft.get_port(), intakeRight.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {
@@ -119,11 +119,13 @@ void toggle_intake(bool forwards) {
 }
 
 pros::adi::Pneumatics clamp('A', false);
+bool clamp_state = false;
 void toggle_clamp() {
-  clamp.toggle();
+  toggle_clamp(!clamp_state);
 }
 void toggle_clamp(bool new_state) {
-  clamp.set_value(new_state);
+  clamp_state = new_state;
+  clamp.set_value(clamp_state);
 }
 
 // pros::adi::Pneumatics intakeRiser('C', false);
@@ -138,11 +140,13 @@ void toggle_clamp(bool new_state) {
 // }
 
 pros::adi::Pneumatics hood('C', false);
+bool hood_state = false;
 void toggle_hood() {
-  hood.toggle();
+  toggle_hood(!hood_state);
 }
 void toggle_hood(bool new_state) {
-  hood.set_value(new_state);
+  hood_state = new_state;
+  hood.set_value(hood_state);
 }
 
 // pros::adi::Pneumatics doinker('B', false);
@@ -154,9 +158,11 @@ void toggle_hood(bool new_state) {
 // }
 
 pros::adi::Pneumatics arm('B', false);
+bool arm_state = false;
 void toggle_arm() {
-  arm.toggle();
+  toggle_arm(!arm_state);
 }
 void toggle_arm(bool new_state) {
-  arm.set_value(new_state);
+  arm_state = new_state;
+  arm.set_value(arm_state);
 }

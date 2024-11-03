@@ -92,7 +92,7 @@ void initialize() {
 		while (true) {
 			lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf %.01lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intake1.get_temperature(), intake2.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nIntake: %.0lf %.01lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, intakeLeft.get_temperature(), intakeRight.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 			lv_label_set_text(stats_label, text);
 
 			pros::delay(1000);
@@ -150,7 +150,7 @@ void autonomous() {
 	// autonTest();
 
 	printf("Temperatures: I%.0lf %.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
-					intake1.get_temperature(), intake2.get_temperature(),
+					intakeLeft.get_temperature(), intakeRight.get_temperature(),
 					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
 					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
 	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
@@ -162,6 +162,8 @@ void autonomous() {
 	} else {
 		printf("Autonomous Type: Skills\n");
 	}
+
+	toggle_hood(true);
 
 	// chassis.setPose({ 0, 0, 0});
 	// pros::Task([&]{
@@ -222,6 +224,8 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	toggle_hood(true);
+
 	// auto_intake_on = false;
 	// while (true) {
 	// 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
