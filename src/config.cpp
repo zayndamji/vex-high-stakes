@@ -126,37 +126,37 @@ void toggle_clamp(bool new_state) {
   clamp.set_value(new_state);
 }
 
-pros::adi::Pneumatics intakeRiser('C', false);
-bool intakeRiserState = false;
-void toggle_intake_riser() {
-  intakeRiser.toggle();
-  intakeRiserState = !intakeRiserState;
-}
-void toggle_intake_riser(bool new_state) {
-  intakeRiser.set_value(new_state);
-  intakeRiserState = new_state;
-}
-
-// pros::adi::Pneumatics climb('F', false);
-// void toggle_climb() {
-//   climb.toggle();
+// pros::adi::Pneumatics intakeRiser('C', false);
+// bool intakeRiserState = false;
+// void toggle_intake_riser() {
+//   intakeRiser.toggle();
+//   intakeRiserState = !intakeRiserState;
 // }
-// void toggle_climb(bool new_state) {
-//   climb.set_value(new_state);
+// void toggle_intake_riser(bool new_state) {
+//   intakeRiser.set_value(new_state);
+//   intakeRiserState = new_state;
 // }
 
-pros::adi::Pneumatics doinker('B', false);
-void toggle_doinker() {
-  doinker.toggle();
+pros::adi::Pneumatics hood('C', false);
+void toggle_hood() {
+  hood.toggle();
 }
-void toggle_doinker(bool new_state) {
-  doinker.set_value(new_state);
+void toggle_hood(bool new_state) {
+  hood.set_value(new_state);
 }
 
-// pros::adi::Pneumatics odomLift('D', false);
-// void toggle_odom_lift() {
-//   odomLift.toggle();
+// pros::adi::Pneumatics doinker('B', false);
+// void toggle_doinker() {
+//   doinker.toggle();
 // }
-// void toggle_odom_lift(bool new_state) {
-//   odomLift.set_value(new_state);
+// void toggle_doinker(bool new_state) {
+//   doinker.set_value(new_state);
 // }
+
+pros::adi::Pneumatics arm('B', false);
+void toggle_arm() {
+  arm.toggle();
+}
+void toggle_arm(bool new_state) {
+  arm.set_value(new_state);
+}

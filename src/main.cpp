@@ -270,13 +270,21 @@ void opcontrol() {
 			toggle_clamp();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-			toggle_doinker();
-		}
+		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+		// 	toggle_doinker();
+		// }
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-			toggle_intake_riser();
+			toggle_hood();
 		}
+
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+			toggle_arm();
+		}
+
+		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+		// 	toggle_intake_riser();
+		// }
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
 		// 	lemlib::Pose pose = chassis.getPose();
