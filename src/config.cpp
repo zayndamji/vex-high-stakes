@@ -155,12 +155,5 @@ void toggle_hood(bool new_state) {
 //   doinker.set_value(new_state);
 // }
 
-pros::adi::Pneumatics arm('B', false);
-bool arm_state = false;
-void toggle_arm() {
-  toggle_arm(!arm_state);
-}
-void toggle_arm(bool new_state) {
-  arm_state = new_state;
-  arm.set_value(arm_state);
-}
+pros::Motor arm(11, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Rotation armEncoder(5);
