@@ -137,16 +137,6 @@ void toggle_clamp(bool new_state) {
 //   intakeRiserState = new_state;
 // }
 
-// pros::adi::Pneumatics hood('C', false);
-// bool hood_state = false;
-// void toggle_hood() {
-//   toggle_hood(!hood_state);
-// }
-// void toggle_hood(bool new_state) {
-//   hood_state = new_state;
-//   hood.set_value(hood_state);
-// }
-
 pros::adi::Pneumatics doinker('B', false);
 bool doinker_state = false;
 void toggle_doinker() {
