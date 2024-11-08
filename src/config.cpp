@@ -24,10 +24,10 @@ lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               2 // horizontal drift is 2
 );
 
-pros::IMU inertial(21);
+pros::IMU inertial(4);
 
-pros::Rotation horizontalEncoder(14);
-pros::Rotation verticalEncoder(15);
+pros::Rotation horizontalEncoder(19);
+pros::Rotation verticalEncoder(17);
 
 lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
 lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
@@ -94,9 +94,7 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
 // pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
 
-pros::Motor intakeLeft(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor intakeRight(-9, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::MotorGroup intake({ intakeLeft.get_port(), intakeRight.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor intake(15, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 int intakeDirection = 0;
 void toggle_intake(bool forwards) {
