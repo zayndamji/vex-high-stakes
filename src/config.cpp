@@ -5,13 +5,13 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 pros::Optical optical(2);
 
-pros::Motor leftMotorF(-13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorM(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor leftMotorB(-3, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
-pros::Motor rightMotorF(18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(-19, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorB(20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorF(13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorM(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor rightMotorB(11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 
 pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
 pros::MotorGroup rightMotorGroup {{ rightMotorF.get_port(), rightMotorM.get_port(), rightMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
