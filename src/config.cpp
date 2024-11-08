@@ -3,7 +3,7 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::Optical optical(2);
+// pros::Optical optical(2);
 
 pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor leftMotorM(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
@@ -155,5 +155,5 @@ void toggle_hood(bool new_state) {
 //   doinker.set_value(new_state);
 // }
 
-pros::Motor arm(11, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
-pros::Rotation armEncoder(5);
+pros::Motor arm(16, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Rotation armEncoder(20);
