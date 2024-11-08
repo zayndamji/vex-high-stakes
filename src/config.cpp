@@ -137,23 +137,25 @@ void toggle_clamp(bool new_state) {
 //   intakeRiserState = new_state;
 // }
 
-pros::adi::Pneumatics hood('C', false);
-bool hood_state = false;
-void toggle_hood() {
-  toggle_hood(!hood_state);
-}
-void toggle_hood(bool new_state) {
-  hood_state = new_state;
-  hood.set_value(hood_state);
-}
+// pros::adi::Pneumatics hood('C', false);
+// bool hood_state = false;
+// void toggle_hood() {
+//   toggle_hood(!hood_state);
+// }
+// void toggle_hood(bool new_state) {
+//   hood_state = new_state;
+//   hood.set_value(hood_state);
+// }
 
-// pros::adi::Pneumatics doinker('B', false);
-// void toggle_doinker() {
-//   doinker.toggle();
-// }
-// void toggle_doinker(bool new_state) {
-//   doinker.set_value(new_state);
-// }
+pros::adi::Pneumatics doinker('B', false);
+bool doinker_state = false;
+void toggle_doinker() {
+  toggle_doinker(!doinker_state);
+}
+void toggle_doinker(bool new_state) {
+  doinker_state = new_state;
+  doinker.set_value(doinker_state);
+}
 
 pros::Motor arm(16, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Rotation armEncoder(20);

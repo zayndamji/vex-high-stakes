@@ -39,14 +39,11 @@ extern int auto_arm_state;
 void toggle_clamp();
 void toggle_clamp(bool new_state);
 
-void toggle_hood();
-void toggle_hood(bool new_state);
+// void toggle_hood();
+// void toggle_hood(bool new_state);
 
-// void toggle_doinker();
-// void toggle_doinker(bool new_state);
-
-void toggle_arm();
-void toggle_arm(bool new_state);
+void toggle_doinker();
+void toggle_doinker(bool new_state);
 
 // extern bool intakeRiserState;
 // void toggle_intake_riser();
