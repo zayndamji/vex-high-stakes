@@ -222,6 +222,13 @@ void autonomous() {
 		printf("Autonomous Type: Skills\n");
 	}
 
+	// chassis.setPose({ 0, 0, 0 });
+	// moveToPoint(0, 24, {.forwards = true, .maxSpeed = 120, .minSpeed = 10, .earlyExitRange = 1});
+	// turnToHeading(90, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// moveToPoint(24, 24, {.forwards = true, .maxSpeed = 120, .minSpeed = 10, .earlyExitRange = 1});
+	// turnToHeading(180, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	// return;
+
 	// chassis.setPose({ 0, 0, 0});
 	// pros::Task([&]{
 	// 	while (true) {

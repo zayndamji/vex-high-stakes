@@ -45,15 +45,15 @@ lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel 1
 // 8.5 30.0
 // 9.0 38.0
 // 9.5 44.0
-lemlib::ControllerSettings lateralController(9.5, // proportional gain (kP)
+lemlib::ControllerSettings lateralController(9, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              44, // derivative gain (kD)
+                                              40, // derivative gain (kD)
                                               0, // anti windup
                                               0, // small error range, in inches
                                               0, // small error range timeout, in milliseconds
                                               0, // large error range, in inches
                                               0, // large error range timeout, in milliseconds
-                                              20 // maximum acceleration (slew)
+                                              40 // maximum acceleration (slew)
 );
 
 // OLD ROBOT (Robot 1)
@@ -65,7 +65,7 @@ lemlib::ControllerSettings lateralController(9.5, // proportional gain (kP)
 // 4.0 30.0
 // all the above numbers are fake except for the last 2
 
-// NEW ROBOT (Robot 1.5)
+// OLD ROBOT (Robot 1.5)
 // 4.0 30.0 DOESNT WORK
 // 3.7 28.0 DOESNT WORK
 // 3.5 28.0 WORKS
@@ -74,9 +74,16 @@ lemlib::ControllerSettings lateralController(9.5, // proportional gain (kP)
 // 3.7 31.0 DOESNT WORK
 // 3.7 33.0 DOESNT WORK
 // 3.7 30.0 WORKS, but overshoots
-lemlib::ControllerSettings angularController(3.5, // proportional gain (kP)
+
+// NEW ROBOT (Robot 2.0)
+// 3.5 28.0 WORKS
+// 3.7 28.0 WORKS
+// 3.8 28.0 WORKS
+// 3.9 28.0 WORKS
+// 3.9 30.0 WORKS
+lemlib::ControllerSettings angularController(3.9, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              28, // derivative gain (kD)
+                                              30, // derivative gain (kD)
                                               0, // anti windup
                                               5, // small error range, in degrees
                                               100, // small error range timeout, in milliseconds
