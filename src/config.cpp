@@ -137,7 +137,7 @@ void toggle_clamp(bool new_state) {
 //   intakeRiserState = new_state;
 // }
 
-pros::adi::Pneumatics doinker('B', false);
+pros::adi::Pneumatics doinker('H', false);
 bool doinker_state = false;
 void toggle_doinker() {
   toggle_doinker(!doinker_state);

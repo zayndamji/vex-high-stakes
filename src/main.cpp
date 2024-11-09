@@ -62,12 +62,12 @@ void auto_arm() {
 			}
 
 			else if (auto_arm_state == 1) {
-				double diff = arm_pos - 31;
+				double diff = arm_pos - 20;
 				double speed = -((diff/30.0)*127);
 
-				if (arm_pos > 32) {
+				if (arm_pos > 21) {
 					arm.move(speed);
-				} else if (arm_pos < 30) {
+				} else if (arm_pos < 19) {
 					arm.move(speed);
 				} else {
 					arm.move(0);
@@ -329,15 +329,13 @@ void opcontrol() {
 			toggle_clamp();
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
 			toggle_doinker();
 		}
 
-		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-		// 	toggle_intake_riser();
-		// }
-
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+			auto_arm_on = true;
+
 			if (auto_arm_state == 1) {
 				intake.move(-127);
 				pros::delay(40);
@@ -350,7 +348,21 @@ void opcontrol() {
 		}
 		
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+			auto_arm_on = true;
+			
 			auto_arm_state = std::max(auto_arm_state-1, 0);
+		}
+
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+			auto_arm_on = false;
+			arm.move(speed);
+		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+			auto_arm_on = false;
+			arm.move(-speed);
+		} else {
+			if (!auto_arm_on) {
+				arm.move(0);
+			}
 		}
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
