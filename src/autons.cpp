@@ -184,23 +184,23 @@ void auton2New() {
 }
 
 void auton2() {
-	// setup auton -7.25 Y, -7.5 X
-	setPosition(-55.5, -31.25, 270);
+	// setup auton -5.75 X, -1.5 Y
+	setPosition(-53.75, -29.5, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto mobile goal 2
-	moveToPoint(-42, -31.25, {.forwards = false, .maxSpeed = 127, .minSpeed = 30, .earlyExitRange = 1.5});
-	turnToPoint(-26, -26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-26, -26, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5});
-	chassis.waitUntil(13);
+	moveToPoint(-36, -29.75, {.forwards = false, .maxSpeed = 120, .minSpeed = 50, .earlyExitRange = 1.5});
+	moveToPoint(-24, -29.75, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(8);
 	toggle_clamp();
 	chassis.waitUntilDone();
+	pros::delay(300);
 	
 	// turn and intake ring 9
-	turnToPoint(-24, -43.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	pros::delay(300);
-	moveToPoint(-24, -43.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// drop goal M2
 	turnToHeading(90, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, true);
@@ -213,21 +213,22 @@ void auton2() {
 
 	// clamp onto goal M3 and score ring 9
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-6, chassis.getPose().y, {.forwards = false, .maxSpeed = 50, .minSpeed = 5, .earlyExitRange = 1}, true);
-	chassis.waitUntil(15.5);
+	moveToPoint(-7, chassis.getPose().y, {.forwards = false, .maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, true);
+	chassis.waitUntil(14);
 	toggle_clamp();
 	chassis.waitUntilDone();
-	pros::delay(200);
+	pros::delay(400);
+
+	moveToPoint(-13, chassis.getPose().y, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(100);
 	toggle_intake(true);
 
-	moveToPoint(-12, chassis.getPose().y, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-
-	// go towards alliance stake and drop goal
-	moveToPoint(-46, -28, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-47, -4, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	if (withAllianceStake) toggle_clamp();
-
 	if (withAllianceStake) {
+		// go towards alliance stake and drop goal
+		moveToPoint(-46, -28, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-47, -4, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_clamp();
+
 		// intake ring 5
 		// toggle_intake_riser();
 		moveToPoint(-47, -4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
@@ -256,13 +257,11 @@ void auton2() {
 
 	if (matchType == 0) {
 		// contact ladder
-		if (!withAllianceStake) turnToPoint(-21, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-28, -15, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) moveToPoint(-20, chassis.getPose().y, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		if (!withAllianceStake) turnToPoint(-14, -14, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-15, -15, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 		toggle_intake(true);
-		if (!withAllianceStake) toggle_clamp();
 		turnToHeading(45, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-17, -17, {.maxSpeed = 70, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
-		turnToHeading(45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	} else {
 		if (withAllianceStake) {
 			toggle_clamp();
@@ -273,9 +272,6 @@ void auton2() {
 			toggle_clamp();
 			chassis.waitUntilDone();
 		}
-
-		turnToPoint(-24, -50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-24, -50, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
 
