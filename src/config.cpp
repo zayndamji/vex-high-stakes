@@ -18,8 +18,8 @@ pros::MotorGroup rightMotorGroup {{ rightMotorF.get_port(), rightMotorM.get_port
 
 lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
                               &rightMotorGroup, // right motor group
-                              13, // left to right wheel (center of wheel)
-                              lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
+                              13.0625, // left to right wheel (center of wheel)
+                              lemlib::Omniwheel::NEW_275, // using new 2.75" omnis
                               450, // drivetrain rpm is 450
                               2 // horizontal drift is 2
 );
@@ -29,8 +29,8 @@ pros::IMU inertial(4);
 pros::Rotation horizontalEncoder(19);
 pros::Rotation verticalEncoder(17);
 
-lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.125);
-lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, 0.375); // 6.125 from right side
+lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.375);
+lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, -1.3125);
 
 lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel 1, set to null
                             nullptr, // vertical tracking wheel 2, set to nullptr as we are using IMEs
