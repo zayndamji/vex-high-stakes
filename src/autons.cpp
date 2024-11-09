@@ -51,9 +51,9 @@ void auton1() {
 
 	// clamp onto mobile goal 1
 	moveToPoint(-42, 31.25, {.forwards = false, .maxSpeed = 127, .minSpeed = 30, .earlyExitRange = 1.5});
-	turnToPoint(-26, 26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-26, 26, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1.5});
-	chassis.waitUntil(13);
+	turnToPoint(-27, 27, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-27, 27, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5});
+	chassis.waitUntil(3);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
@@ -163,12 +163,8 @@ void auton1() {
 		// rightMotorGroup.move(0);
 	} else {
 		// contact ladder
-		if (!withAllianceStake) turnToPoint(-21, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-26, 17, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
-		toggle_intake(true);
-		if (!withAllianceStake) toggle_clamp();
-		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-15.5, 20, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 500);
+		if (!withAllianceStake) turnToPoint(-14, 14, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-14, 14, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 		turnToHeading(135, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	}
 }
