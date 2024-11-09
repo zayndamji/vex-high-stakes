@@ -45,15 +45,14 @@ void autonFullFieldTest() {
 }
 
 void auton1() {
-	// setup auton 7.25 Y, -7.5 X
-	setPosition(-55.5, 31.25, 270);
+	// setup auton 5.75 X, -1.5 Y
+	setPosition(-53.75, 29.5, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-	// clamp onto mobile goal 1
-	moveToPoint(-42, 31.25, {.forwards = false, .maxSpeed = 127, .minSpeed = 30, .earlyExitRange = 1.5});
-	turnToPoint(-27, 27, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-27, 27, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1.5});
-	chassis.waitUntil(3);
+	// clamp onto mobile goal 2
+	moveToPoint(-36, 29.75, {.forwards = false, .maxSpeed = 120, .minSpeed = 50, .earlyExitRange = 1.5});
+	moveToPoint(-24, 29.75, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(8);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
@@ -122,19 +121,14 @@ void auton1() {
 			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		} else {
-			turnToPoint(-47.5, 50, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-			moveToPoint(-47.5, 50, {.maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
-			turnToPoint(-68, 68, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-			leftMotorGroup.move(127);
-			rightMotorGroup.move(127);
-			pros::delay(150);
-			leftMotorGroup.move(30);
-			rightMotorGroup.move(30);
-			pros::delay(1500);
+			turnToPoint(-48, 24, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-48, 24, {.forwards = false, .maxSpeed = 100, .minSpeed = 10, .earlyExitRange = 1});
 
-			turnToPoint(-62, -62, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			pros::delay(4000);
+
+			turnToPoint(-62, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 			// toggle_doinker();
-			moveToPoint(-62, -62, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+			moveToPoint(-62, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
 			pros::delay(300);
 			toggle_intake(true);
 			chassis.waitUntilDone();
