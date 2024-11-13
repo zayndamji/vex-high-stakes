@@ -371,7 +371,17 @@ void opcontrol() {
 		}
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-			toggle_odom_lift();
+			auto_arm_on = true;
+
+			if (auto_arm_state < 2) {
+				toggle_odom_lift(true);
+
+				intake.move(-127);
+				pros::delay(40);
+				intake.move(0);
+			}
+
+			auto_arm_state = 2;
 		}
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
