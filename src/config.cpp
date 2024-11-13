@@ -154,5 +154,15 @@ void toggle_doinker(bool new_state) {
   doinker.set_value(doinker_state);
 }
 
+pros::adi::Pneumatics odom_lift('B', false);
+bool odom_lift_state = false;
+void toggle_odom_lift() {
+  toggle_odom_lift(!odom_lift_state);
+}
+void toggle_odom_lift(bool new_state) {
+  odom_lift_state = new_state;
+  odom_lift.set_value(odom_lift_state);
+}
+
 pros::Motor arm(16, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Rotation armEncoder(20);

@@ -372,6 +372,10 @@ void opcontrol() {
 			}
 		}
 
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+			toggle_odom_lift();
+		}
+
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
 		// 	lemlib::Pose pose = chassis.getPose();
 		// 	double x = pose.x;
