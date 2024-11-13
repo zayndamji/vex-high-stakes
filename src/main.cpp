@@ -46,6 +46,26 @@ void resetUsingGPS() {
 	// }
 }
 
+// bool isTracking = false;
+// double sumOfDistance = 0;
+// double oldX = 0, oldY = 0;
+// void distanceTrack() {
+// 	while (true) {
+// 		if (isTracking) {
+// 			lemlib::Pose pose = chassis.getPose();
+// 			double x = pose.x;
+// 			double y = pose.y;
+
+// 			sumOfDistance += sqrt(pow((x - oldX), 2) + pow((y - oldY), 2));
+
+// 			oldX = x;
+// 			oldY = y;
+// 		}
+
+// 		pros::delay(20);
+// 	}
+// }
+
 int auto_arm_state = 0;
 bool auto_arm_on = true;
 void auto_arm() {
@@ -94,25 +114,29 @@ void auto_arm() {
 	}
 }
 
-// bool isTracking = false;
-// double sumOfDistance = 0;
-// double oldX = 0, oldY = 0;
-// void distanceTrack() {
-// 	while (true) {
-// 		if (isTracking) {
-// 			lemlib::Pose pose = chassis.getPose();
-// 			double x = pose.x;
-// 			double y = pose.y;
+bool color_sort_on = true;
+int color_sort() {
+	while (true) {
+		while (color_sort_on) {
+			double hue = optical.get_hue();
+			double saturation = optical.get_saturation();
 
-// 			sumOfDistance += sqrt(pow((x - oldX), 2) + pow((y - oldY), 2));
+			if ((hue > 340 || hue < 10) &&
+					saturation > 0.35) {
+				printf("RED RING!!! %lf %lf\n", hue, saturation);
+			}
 
-// 			oldX = x;
-// 			oldY = y;
-// 		}
+			if ((hue > 200 && hue < 220) &&
+					saturation > 0.35) {
+				printf("BLUE RING!!! %lf %lf\n", hue, saturation);
+			}
 
-// 		pros::delay(20);
-// 	}
-// }
+			pros::delay(20);
+		}
+
+		pros::delay(20);
+	}
+}
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -153,6 +177,7 @@ void initialize() {
 	
 	// pros::Task distance_track(distanceTrack);
 	pros::Task arm_task(auto_arm);
+	pros::Task intake_task(color_sort);
 
 	// lemlib::infoSink()->setLowestLevel(lemlib::Level::DEBUG);
 }
