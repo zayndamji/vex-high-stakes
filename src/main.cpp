@@ -284,16 +284,6 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	// auto_intake_on = false;
-	// while (true) {
-	// 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-	// 		intake.move(127);
-	// 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-	// 		intake.move(-127);
-	// 	} else {
-	// 		intake.move(0);
-	// 	}
-
 	// 	double hue = optical.get_hue();
 	// 	double saturation = optical.get_saturation();
 	// 	if ((hue > 340 || hue < 10) &&
@@ -306,12 +296,11 @@ void opcontrol() {
 	// 	} 
 	// 	pros::delay(200);
 
-	// 	// printf("%lf, %lf, %lf, %lf\n", optical.get_rgb().red, optical.get_rgb().green, optical.get_rgb().blue, optical.get_rgb().brightness);
-	// 	// pros::delay(500);
+	// printf("%lf, %lf, %lf, %lf\n", optical.get_rgb().red, optical.get_rgb().green, optical.get_rgb().blue, optical.get_rgb().brightness);
+	// pros::delay(500);
 
-	// 	// printf("%lf, %lf, %lf\n", optical.get_hue(), optical.get_saturation(), optical.get_brightness());
-	// 	// pros::delay(500);
-	// }
+	// printf("%lf, %lf, %lf\n", optical.get_hue(), optical.get_saturation(), optical.get_brightness());
+	// pros::delay(500);
 
 	// autonomous();
 
