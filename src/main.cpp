@@ -252,6 +252,8 @@ void autonomous() {
 	// rightMotorGroup.move(0);
 
 	// return;
+
+	toggle_odom_lift(false);
 	
 	if (matchType == 2) {
 		skills();
@@ -313,6 +315,8 @@ void opcontrol() {
 
 	// autonomous();
 
+	toggle_odom_lift(true);
+
 	int speed = 127;
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
@@ -338,6 +342,8 @@ void opcontrol() {
 			auto_arm_on = true;
 
 			if (auto_arm_state == 1) {
+				toggle_odom_lift(true);
+
 				intake.move(-127);
 				pros::delay(40);
 				intake.move(0);
