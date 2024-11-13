@@ -114,6 +114,12 @@ void auto_arm() {
 	}
 }
 
+enum RingColor {
+	NONE,
+	RED,
+	BLUE
+};
+
 bool color_sort_on = true;
 int color_sort() {
 	while (true) {
@@ -121,14 +127,33 @@ int color_sort() {
 			double hue = optical.get_hue();
 			double saturation = optical.get_saturation();
 
-			if ((hue > 340 || hue < 10) &&
-					saturation > 0.35) {
-				printf("RED RING!!! %lf %lf\n", hue, saturation);
+			int current_color = NONE;
+			if ((hue > 340 || hue < 10) && saturation > 0.35) {
+				current_color = RED;
+			} else if ((hue > 200 && hue < 220) && saturation > 0.35) {
+				current_color = BLUE;
 			}
 
-			if ((hue > 200 && hue < 220) &&
-					saturation > 0.35) {
-				printf("BLUE RING!!! %lf %lf\n", hue, saturation);
+			printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
+
+			if (intakeDirection == 1) {
+				intake.move(127);
+			} else if (intakeDirection == -1) {
+				intake.move(-127);
+			} else {
+				intake.move(0);
+			}
+
+			pros::delay(20);
+		}
+
+		while (!color_sort_on) {
+			if (intakeDirection == 1) {
+				intake.move(127);
+			} else if (intakeDirection == -1) {
+				intake.move(-127);
+			} else {
+				intake.move(0);
 			}
 
 			pros::delay(20);
@@ -279,6 +304,7 @@ void autonomous() {
 	// return;
 
 	toggle_odom_lift(false);
+	color_sort_on = true;
 	
 	if (matchType == 2) {
 		skills();
@@ -330,17 +356,14 @@ void opcontrol() {
 	// autonomous();
 
 	toggle_odom_lift(true);
+	color_sort_on = true;
 
-	int speed = 127;
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-			intake.move(speed);
 			intakeDirection = 1;
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-			intake.move(-speed);
 			intakeDirection = -1;
 		} else {
-			intake.move(0);
 			intakeDirection = 0;
 		}
 
@@ -374,10 +397,10 @@ void opcontrol() {
 
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
 			auto_arm_on = false;
-			arm.move(speed);
+			arm.move(127);
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
 			auto_arm_on = false;
-			arm.move(-speed);
+			arm.move(-127);
 		} else {
 			if (!auto_arm_on) {
 				arm.move(0);
@@ -390,9 +413,9 @@ void opcontrol() {
 			if (auto_arm_state < 2) {
 				toggle_odom_lift(true);
 
-				intake.move(-127);
+				intakeDirection = -1;
 				pros::delay(40);
-				intake.move(0);
+				intakeDirection = 0;
 			}
 
 			auto_arm_state = 2;
