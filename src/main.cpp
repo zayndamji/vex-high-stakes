@@ -85,12 +85,6 @@ void auto_arm() {
 				} else {
 					arm.move(0);
 				}
-
-				if ((std::sqrt(std::pow(chassis.getPose().x, 2) + std::pow(chassis.getPose().y, 2)) > 16) &&
-						auto_arm_state == 2 &&
-						matchType != 2) {
-					auto_arm_state = 1;
-				}
 			}
 
 			pros::delay(10);
@@ -347,8 +341,6 @@ void opcontrol() {
 				intake.move(-127);
 				pros::delay(40);
 				intake.move(0);
-
-				chassis.setPose(0, 0, chassis.getPose().theta);
 			}
 
 			auto_arm_state = std::min(auto_arm_state+1, 2);
