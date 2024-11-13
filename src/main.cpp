@@ -186,7 +186,7 @@ void initialize() {
 	armEncoder.set_position(0);
 	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
-	// optical.set_led_pwm(100);
+	optical.set_led_pwm(100);
 
 	pros::Task screen_task([&]() {
 		char text[100];
