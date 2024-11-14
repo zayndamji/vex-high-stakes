@@ -171,7 +171,7 @@ int color_sort() {
 
 				printf("Stopping intake\n");
 				iterator = 0;
-				while (intakeDirection == 1 && iterator < 25) {
+				while (intakeDirection == 1 && iterator < 6) {
 					intake.move(-10);
 					pros::delay(20);
 					iterator++;
