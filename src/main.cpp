@@ -391,7 +391,7 @@ void opcontrol() {
 
 	// autonomous();
 
-	toggle_odom_lift(false);
+	toggle_odom_lift(true);
 	color_sort_on = true;
 
 	while (true) {
