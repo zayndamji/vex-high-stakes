@@ -45,33 +45,36 @@ void autonFullFieldTest() {
 }
 
 void auton1() {
-	// setup auton 5.75 X, -1.5 Y
-	setPosition(-53.75, 29.5, 270);
+	// setup auton 6 X, 1 Y
+	setPosition(-54, 25, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto mobile goal 2
-	moveToPoint(-36, 29.75, {.forwards = false, .maxSpeed = 120, .minSpeed = 50, .earlyExitRange = 1.5});
-	moveToPoint(-24, 29.75, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	chassis.waitUntil(8);
+	moveToPoint(-36, 25, {.forwards = false, .maxSpeed = 127, .minSpeed = 50, .earlyExitRange = 1.5});
+	moveToPoint(-26, 25, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(6);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
-	// intake ring 3
-	turnToPoint(-12, 41, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
+	// intake ring 2, 3
+	turnToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
-	moveToPoint(-12, 41, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5});
-	turnToHeading(55, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-12, 41, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5}, false, 300);
-
-	// intake ring 2
-	turnToPoint(-10, 52, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	moveToPoint(-10, 52, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1.5}, true);
-	pros::delay(500);
+	moveToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-8.5, 49, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-8.5, 49, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 
 	// intake ring 1
-	moveToPoint(-24, 30, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	turnToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 20, .earlyExitRange = 2});
-	moveToPoint(-24, 46, {.maxSpeed = 90, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// go to corner
+	toggle_doinker();
+	moveToPose(-48, 58, 265, {.lead = 0.3, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(275, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(1000);
+
+	return;
 
 	if (withAllianceStake) {
 		// go towards ring 5 and unclamp goal
