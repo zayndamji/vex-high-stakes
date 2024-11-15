@@ -60,8 +60,8 @@ void auton1() {
 	turnToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 	moveToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	turnToPoint(-8.5, 49, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-8.5, 49, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-8.5, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-8.5, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 
 	// intake ring 1
 	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
@@ -70,8 +70,32 @@ void auton1() {
 
 	// go to corner
 	toggle_doinker();
-	moveToPose(-48, 58, 265, {.lead = 0.3, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToHeading(275, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPose(-45, 58, 265, {.lead = 0.3, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(295, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// doinker rings out of corner
+	leftMotorGroup.move(50);
+	rightMotorGroup.move(50);
+	pros::delay(600);
+	toggle_doinker();
+	turnToHeading(210, {.maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1});
+
+	// intake rings
+	turnToHeading(250, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	leftMotorGroup.move(50);
+	rightMotorGroup.move(50);
+	pros::delay(400);
+	// turnToHeading(210, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	// pros::delay(300);
+	// leftMotorGroup.move(50);
+	// rightMotorGroup.move(50);
+	// pros::delay(700);
+
+	turnToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -4, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+
 	pros::delay(1000);
 
 	return;
