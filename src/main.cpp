@@ -438,9 +438,9 @@ void opcontrol() {
 			if (auto_arm_state == 1) {
 				toggle_odom_lift(true);
 
-				intake.move(-127);
+				intakeDirection = -1;
 				pros::delay(40);
-				intake.move(0);
+				intakeDirection = 0;
 			}
 
 			auto_arm_state = std::min(auto_arm_state+1, 2);
