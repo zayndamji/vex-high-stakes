@@ -154,7 +154,7 @@ int color_sort() {
 				printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
 				while (intakeDirection == 1 && current_color != NONE && iterator < 0) {
-					intake.move(100);
+					intake.move(127);
 					current_color = get_current_color();
 					iterator++;
 					printf("%d, %d\n", current_color, iterator);
@@ -171,8 +171,16 @@ int color_sort() {
 
 				printf("Stopping intake\n");
 				iterator = 0;
-				while (intakeDirection == 1 && iterator < 6) {
+				while (intakeDirection == 1 && iterator < 10) {
 					intake.move(-10);
+					pros::delay(20);
+					iterator++;
+				}
+
+				printf("Pausing color sort\n");
+				iterator = 0;
+				while (intakeDirection == 1 && iterator < 10) {
+					intake.move(127);
 					pros::delay(20);
 					iterator++;
 				}
