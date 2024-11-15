@@ -94,13 +94,26 @@ void auto_arm() {
 				}
 			}
 
-			else {
+			else if (auto_arm_state == 2) {
 				double diff = arm_pos - 149;
 				double speed = -((diff/30.0)*127);
 
 				if (arm_pos > 151) {
 					arm.move(speed);
 				} else if (arm_pos < 147) {
+					arm.move(speed);
+				} else {
+					arm.move(0);
+				}
+			}
+
+			else {
+				double diff = arm_pos - 240;
+				double speed = -((diff/30.0)*127);
+
+				if (arm_pos > 242) {
+					arm.move(speed);
+				} else if (arm_pos < 238) {
 					arm.move(speed);
 				} else {
 					arm.move(0);
