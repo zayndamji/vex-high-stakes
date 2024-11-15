@@ -191,9 +191,31 @@ void auton1() {
 }
 
 void auton2() {
-	// setup auton -5.75 X, -1.5 Y
-	setPosition(-53.75, -29.5, 270);
+	// setup auton -5 X, -13 Y
+	setPosition(-53, -61, 90);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	auto_arm_state = 1;
+	moveToPoint(-30, -61, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	pros::delay(200);
+	toggle_intake(true);
+	pros::delay(600);
+	intakeDirection = -1;
+	pros::delay(40);
+	intakeDirection = 0;
+	auto_arm_state = 2;
+	chassis.waitUntilDone();
+	
+	turnToPoint(-14, -54, {.maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
+	moveToPoint(-14, -54, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	auto_arm_state = 3;
+	pros::delay(600);
+	
+	moveToPoint(-26, -61, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
+	auto_arm_state = 0;
+	pros::delay(1000);
+
+	return;
 
 	// clamp onto mobile goal 2
 	moveToPoint(-36, -29.75, {.forwards = false, .maxSpeed = 120, .minSpeed = 50, .earlyExitRange = 1.5});
