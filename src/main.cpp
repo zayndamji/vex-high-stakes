@@ -408,7 +408,7 @@ void opcontrol() {
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
 			intakeDirection = -1;
 		} else {
-			intakeDirection = 1;
+			intakeDirection = 0;
 		}
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
