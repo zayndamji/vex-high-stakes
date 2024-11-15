@@ -201,7 +201,7 @@ int color_sort() {
 				printf("Back to normal\n");
 			}
 
-			pros::delay(40);
+			pros::delay(10);
 		}
 
 		while (!color_sort_on) {
@@ -213,10 +213,10 @@ int color_sort() {
 				intake.move(0);
 			}
 
-			pros::delay(20);
+			pros::delay(10);
 		}
 
-		pros::delay(20);
+		pros::delay(10);
 	}
 }
 
