@@ -4,7 +4,7 @@ std::vector<lvgl_button> button_map;
 int color = 0;
 int autonType = 2;
 int matchType = 0;
-int withAllianceStake = 0;
+int withAllianceStake = 1;
 lv_obj_t * stats_label;
 
 void refresh_all_buttons() {
