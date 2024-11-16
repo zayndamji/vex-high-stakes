@@ -180,9 +180,11 @@ RingColor get_current_color() {
 	RingColor current_color = NONE;
 	if ((hue > 340 || hue < 10) && saturation > 0.35) {
 		current_color = RED;
-	} else if ((hue > 200 && hue < 220) && saturation > 0.35) {
+	} else if ((hue > 170 && hue < 220) && saturation > 0.35) {
 		current_color = BLUE;
 	}
+
+	// printf("%lf, %lf, %d, %d\n", hue, saturation, current_color, optical.get_proximity());
 
 	return current_color;
 }
@@ -197,8 +199,8 @@ int color_sort() {
 			// printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
 			// printf("%d\n", optical.get_proximity());
 
-			if (current_color == color || current_color == NONE || optical.get_proximity() < 200) {
-				if (stop_intake_when_ring_detected && current_color == color && optical.get_proximity() > 200) {
+			if (current_color == color || current_color == NONE || optical.get_proximity() < 45) {
+				if (stop_intake_when_ring_detected && current_color == color && optical.get_proximity() > 45) {
 					intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 					intake.move(0);
 				} else if (intakeDirection == 1) {
@@ -216,8 +218,8 @@ int color_sort() {
 
 				printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
-				while (intakeDirection == 1 && current_color != NONE && iterator < 10) {
-					intake.move(90);
+				while (intakeDirection == 1 && current_color != NONE && iterator < 5) {
+					intake.move(127);
 					current_color = get_current_color();
 					iterator++;
 					printf("%d, %d\n", current_color, iterator);
@@ -226,7 +228,7 @@ int color_sort() {
 
 				printf("Ring type %d is above optical sensor\n", current_color);
 				iterator = 0;
-				while (intakeDirection == 1 && iterator < 5) {
+				while (intakeDirection == 1 && iterator < 0) {
 					intake.move(127);
 					pros::delay(10);
 					iterator++;
@@ -235,7 +237,7 @@ int color_sort() {
 				printf("Stopping intake\n");
 				iterator = 0;
 				intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-				while (intakeDirection == 1 && iterator < 40) {
+				while (intakeDirection == 1 && iterator < 25) {
 					intake.move(0);
 					pros::delay(10);
 					iterator++;
@@ -466,7 +468,7 @@ void opcontrol() {
 
 	// autonomous();
 
-	toggle_odom_lift(true);
+	toggle_odom_lift(false);
 	color_sort_on = true;
 	stop_intake_when_ring_detected = false;
 
@@ -491,8 +493,6 @@ void opcontrol() {
 			auto_arm_on = true;
 
 			if (auto_arm_state == 1) {
-				toggle_odom_lift(true);
-
 				intakeDirection = -1;
 				pros::delay(40);
 				intakeDirection = 0;
