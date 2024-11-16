@@ -11,6 +11,33 @@
 #include "pros/rtos.hpp"
 #include "selector.h"
 
+#if PROS_VERSION_MAJOR >= 4
+ #define PROS4
+        
+/* Compat layer - missing functions */
+            
+extern "C" {
+        
+typedef void* V5_DeviceT; // opaque pointer
+V5_DeviceT vexDeviceGetByIndex(int index);
+double vexDeviceOpticalIntegrationTimeGet(V5_DeviceT dev);
+void vexDeviceOpticalIntegrationTimeSet(V5_DeviceT dev, double time);
+
+namespace pros { namespace c {
+  double optical_get_integration_time(uint8_t port) {
+    V5_DeviceT dev = vexDeviceGetByIndex(port-1);
+    return vexDeviceOpticalIntegrationTimeGet(dev);
+  }
+        
+  void optical_set_integration_time(uint8_t port, double time) {
+    V5_DeviceT dev = vexDeviceGetByIndex(port-1);
+    vexDeviceOpticalIntegrationTimeSet(dev, time);
+  }
+} }
+            
+}
+#endif
+
 Stopwatch stopwatch { "general" };
 
 double metersToInches(double m) {
@@ -166,35 +193,37 @@ int color_sort() {
 			} else {
 				printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
-				while (intakeDirection == 1 && current_color != NONE && iterator < 0) {
-					intake.move(127);
+				while (intakeDirection == 1 && current_color != NONE && iterator < 12) {
+					intake.move(90);
 					current_color = get_current_color();
 					iterator++;
 					printf("%d, %d\n", current_color, iterator);
-					pros::delay(20);
+					pros::delay(10);
 				}
 
 				printf("Ring type %d is above optical sensor\n", current_color);
 				iterator = 0;
-				while (intakeDirection == 1 && iterator < 0) {
+				while (intakeDirection == 1 && iterator < 5) {
 					intake.move(127);
-					pros::delay(20);
+					pros::delay(10);
 					iterator++;
 				}
 
 				printf("Stopping intake\n");
 				iterator = 0;
-				while (intakeDirection == 1 && iterator < 10) {
-					intake.move(-10);
-					pros::delay(20);
+				intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+				while (intakeDirection == 1 && iterator < 40) {
+					intake.move(0);
+					pros::delay(10);
 					iterator++;
 				}
+				intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
 				printf("Pausing color sort\n");
 				iterator = 0;
 				while (intakeDirection == 1 && iterator < 10) {
 					intake.move(127);
-					pros::delay(20);
+					pros::delay(10);
 					iterator++;
 				}
 
@@ -232,6 +261,7 @@ void initialize() {
 	printf("Program start.\n");
 
 	// if (autonType == 0) toggle_intake_riser();
+	pros::c::optical_set_integration_time(optical.get_port(), 10);
 
 	chassis.calibrate(); // calibrate sensors
 
