@@ -31,6 +31,7 @@ extern lemlib::Chassis chassis;
 extern pros::Motor intake;
 extern int intakeDirection;
 void toggle_intake(bool forwards);
+extern bool stop_intake_when_ring_detected;
 
 extern pros::Motor arm;
 extern pros::Rotation armEncoder;

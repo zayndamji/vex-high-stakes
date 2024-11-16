@@ -186,18 +186,24 @@ int color_sort() {
 
 			if (current_color == color || current_color == NONE || optical.get_proximity() < 200) {
 				if (stop_intake_when_ring_detected && current_color == color && optical.get_proximity() > 200) {
+					intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 					intake.move(0);
 				} else if (intakeDirection == 1) {
+					intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 					intake.move(127);
 				} else if (intakeDirection == -1) {
+					intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 					intake.move(-127);
 				} else {
+					intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 					intake.move(0);
 				}
 			} else {
+				intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+
 				printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
-				while (intakeDirection == 1 && current_color != NONE && iterator < 12) {
+				while (intakeDirection == 1 && current_color != NONE && iterator < 10) {
 					intake.move(90);
 					current_color = get_current_color();
 					iterator++;
@@ -396,6 +402,7 @@ void autonomous() {
 
 	toggle_odom_lift(false);
 	color_sort_on = true;
+	stop_intake_when_ring_detected = false;
 	
 	if (matchType == 2) {
 		skills();
@@ -448,6 +455,7 @@ void opcontrol() {
 
 	toggle_odom_lift(true);
 	color_sort_on = true;
+	stop_intake_when_ring_detected = false;
 
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
