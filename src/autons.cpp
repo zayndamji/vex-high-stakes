@@ -217,43 +217,37 @@ void auton2() {
 	auto_arm_state = 3;
 	turnToPoint(0, -49, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(300);
-	
-	moveToPoint(-28, -64, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-	pros::delay(200);
+
 	auto_arm_state = 4;
-	chassis.waitUntilDone();
-	turnToHeading(130, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	
+	moveToPoint(-28, -64, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	toggle_intake(true);
 	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-
-	turnToPoint(-24, -26, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-	pros::delay(100);
 	toggle_intake(true);
-	chassis.waitUntilDone();
 
+	turnToPoint(-24, -27, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-24, -27, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	chassis.waitUntil(15);
 	toggle_clamp();
 	chassis.waitUntilDone();
-	toggle_intake(true);
 
 	turnToPoint(-46, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	stop_intake_when_ring_detected = true;
+	toggle_intake(true);
 	moveToPoint(-46, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	stop_intake_when_ring_detected = true;
 	turnToPoint(-46, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-46, -4, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(600);
-	moveToPoint(-46, 7, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	intakeDirection = 0;
+	moveToPoint(-46, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	auto_arm_state = 1;
-	moveToPoint(-46, 0.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	intakeDirection = 1;
 	stop_intake_when_ring_detected = false;
+	moveToPoint(-46, 1.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
-	turnToPoint(-55, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-55, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
+	turnToPoint(-55, 1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-55, 1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
 
 	intakeDirection = -1;
 	pros::delay(40);
