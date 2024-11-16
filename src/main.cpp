@@ -175,15 +175,19 @@ RingColor get_current_color() {
 }
 
 bool color_sort_on = true;
+bool stop_intake_when_ring_detected = false;
 int color_sort() {
 	while (true) {
 		while (color_sort_on) {
 			RingColor current_color = get_current_color();
 
 			// printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
+			// printf("%d\n", optical.get_proximity());
 
-			if (current_color == color || current_color == NONE) {
-				if (intakeDirection == 1) {
+			if (current_color == color || current_color == NONE || optical.get_proximity() < 200) {
+				if (stop_intake_when_ring_detected && current_color == color && optical.get_proximity() > 200) {
+					intake.move(0);
+				} else if (intakeDirection == 1) {
 					intake.move(127);
 				} else if (intakeDirection == -1) {
 					intake.move(-127);
