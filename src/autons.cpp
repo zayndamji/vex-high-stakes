@@ -78,7 +78,7 @@ void auton1() {
 	rightMotorGroup.move(50);
 	pros::delay(600);
 	toggle_doinker();
-	turnToHeading(210, {.maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(210, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
 	// intake rings
 	turnToHeading(250, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
@@ -92,11 +92,36 @@ void auton1() {
 	// pros::delay(700);
 
 	turnToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-48, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, -4, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(300);
+	stop_intake_when_ring_detected = true;
+	chassis.waitUntilDone();
+	turnToPoint(-48, 1, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 1, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
-	pros::delay(1000);
+	auto_arm_state = 1;
+	turnToPoint(-55.5, 1, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	stop_intake_when_ring_detected = false;
+	moveToPoint(-55.5, 1, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+
+	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
+	intakeDirection = -1;
+	pros::delay(40);
+	intakeDirection = 0;
+	auto_arm_state = 3;
+	chassis.waitUntilDone();
+	pros::delay(700);
+
+	// touch pole
+	toggle_intake(true);
+	auto_arm_state = 0;
+	turnToPoint(-30, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-30, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	leftMotorGroup.move(50);
+	rightMotorGroup.move(50);
+	pros::delay(400);
+	leftMotorGroup.move(0);
+	rightMotorGroup.move(0);
 
 	return;
 
