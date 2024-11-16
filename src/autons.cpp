@@ -296,11 +296,11 @@ void auton2() {
 	auto_arm_state = 4;
 	turnToHeading(0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	
-	moveToPoint(-28, -64, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-28, -62, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	toggle_intake(true);
-	turnToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-24, -45, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, -43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -43, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
 
 	turnToPoint(-24, -27, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
@@ -309,17 +309,17 @@ void auton2() {
 	toggle_clamp();
 	chassis.waitUntilDone();
 
-	turnToPoint(-46, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
-	moveToPoint(-46, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	stop_intake_when_ring_detected = true;
-	turnToPoint(-46, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-46, -4, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(600);
-	moveToPoint(-46, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	auto_arm_state = 1;
 	stop_intake_when_ring_detected = false;
-	moveToPoint(-46, 1.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 1.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToPoint(-55, 1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-55, 1.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);

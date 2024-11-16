@@ -426,7 +426,7 @@ void autonomous() {
 	} else if (autonType == 1) {
 		auton1();
 	} else if (autonType == 2) {
-		auton2Safe();
+		auton2();
 	}
 
 	printf("Autonomous Duration: %.3lf seconds.\n", (stopwatch.get() / 1000.0));
