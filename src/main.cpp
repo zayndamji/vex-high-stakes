@@ -222,7 +222,7 @@ int color_sort() {
 					intake.move(127);
 					current_color = get_current_color();
 					iterator++;
-					printf("%d, %d\n", current_color, iterator);
+					// printf("%d, %d\n", current_color, iterator);
 					pros::delay(10);
 				}
 
@@ -300,17 +300,17 @@ void initialize() {
 
 	optical.set_led_pwm(100);
 
-	pros::Task screen_task([&]() {
-		char text[100];
-		while (true) {
-			lemlib::Pose odomPos = chassis.getPose();
+	// pros::Task screen_task([&]() {
+	// 	char text[100];
+	// 	while (true) {
+	// 		lemlib::Pose odomPos = chassis.getPose();
 
-			sprintf(text, "(%.2lf, %.2lf, %.2lf)\nArm: %.0lf | Intake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, arm.get_temperature(), intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-			lv_label_set_text(stats_label, text);
+	// 		sprintf(text, "(%.2lf, %.2lf, %.2lf)\nArm: %.0lf | Intake: %.0lf | Left Drive: %.0lf, %.0lf, %.0lf | Right Drive: %.0lf, %.0lf, %.0lf", odomPos.x, odomPos.y, odomPos.theta, arm.get_temperature(), intake.get_temperature(), leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(), rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	// 		lv_label_set_text(stats_label, text);
 
-			pros::delay(1000);
-		}
-	});
+	// 		pros::delay(1000);
+	// 	}
+	// });
 	
 	// pros::Task distance_track(distanceTrack);
 	pros::Task arm_task(auto_arm);
@@ -360,23 +360,23 @@ void autonomous() {
 	// pros::delay(100000);
 
 	stopwatch.reset();
-	printf("Autonomous started.\n");
+	// printf("Autonomous started.\n");
 
 	// autonTest();
 
-	printf("Temperatures: A%.0lf I%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
-					arm.get_temperature(), intake.get_temperature(),
-					leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
-					rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
-	printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+	// printf("Temperatures: A%.0lf I%.0lf L%.0lf,%.0lf,%.0lf R%.0lf,%.0lf,%.0lf\n",
+	// 				arm.get_temperature(), intake.get_temperature(),
+	// 				leftMotorB.get_temperature(), leftMotorM.get_temperature(), leftMotorF.get_temperature(),
+	// 				rightMotorB.get_temperature(), rightMotorM.get_temperature(), rightMotorF.get_temperature());
+	// printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
-	if (matchType != 2) {
-		printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
-																					((autonType == 0) ? "AWP" : ((autonType == 1) ? "Negative" : "Positive")),
-																					((matchType == 0) ? "Quals" : "Elims"));
-	} else {
-		printf("Autonomous Type: Skills\n");
-	}
+	// if (matchType != 2) {
+	// 	printf("Autonomous Type: %s %s %s\n", ((color == 0) ? "Red" : "Blue"),
+	// 																				((autonType == 0) ? "AWP" : ((autonType == 1) ? "Negative" : "Positive")),
+	// 																				((matchType == 0) ? "Quals" : "Elims"));
+	// } else {
+	// 	printf("Autonomous Type: Skills\n");
+	// }
 
 	// chassis.setPose({ 0, 0, 0 });
 	// moveToPoint(0, 24, {.forwards = true, .maxSpeed = 120, .minSpeed = 10, .earlyExitRange = 1});
