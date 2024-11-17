@@ -70,49 +70,70 @@ void auton1() {
 	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(600);
 
-	turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	stop_intake_when_ring_detected = true;
-	moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(800);
-	moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake(true);
-	auto_arm_state = 1;
-	moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	if (withAllianceStake) {
+		turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		stop_intake_when_ring_detected = true;
+		moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		pros::delay(800);
+		moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_intake(true);
+		auto_arm_state = 1;
+		moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
-	turnToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	toggle_intake(true);
-	stop_intake_when_ring_detected = false;
-	moveToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+		toggle_intake(true);
+		stop_intake_when_ring_detected = false;
+		moveToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
-	intakeDirection = -1;
-	pros::delay(40);
-	intakeDirection = 0;
-	auto_arm_state = 3;
-	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	
-	// wiggle
-	for (int i = 0; i < 4; i++) {
-		leftMotorGroup.move(20);
-		rightMotorGroup.move(-20);
-		pros::delay(100);
-		leftMotorGroup.move(-20);
-		rightMotorGroup.move(20);
-		pros::delay(100);
+		intakeDirection = -1;
+		pros::delay(40);
+		intakeDirection = 0;
+		auto_arm_state = 3;
+		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		
+		// wiggle
+		for (int i = 0; i < 4; i++) {
+			leftMotorGroup.move(20);
+			rightMotorGroup.move(-20);
+			pros::delay(100);
+			leftMotorGroup.move(-20);
+			rightMotorGroup.move(20);
+			pros::delay(100);
+		}
+
+		if (matchType == 0) {
+			// touch pole
+			toggle_intake(true);
+			moveToPoint(-50, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			auto_arm_state = 0;
+			turnToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			leftMotorGroup.move(40);
+			rightMotorGroup.move(40);
+			pros::delay(400);
+			leftMotorGroup.move(0);
+			rightMotorGroup.move(0);
+		} else {
+
+		}
+	} else {
+		if (matchType == 0) {
+			pros::delay(200);
+
+			// touch pole
+			turnToPoint(-24, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-24, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			leftMotorGroup.move(40);
+			rightMotorGroup.move(40);
+			pros::delay(400);
+			leftMotorGroup.move(0);
+			rightMotorGroup.move(0);
+		} else {
+			
+		}
 	}
-
-	// touch pole
-	toggle_intake(true);
-	moveToPoint(-50, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	auto_arm_state = 0;
-	turnToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	leftMotorGroup.move(40);
-	rightMotorGroup.move(40);
-	pros::delay(400);
-	leftMotorGroup.move(0);
-	rightMotorGroup.move(0);
 
 	return;
 
