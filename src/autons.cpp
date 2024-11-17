@@ -300,7 +300,15 @@ void auton2() {
 
 	auto_arm_state = 3;
 	turnToPoint(0, -49, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(300);
+	// wiggle
+	for (int i = 0; i < 2; i++) {
+		leftMotorGroup.move(20);
+		rightMotorGroup.move(-20);
+		pros::delay(100);
+		leftMotorGroup.move(-20);
+		rightMotorGroup.move(20);
+		pros::delay(100);
+	}
 
 	auto_arm_state = 4;
 	turnToHeading(0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
