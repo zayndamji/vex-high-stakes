@@ -218,7 +218,7 @@ int color_sort() {
 
 				printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
-				while (intakeDirection == 1 && current_color != NONE && iterator < 5) {
+				while (intakeDirection == 1 && current_color != NONE && iterator < 6) {
 					intake.move(127);
 					current_color = get_current_color();
 					iterator++;
@@ -237,7 +237,7 @@ int color_sort() {
 				printf("Stopping intake\n");
 				iterator = 0;
 				intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-				while (intakeDirection == 1 && iterator < 25) {
+				while (intakeDirection == 1 && iterator < 30) {
 					intake.move(0);
 					pros::delay(10);
 					iterator++;
