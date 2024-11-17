@@ -460,6 +460,79 @@ void auton2() {
 }
 
 void soloAutonWinPoint() {
+	// setup auton -10 in X from -48 in, +7 in Y from -24 in
+	setPosition(-58, 17, 180);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	auto_arm_state = 1;
+	moveToPoint(-58, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(100);
+	toggle_intake(true);
+	pros::delay(300);
+	toggle_intake(false);
+	pros::delay(40);
+	toggle_intake(false);
+	auto_arm_state = 4;
+	chassis.waitUntilDone();
+
+	auto_arm_state = 3;
+	turnToPoint(-72, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(400);
+
+	// clamp onto mobile goal 2
+	moveToPoint(-36, 18, {.forwards = false, .maxSpeed = 127, .minSpeed = 50, .earlyExitRange = 1.5});
+	auto_arm_state = 4;
+	moveToPoint(-24, 24, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(8);
+	toggle_clamp();
+	chassis.waitUntilDone();
+
+	// intake ring 2
+	turnToPoint(-11, 40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+	moveToPoint(-11, 40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+
+	// intake ring 1
+	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// intake stack and drop goal
+	turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_clamp();
+	turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -10, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// clamp onto goal
+	turnToPoint(-34, -18, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(100);
+	toggle_intake(true);
+	chassis.waitUntilDone();
+	moveToPoint(-34, -18, {.forwards = false, .maxSpeed = 127, .minSpeed = 50, .earlyExitRange = 1});
+	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(8);
+	toggle_clamp();
+	chassis.waitUntilDone();
+	toggle_intake(true);
+
+	// intake ring
+	turnToPoint(-24, -46, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -46, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	// touch ladder
+	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 4});
+	auto_arm_state = 0;
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	turnToPoint(0, -24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 2});
+	toggle_intake(true);
+	moveToPoint(0, -24, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 2}, false, 1000);
+
+	return;
+
 	// setup auton
 	setPosition(-60, 24, 0);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
