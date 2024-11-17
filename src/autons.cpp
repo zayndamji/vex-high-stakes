@@ -116,7 +116,13 @@ void auton1() {
 			leftMotorGroup.move(0);
 			rightMotorGroup.move(0);
 		} else {
-
+			// go to other side
+			toggle_intake(true);
+			moveToPoint(-54, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			auto_arm_state = 0;
+			turnToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		}
 	} else {
 		if (matchType == 0) {
@@ -131,7 +137,13 @@ void auton1() {
 			leftMotorGroup.move(0);
 			rightMotorGroup.move(0);
 		} else {
-			
+			pros::delay(5500);
+			turnToPoint(-56, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-56, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			toggle_intake(true);
+			turnToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		}
 	}
 
