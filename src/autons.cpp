@@ -2,6 +2,7 @@
 #include "drive.h"
 #include "lemlib/chassis/chassis.hpp"
 #include "main.h"
+#include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "selector.h"
 
@@ -281,25 +282,73 @@ void auton2Safe() {
 }
 
 void auton2() {
-	// setup auton -5 X, -14 Y
-	setPosition(-53, -62, 90);
+	// setup auton -5 X, -13 Y
+	setPosition(-53, -61, 90);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	auto_arm_state = 1;
-	moveToPoint(-40, -62, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, true);
+	moveToPoint(-40, -61, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_intake(true);
 	chassis.waitUntilDone();
 
-	moveToPoint(-13.5, -53.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-16.5, -56.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 	toggle_intake(false);
 	pros::delay(40);
 	toggle_intake(false);
-	auto_arm_state = 2;
+	auto_arm_state = 4;
 	chassis.waitUntilDone();
 
+	turnToHeading(30, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(200);
+	toggle_doinker();
+	chassis.waitUntilDone();
+
+	turnToHeading(335, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_doinker();
+	turnToHeading(355, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	toggle_intake(true);
+	turnToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+
+	turnToPoint(-10, -40, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-10, -40, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(12);
+	toggle_clamp();
+	chassis.waitUntilDone();
+	toggle_intake(true);
+
+	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(315, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_clamp();
+	toggle_intake(true);
+	
+	turnToPoint(-36, -40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-36, -40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(16);
+	toggle_clamp();
+	chassis.waitUntilDone();
+
+	toggle_intake(true);
+	turnToPoint(-45, -20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-45, -20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-48, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(300);
+	moveToPoint(-48, 6, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	turnToPoint(-54.5, 0.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-54.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
+
 	auto_arm_state = 3;
-	turnToPoint(0, -49, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+
 	// wiggle
 	for (int i = 0; i < 2; i++) {
 		leftMotorGroup.move(20);
@@ -310,7 +359,21 @@ void auton2() {
 		pros::delay(100);
 	}
 
-	auto_arm_state = 4;
+	// touch pole
+	toggle_intake(true);
+	moveToPoint(-50, -0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	auto_arm_state = 0;
+	turnToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	moveToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	// moveToPoint(-12, -16, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	// pros::delay(200);
+	// auto_arm_state = 0;
+	// chassis.waitUntilDone();
+	// auto_arm_state = 1;
+
+	return;
+
 	turnToHeading(0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	
 	moveToPoint(-28, -62, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
