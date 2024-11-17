@@ -288,11 +288,12 @@ void auton2() {
 
 	auto_arm_state = 1;
 	moveToPoint(-40, -61, {.maxSpeed = 127, .minSpeed = 127, .earlyExitRange = 1}, true);
-	pros::delay(100);
+	pros::delay(200);
 	toggle_intake(true);
 	chassis.waitUntilDone();
 
 	moveToPoint(-16.5, -56.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(300);
 	toggle_intake(false);
 	pros::delay(40);
 	toggle_intake(false);
@@ -304,7 +305,7 @@ void auton2() {
 	toggle_doinker();
 	chassis.waitUntilDone();
 
-	turnToHeading(335, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToHeading(325, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_doinker();
 	turnToHeading(355, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -321,11 +322,9 @@ void auton2() {
 	toggle_intake(true);
 
 	moveToPoint(-24, -48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToHeading(315, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-36, -40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_clamp();
 	toggle_intake(true);
-	
-	turnToPoint(-36, -40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-36, -40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToPoint(-24, -24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
@@ -337,9 +336,9 @@ void auton2() {
 	toggle_intake(true);
 	turnToPoint(-45, -20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-45, -20, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	turnToPoint(-48, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 0, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(300);
+	turnToPoint(-48, -4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, -4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(400);
 	moveToPoint(-48, 6, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
@@ -360,17 +359,18 @@ void auton2() {
 	}
 
 	// touch pole
-	toggle_intake(true);
-	moveToPoint(-50, -0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-	auto_arm_state = 0;
-	turnToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-	moveToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	// moveToPoint(-12, -16, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-	// pros::delay(200);
+	// toggle_intake(true);
+	// moveToPoint(-50, -0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	// auto_arm_state = 0;
-	// chassis.waitUntilDone();
-	// auto_arm_state = 1;
+	// turnToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	// chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	// moveToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+	moveToPoint(-24, -24, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(200);
+	auto_arm_state = 0;
+	chassis.waitUntilDone();
+	moveToPoint(-22, 0, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, false, 1000);
 
 	return;
 
