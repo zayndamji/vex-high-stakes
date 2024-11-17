@@ -1,7 +1,7 @@
 #include "main.h"
 
 std::vector<lvgl_button> button_map;
-int color = 0;
+int color = 1;
 int autonType = 2;
 int matchType = 0;
 int withAllianceStake = 1;
