@@ -161,10 +161,10 @@ void auton2Safe() {
 	chassis.waitUntilDone();
 	
 	// turn and intake ring 9
-	turnToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-24, -47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true); // on
 	pros::delay(300);
-	moveToPoint(-24, -46, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, -47, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	// drop goal M2
 	turnToHeading(90, {.maxSpeed = 127, .minSpeed = 80, .earlyExitRange = 1}, true);
@@ -177,7 +177,7 @@ void auton2Safe() {
 
 	// clamp onto goal M3 and score ring 9
 	turnToHeading(270, {.maxSpeed = 80, .minSpeed = 5, .earlyExitRange = 1});
-	moveToPoint(-9, chassis.getPose().y, {.forwards = false, .maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, true);
+	moveToPoint(-8.5, chassis.getPose().y, {.forwards = false, .maxSpeed = 40, .minSpeed = 5, .earlyExitRange = 1}, true);
 	chassis.waitUntil(14);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -206,21 +206,44 @@ void auton2Safe() {
 		auto_arm_state = 3;
 		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 		pros::delay(800);
-	}
 
-	if (matchType == 0) {
-		// touch pole
-		toggle_intake(true);
-		moveToPoint(-50, 1.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		auto_arm_state = 0;
-		turnToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		leftMotorGroup.move(40);
-		rightMotorGroup.move(40);
-		pros::delay(400);
-		leftMotorGroup.move(0);
-		rightMotorGroup.move(0);
-	} else { }
+		if (matchType == 0) {
+			// touch pole
+			toggle_intake(true);
+			moveToPoint(-24, -18, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 4}, true);
+			pros::delay(500);
+			auto_arm_state = 0;
+			chassis.waitUntilDone();
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-22, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 2}, false, 1000);
+		} else {
+			// move towards center line
+			toggle_intake(true);
+			moveToPoint(-16, -36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+			pros::delay(500);
+			auto_arm_state = 0;
+			chassis.waitUntilDone();
+		}
+	} else {
+		if (matchType == 0) {
+			// touch pole
+			toggle_intake(true);
+			pros::delay(500);
+			moveToPoint(-24, -18, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 4}, true);
+			pros::delay(500);
+			auto_arm_state = 1;
+			chassis.waitUntilDone();
+
+			toggle_intake(true);
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-24, 0, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 2}, false, 1000);
+		} else { 
+			// intake ring
+			toggle_intake(true);
+			pros::delay(2000);
+			toggle_intake(true);
+		}
+	}
 }
 
 void auton2() {
