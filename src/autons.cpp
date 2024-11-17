@@ -57,11 +57,11 @@ void auton1() {
 	chassis.waitUntilDone();
 
 	// intake ring 2, 3
-	turnToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-11, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
-	moveToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	turnToPoint(-8.5, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-8.5, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	moveToPoint(-11, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 
 	// intake ring 1
 	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
@@ -73,16 +73,16 @@ void auton1() {
 	stop_intake_when_ring_detected = true;
 	moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-48, 4, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 	pros::delay(800);
-	moveToPoint(-48, -5, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	intakeDirection = 0;
+	moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
 	auto_arm_state = 1;
-	moveToPoint(-48, 0.5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	intakeDirection = 1;
-	stop_intake_when_ring_detected = false;
+	moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 
 	turnToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+	stop_intake_when_ring_detected = false;
 	moveToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 
 	intakeDirection = -1;
@@ -90,7 +90,16 @@ void auton1() {
 	intakeDirection = 0;
 	auto_arm_state = 3;
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(1000);
+	
+	// wiggle
+	for (int i = 0; i < 4; i++) {
+		leftMotorGroup.move(20);
+		rightMotorGroup.move(-20);
+		pros::delay(100);
+		leftMotorGroup.move(-20);
+		rightMotorGroup.move(20);
+		pros::delay(100);
+	}
 
 	// touch pole
 	toggle_intake(true);
@@ -329,7 +338,16 @@ void auton2() {
 	intakeDirection = 0;
 	auto_arm_state = 3;
 	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-	pros::delay(800);
+
+	// wiggle
+	for (int i = 0; i < 4; i++) {
+		leftMotorGroup.move(20);
+		rightMotorGroup.move(-20);
+		pros::delay(100);
+		leftMotorGroup.move(-20);
+		rightMotorGroup.move(20);
+		pros::delay(100);
+	}
 
 	// touch pole
 	toggle_intake(true);
