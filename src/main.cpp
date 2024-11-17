@@ -216,7 +216,7 @@ int color_sort() {
 			} else {
 				intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-				printf("Sensed ring type %d\n", current_color);
+				// printf("Sensed ring type %d\n", current_color);
 				int iterator = 0;
 				while (intakeDirection == 1 && current_color != NONE && iterator < 6) {
 					intake.move(127);
@@ -226,7 +226,7 @@ int color_sort() {
 					pros::delay(10);
 				}
 
-				printf("Ring type %d is above optical sensor\n", current_color);
+				// printf("Ring type %d is above optical sensor\n", current_color);
 				iterator = 0;
 				while (intakeDirection == 1 && iterator < 0) {
 					intake.move(127);
@@ -234,7 +234,7 @@ int color_sort() {
 					iterator++;
 				}
 
-				printf("Stopping intake\n");
+				// printf("Stopping intake\n");
 				iterator = 0;
 				intake.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 				while (intakeDirection == 1 && iterator < 30) {
@@ -244,7 +244,7 @@ int color_sort() {
 				}
 				intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-				printf("Pausing color sort\n");
+				// printf("Pausing color sort\n");
 				iterator = 0;
 				while (intakeDirection == 1 && iterator < 10) {
 					intake.move(127);
@@ -252,7 +252,7 @@ int color_sort() {
 					iterator++;
 				}
 
-				printf("Back to normal\n");
+				// printf("Back to normal\n");
 			}
 
 			pros::delay(10);
