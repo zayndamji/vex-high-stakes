@@ -151,7 +151,7 @@ void lvgl_screen_init() {
   create_button("Alliance", 230, 30, 5, 110);
 
   stats_label = lv_label_create(lv_scr_act());
-  lv_label_set_text(stats_label, "(0.00, 0.00, 0.00)");
+  lv_label_set_text(stats_label, "Stats Label is Disabled.");
   lv_obj_center(stats_label);
   lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 195);
 
