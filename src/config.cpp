@@ -4,6 +4,7 @@
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 pros::Optical optical(14);
+pros::Distance front_distance(18);
 
 pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor leftMotorM(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);

@@ -469,7 +469,7 @@ void opcontrol() {
 	// autonomous();
 
 	toggle_odom_lift(false);
-	color_sort_on = true;
+	color_sort_on = false;
 	stop_intake_when_ring_detected = false;
 
 	while (true) {

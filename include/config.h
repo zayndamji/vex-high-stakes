@@ -6,6 +6,7 @@
 extern pros::Controller controller;
 
 extern pros::Optical optical;
+extern pros::Distance front_distance;
 
 extern pros::Motor leftMotorF;
 extern pros::Motor leftMotorM;

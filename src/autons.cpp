@@ -74,24 +74,51 @@ void auton1() {
 		turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		stop_intake_when_ring_detected = true;
 		moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-48, 5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, 5, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 		pros::delay(800);
-		moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		toggle_intake(true);
+		moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+		pros::delay(500);
 		auto_arm_state = 1;
-		moveToPoint(-48, 0.5, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		chassis.waitUntilDone();
+		moveToPoint(-48, -2, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
-		turnToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-		toggle_intake(true);
-		stop_intake_when_ring_detected = false;
-		moveToPoint(-56.5, 0.5, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
-
+		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
 		intakeDirection = -1;
 		pros::delay(40);
 		intakeDirection = 0;
+		auto_arm_state = 4;
+		chassis.waitUntilDone();
+		double aimedX = chassis.getPose().x;
+		if (color == 0) aimedX -= (front_distance.get_distance()-290)/25.4;
+		else aimedX += (front_distance.get_distance()-310)/25.4;
+		moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		printf("%d\n", front_distance.get_distance());
+		
+		while (front_distance.get_distance() > 260) {
+			int diff = abs(front_distance.get_distance() - 260);
+
+			if (diff > 50) {
+				leftMotorGroup.move(40);
+				rightMotorGroup.move(40);
+			} else {
+				leftMotorGroup.move(20);
+				rightMotorGroup.move(20);
+			}
+
+			printf("%d\n", front_distance.get_distance());
+
+			pros::delay(10);
+		}
+
+		leftMotorGroup.move(0);
+		rightMotorGroup.move(0);
+		printf("%d\n", front_distance.get_distance());
+
 		auto_arm_state = 3;
+		printf("%d\n", front_distance.get_distance());
 		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		printf("%d\n", front_distance.get_distance());
 		
 		// wiggle
 		for (int i = 0; i < 4; i++) {
@@ -106,7 +133,7 @@ void auton1() {
 		if (matchType == 0) {
 			// touch pole
 			toggle_intake(true);
-			moveToPoint(-50, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			moveToPoint(-50, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 			auto_arm_state = 0;
 			turnToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 			moveToPoint(-36, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
