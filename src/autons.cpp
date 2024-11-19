@@ -45,6 +45,104 @@ void autonFullFieldTest() {
 	}
 }
 
+void auton1Safe() {
+	// setup auton -10 in X from -48 in, +7 in Y from -24 in
+	setPosition(-58, 17, 180);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	auto_arm_state = 1;
+	moveToPoint(-58, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	pros::delay(100);
+	toggle_intake(true);
+	pros::delay(300);
+	toggle_intake(false);
+	pros::delay(40);
+	toggle_intake(false);
+	auto_arm_state = 4;
+	chassis.waitUntilDone();
+
+	auto_arm_state = 3;
+	turnToPoint(-72, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(400);
+
+	// clamp onto mobile goal 2
+	moveToPoint(-36, 18, {.forwards = false, .maxSpeed = 127, .minSpeed = 50, .earlyExitRange = 1.5});
+	auto_arm_state = 4;
+	moveToPoint(-25, 25, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	chassis.waitUntil(8);
+	toggle_clamp();
+	chassis.waitUntilDone();
+
+	// intake ring 2
+	turnToPoint(-11, 40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	toggle_intake(true);
+	moveToPoint(-11, 40, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+
+	// intake ring 1
+	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-24, 48, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+	if (withAllianceStake) {
+		// intake stack
+		turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-48, 4, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, 4, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, -10, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+
+		if (matchType == 0) {
+			// touch ladder
+			moveToPoint(-48, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-32, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			auto_arm_state = 0;
+			moveToPoint(-32, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			leftMotorGroup.move(40);
+			rightMotorGroup.move(40);
+			pros::delay(400);
+			leftMotorGroup.move(0);
+			rightMotorGroup.move(0);
+		} else {
+			// move back from alliance stake
+			moveToPoint(-48, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			pros::delay(1000);
+			auto_arm_state = 0;
+
+			// drive to other side
+			turnToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		}
+	} else {
+		if (matchType == 0) {
+			pros::delay(600);
+
+			// touch ladder
+			turnToPoint(-24, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			pros::delay(400);
+			auto_arm_state = 0;
+			moveToPoint(-24, 12, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			turnToPoint(-24, 0, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			leftMotorGroup.move(40);
+			rightMotorGroup.move(40);
+			pros::delay(400);
+			leftMotorGroup.move(0);
+			rightMotorGroup.move(0);
+		} else {
+			pros::delay(3500);
+			turnToPoint(-56, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			auto_arm_state = 0;
+			moveToPoint(-56, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			toggle_intake(true);
+			turnToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		}
+	}
+}
+
 void auton1() {
 	// setup auton 6 X, 1 Y
 	setPosition(-54, 25, 270);
