@@ -144,23 +144,24 @@ void auton1Safe() {
 }
 
 void auton1() {
-	// setup auton 6 X, 1 Y
-	setPosition(-54, 25, 270);
+	// setup auton 6 X, 1.75 Y
+	setPosition(-54, 25.75, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto mobile goal 2
-	moveToPoint(-36, 25, {.forwards = false, .maxSpeed = 127, .minSpeed = 50, .earlyExitRange = 1.5});
-	moveToPoint(-26, 25, {.forwards = false, .maxSpeed = 50, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	moveToPoint(-36, 25.75, {.forwards = false, .maxSpeed = 127, .minSpeed = 45, .earlyExitRange = 1.5});
+	moveToPoint(-26, 25.75, {.forwards = false, .maxSpeed = 45, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	chassis.waitUntil(6);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
 	// intake ring 2, 3
-	turnToPoint(-11, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	turnToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 	toggle_intake(true);
-	moveToPoint(-11, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
-	turnToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-	moveToPoint(-9, 51, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	moveToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	turnToPoint(-9, 52, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	moveToPoint(-9, 52, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
+	pros::delay(100);
 
 	// intake ring 1
 	moveToPoint(-14, 36, {.forwards = false, .maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
@@ -178,23 +179,27 @@ void auton1() {
 		moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 		pros::delay(500);
 		auto_arm_state = 1;
+		stop_intake_when_ring_detected = false;
 		chassis.waitUntilDone();
 		moveToPoint(-48, -2, {.forwards = false, .maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 
-		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1}, true);
+		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		pros::delay(50);
+
+		printf("%d\n", front_distance.get_distance());
+		double aimedX = chassis.getPose().x;
+		if (color == 0) aimedX -= (front_distance.get_distance()-330)/25.4;
+		else aimedX += (front_distance.get_distance()-330)/25.4;
+		moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+		printf("%d\n", front_distance.get_distance());
+
 		intakeDirection = -1;
 		pros::delay(40);
 		intakeDirection = 0;
 		auto_arm_state = 4;
-		chassis.waitUntilDone();
-		double aimedX = chassis.getPose().x;
-		if (color == 0) aimedX -= (front_distance.get_distance()-290)/25.4;
-		else aimedX += (front_distance.get_distance()-310)/25.4;
-		moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
-		printf("%d\n", front_distance.get_distance());
 		
-		while (front_distance.get_distance() > 260) {
-			int diff = abs(front_distance.get_distance() - 260);
+		while (front_distance.get_distance() > 285) {
+			int diff = abs(front_distance.get_distance() - 285);
 
 			if (diff > 50) {
 				leftMotorGroup.move(40);
@@ -971,4 +976,58 @@ void skills() {
 	rightMotorGroup.move(0);
 }
 
-void autonTest() { }
+void autonTest() {
+	setPosition(-48, 0, 270);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+	auto_arm_state = 1;
+	pros::delay(100);
+	intakeDirection = 1;
+	pros::delay(400);
+	intakeDirection = -1;
+	pros::delay(40);
+	intakeDirection = 0;
+	auto_arm_state = 4;
+
+	printf("%d\n", front_distance.get_distance());
+	double aimedX = chassis.getPose().x;
+	if (color == 0) aimedX -= (front_distance.get_distance()-290)/25.4;
+	else aimedX += (front_distance.get_distance()-290)/25.4;
+	moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+	printf("%d\n", front_distance.get_distance());
+	
+	while (front_distance.get_distance() > 260) {
+		int diff = abs(front_distance.get_distance() - 260);
+
+		if (diff > 50) {
+			leftMotorGroup.move(40);
+			rightMotorGroup.move(40);
+		} else {
+			leftMotorGroup.move(20);
+			rightMotorGroup.move(20);
+		}
+
+		printf("%d\n", front_distance.get_distance());
+
+		pros::delay(10);
+	}
+
+	leftMotorGroup.move(0);
+	rightMotorGroup.move(0);
+	printf("%d\n", front_distance.get_distance());
+
+	auto_arm_state = 3;
+	printf("%d\n", front_distance.get_distance());
+	turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
+	printf("%d\n", front_distance.get_distance());
+	
+	// wiggle
+	for (int i = 0; i < 4; i++) {
+		leftMotorGroup.move(20);
+		rightMotorGroup.move(-20);
+		pros::delay(100);
+		leftMotorGroup.move(-20);
+		rightMotorGroup.move(20);
+		pros::delay(100);
+	}
+}

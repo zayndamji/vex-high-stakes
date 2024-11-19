@@ -418,6 +418,10 @@ void autonomous() {
 	toggle_odom_lift(false);
 	color_sort_on = true;
 	stop_intake_when_ring_detected = false;
+
+	// autonTest();
+
+	// return;
 	
 	if (matchType == 2) {
 		skills();
