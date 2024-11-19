@@ -153,27 +153,27 @@ void create_button(std::string button_text, int width, int height, int x, int y)
 
 void lvgl_screen_init() {
   // leaking memory rn
-  create_button("Red", 230, 30, 5, 5);
-  create_button("Blue", 230, 30, 245, 5);
+  create_button("Red", 120, 40, 5, 5);
+  create_button("Blue", 120, 40, 135, 5);
   
-  create_button("AWP", 150, 30, 5, 40);
-  create_button("Negative", 150, 30, 160, 40);
-  create_button("Positive", 150, 30, 315, 40);
+  create_button("AWP", 75, 40, 5, 50);
+  create_button("Negative", 75, 40, 85, 50);
+  create_button("Positive", 75, 40, 165, 50);
 
-  create_button("Quals", 150, 30, 5, 75);
-  create_button("Elims", 150, 30, 160, 75);
-  create_button("Skills", 150, 30, 315, 75);
+  create_button("Quals", 75, 40, 5, 95);
+  create_button("Elims", 75, 40, 85, 95);
+  create_button("Skills", 75, 40, 165, 95);
 
-  create_button("No Alliance", 230, 30, 245, 110);
-  create_button("Alliance", 230, 30, 5, 110);
+  create_button("No Alliance", 120, 40, 135, 140);
+  create_button("Alliance", 120, 40, 5, 140);
 
-  create_button("Safe", 230, 30, 245, 145);
-  create_button("Rush", 230, 30, 5, 145);
+  create_button("Safe", 120, 40, 135, 185);
+  create_button("Rush", 120, 40, 5, 185);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Stats Label is Disabled.");
   lv_obj_center(stats_label);
-  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 200);
+  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 300, 5);
 
   refresh_all_buttons();
 }
