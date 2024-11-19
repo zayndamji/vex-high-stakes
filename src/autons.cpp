@@ -186,12 +186,12 @@ void auton1() {
 		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 		pros::delay(50);
 
-		printf("%d\n", front_distance.get_distance());
+		// printf("%d\n", front_distance.get_distance());
 		double aimedX = chassis.getPose().x;
 		if (color == 0) aimedX -= (front_distance.get_distance()-330)/25.4;
 		else aimedX += (front_distance.get_distance()-330)/25.4;
 		moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-		printf("%d\n", front_distance.get_distance());
+		// printf("%d\n", front_distance.get_distance());
 
 		intakeDirection = -1;
 		pros::delay(40);
@@ -209,19 +209,19 @@ void auton1() {
 				rightMotorGroup.move(20);
 			}
 
-			printf("%d\n", front_distance.get_distance());
+			// printf("%d\n", front_distance.get_distance());
 
 			pros::delay(10);
 		}
 
 		leftMotorGroup.move(0);
 		rightMotorGroup.move(0);
-		printf("%d\n", front_distance.get_distance());
+		// printf("%d\n", front_distance.get_distance());
 
 		auto_arm_state = 3;
-		printf("%d\n", front_distance.get_distance());
+		// printf("%d\n", front_distance.get_distance());
 		turnToHeading(270, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
-		printf("%d\n", front_distance.get_distance());
+		// printf("%d\n", front_distance.get_distance());
 		
 		// wiggle
 		for (int i = 0; i < 4; i++) {
