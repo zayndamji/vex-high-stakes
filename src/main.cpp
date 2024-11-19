@@ -425,9 +425,13 @@ void autonomous() {
 
 	else if (autonType == 0) {
 		soloAutonWinPoint();
-	} else if (autonType == 1) {
+	} else if (autonType == 1 && riskLevel == 0) {
+		auton1Safe();
+	} else if (autonType == 1 && riskLevel == 1) {
 		auton1();
-	} else if (autonType == 2) {
+	} else if (autonType == 2 && riskLevel == 0) {
+		auton2Safe();
+	} else if (autonType == 2 && riskLevel == 1) {
 		auton2();
 	}
 

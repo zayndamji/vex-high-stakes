@@ -18,3 +18,4 @@ extern int color;
 extern int autonType;
 extern int matchType;
 extern int withAllianceStake;
+extern int riskLevel;

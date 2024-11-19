@@ -4,7 +4,8 @@ std::vector<lvgl_button> button_map;
 int color = 0;
 int autonType = 1;
 int matchType = 0;
-int withAllianceStake = 1;
+int withAllianceStake = 0;
+int riskLevel = 0;
 lv_obj_t * stats_label;
 
 void refresh_all_buttons() {
@@ -49,6 +50,14 @@ void refresh_all_buttons() {
   } else if (withAllianceStake == 1) {
     lv_style_set_border_color(button_map.at(9).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(9).style, lv_color_hex(0x39FF14));
+  }
+
+  if (riskLevel == 0) {
+    lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
+  } else if (riskLevel == 1) {
+    lv_style_set_border_color(button_map.at(11).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(11).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -107,6 +116,14 @@ static void event_handler(lv_event_t * e) {
         // printf("Alliance Stake\n");
         withAllianceStake = 1;
         break;
+      case 10:
+        // printf("Safe Auton\n");
+        riskLevel = 0;
+        break;
+      case 11:
+        // printf("Rush Auton\n");
+        riskLevel = 1;
+        break;
     }
 
     refresh_all_buttons();
@@ -150,10 +167,13 @@ void lvgl_screen_init() {
   create_button("No Alliance", 230, 30, 245, 110);
   create_button("Alliance", 230, 30, 5, 110);
 
+  create_button("Safe", 230, 30, 245, 145);
+  create_button("Rush", 230, 30, 5, 145);
+
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Stats Label is Disabled.");
   lv_obj_center(stats_label);
-  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 195);
+  lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 5, 200);
 
   refresh_all_buttons();
 }
