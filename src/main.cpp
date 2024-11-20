@@ -193,7 +193,7 @@ bool color_sort_on = true;
 bool stop_intake_when_ring_detected = false;
 int color_sort() {
 	while (true) {
-		while (color_sort_on) {
+		if (color_sort_on) {
 			RingColor current_color = get_current_color();
 
 			// printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
@@ -254,20 +254,10 @@ int color_sort() {
 
 				// printf("Back to normal\n");
 			}
-
-			pros::delay(10);
 		}
 
-		while (!color_sort_on) {
-			if (intakeDirection == 1) {
-				intake.move(127);
-			} else if (intakeDirection == -1) {
-				intake.move(-127);
-			} else {
-				intake.move(0);
-			}
-
-			pros::delay(10);
+		else {
+			// skip
 		}
 
 		pros::delay(10);
@@ -482,11 +472,11 @@ void opcontrol() {
 
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-			intakeDirection = 1;
+			intake.move(127);
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-			intakeDirection = -1;
+			intake.move(-127);
 		} else {
-			intakeDirection = 0;
+			intake.move(0);
 		}
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
@@ -501,9 +491,9 @@ void opcontrol() {
 			auto_arm_on = true;
 
 			if (auto_arm_state == 1) {
-				intakeDirection = -1;
+				intake.move(-127);
 				pros::delay(40);
-				intakeDirection = 0;
+				intake.move(0);
 			}
 
 			auto_arm_state = std::min(auto_arm_state+1, 2);
@@ -533,9 +523,9 @@ void opcontrol() {
 			if (auto_arm_state < 2) {
 				toggle_odom_lift(true);
 
-				intakeDirection = -1;
+				intake.move(-127);
 				pros::delay(40);
-				intakeDirection = 0;
+				intake.move(0);
 			}
 
 			auto_arm_state = 2;
