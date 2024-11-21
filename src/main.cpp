@@ -122,9 +122,9 @@ void auto_arm() {
 			double diff = arm_pos - aimed_pos;
 			double speed = -((diff/30.0)*127);
 
-			if (arm_pos > aimed_pos+2) {
+			if (arm_pos > aimed_pos+1) {
 				arm.move(speed);
-			} else if (arm_pos < aimed_pos-2) {
+			} else if (arm_pos < aimed_pos-1) {
 				arm.move(speed);
 			} else {
 				arm.move(0);
