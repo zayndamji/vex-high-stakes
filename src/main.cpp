@@ -99,76 +99,35 @@ void auto_arm() {
 	while (true) {
 		if (auto_arm_on) {
 			double arm_pos = armEncoder.get_position() / 100.0;
+			double aimed_pos = 8; // idle position (down)
 
 			switch (auto_arm_state) {
-				case 0: {
-					if (arm_pos > 10) {
-						arm.move(-127);
-					} else {
-						arm.move(0);
-					}
+				case 1: // loading position
+					aimed_pos = 24;
 					break;
-				}
-
-				case 1: {
-					double diff = arm_pos - 24;
-					double speed = -((diff/30.0)*127);
-
-					if (arm_pos > 25) {
-						arm.move(speed);
-					} else if (arm_pos < 23) {
-						arm.move(speed);
-					} else {
-						arm.move(0);
-					}
-
-					break;
-				}
 				
-				case 2: {
-					double diff = arm_pos - 149;
-					double speed = -((diff/30.0)*127);
-
-					if (arm_pos > 151) {
-						arm.move(speed);
-					} else if (arm_pos < 147) {
-						arm.move(speed);
-					} else {
-						arm.move(0);
-					}
-					
+				case 2: // scoring position (neutral stake)
+					aimed_pos = 149;
 					break;
-				}
 
-				case 3: {
-					double diff = arm_pos - 240;
-					double speed = -((diff/30.0)*127);
-
-					if (arm_pos > 242) {
-						arm.move(speed);
-					} else if (arm_pos < 238) {
-						arm.move(speed);
-					} else {
-						arm.move(0);
-					}
-
+				case 3: // scoring position (alliance stake)
+					aimed_pos = 240;
 					break;
-				}
 
-				default: {
-					double diff = arm_pos - 100;
-					double speed = -((diff/30.0)*127);
-
-					if (arm_pos > 102) {
-						arm.move(speed);
-					} else if (arm_pos < 98) {
-						arm.move(speed);
-					} else {
-						arm.move(0);
-					}
-
+				case 4: // idle position (up)
+					aimed_pos = 100;
 					break;
-				}
+			}
+
+			double diff = arm_pos - aimed_pos;
+			double speed = -((diff/30.0)*127);
+
+			if (arm_pos > aimed_pos+2) {
+				arm.move(speed);
+			} else if (arm_pos < aimed_pos-2) {
+				arm.move(speed);
+			} else {
+				arm.move(0);
 			}
 		}
 
