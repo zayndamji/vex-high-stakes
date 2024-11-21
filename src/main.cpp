@@ -97,70 +97,79 @@ int auto_arm_state = 0;
 bool auto_arm_on = true;
 void auto_arm() {
 	while (true) {
-		while (auto_arm_on) {
-			double arm_pos = armEncoder.get_position()/100.0;
+		if (auto_arm_on) {
+			double arm_pos = armEncoder.get_position() / 100.0;
 
-			if (auto_arm_state == 0) {
-				if (arm_pos > 10) {
-					arm.move(-127);
-				} else {
-					arm.move(0);
+			switch (auto_arm_state) {
+				case 0: {
+					if (arm_pos > 10) {
+						arm.move(-127);
+					} else {
+						arm.move(0);
+					}
+					break;
+				}
+
+				case 1: {
+					double diff = arm_pos - 24;
+					double speed = -((diff/30.0)*127);
+
+					if (arm_pos > 25) {
+						arm.move(speed);
+					} else if (arm_pos < 23) {
+						arm.move(speed);
+					} else {
+						arm.move(0);
+					}
+
+					break;
+				}
+				
+				case 2: {
+					double diff = arm_pos - 149;
+					double speed = -((diff/30.0)*127);
+
+					if (arm_pos > 151) {
+						arm.move(speed);
+					} else if (arm_pos < 147) {
+						arm.move(speed);
+					} else {
+						arm.move(0);
+					}
+					
+					break;
+				}
+
+				case 3: {
+					double diff = arm_pos - 240;
+					double speed = -((diff/30.0)*127);
+
+					if (arm_pos > 242) {
+						arm.move(speed);
+					} else if (arm_pos < 238) {
+						arm.move(speed);
+					} else {
+						arm.move(0);
+					}
+
+					break;
+				}
+
+				default: {
+					double diff = arm_pos - 100;
+					double speed = -((diff/30.0)*127);
+
+					if (arm_pos > 102) {
+						arm.move(speed);
+					} else if (arm_pos < 98) {
+						arm.move(speed);
+					} else {
+						arm.move(0);
+					}
+
+					break;
 				}
 			}
-
-			else if (auto_arm_state == 1) {
-				double diff = arm_pos - 24;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 25) {
-					arm.move(speed);
-				} else if (arm_pos < 23) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			else if (auto_arm_state == 2) {
-				double diff = arm_pos - 149;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 151) {
-					arm.move(speed);
-				} else if (arm_pos < 147) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			else if (auto_arm_state == 3) {
-				double diff = arm_pos - 240;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 242) {
-					arm.move(speed);
-				} else if (arm_pos < 238) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			else {
-				double diff = arm_pos - 100;
-				double speed = -((diff/30.0)*127);
-
-				if (arm_pos > 102) {
-					arm.move(speed);
-				} else if (arm_pos < 98) {
-					arm.move(speed);
-				} else {
-					arm.move(0);
-				}
-			}
-
-			pros::delay(10);
 		}
 
 		pros::delay(20);
