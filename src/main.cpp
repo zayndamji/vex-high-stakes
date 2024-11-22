@@ -99,7 +99,7 @@ void auto_arm() {
 	while (true) {
 		if (auto_arm_on) {
 			double arm_pos = armEncoder.get_position() / 100.0;
-			double aimed_pos = 8; // idle position (down)
+			double aimed_pos = 2; // idle position (down)
 
 			switch (auto_arm_state) {
 				case 1: // loading position
