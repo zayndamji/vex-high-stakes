@@ -485,7 +485,7 @@ void opcontrol() {
 			}
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
 			auto_arm_on = true;
 
 			if (auto_arm_state < 2) {
