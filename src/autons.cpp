@@ -51,7 +51,7 @@ void auton1Safe() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	auto_arm_state = 1;
-	moveToPoint(-58, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-58, 9, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_intake(true);
 	pros::delay(300);
@@ -198,8 +198,8 @@ void auton1() {
 		intakeDirection = 0;
 		auto_arm_state = 4;
 		
-		while (front_distance.get_distance() > 285) {
-			int diff = abs(front_distance.get_distance() - 285);
+		while (front_distance.get_distance() > 290) {
+			int diff = abs(front_distance.get_distance() - 290);
 
 			if (diff > 50) {
 				leftMotorGroup.move(40);
@@ -284,7 +284,7 @@ void auton2Safe() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	auto_arm_state = 1;
-	moveToPoint(-58, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-58, -9, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_intake(true);
 	pros::delay(300);
@@ -472,7 +472,7 @@ void auton2() {
 		// printf("%d\n", front_distance.get_distance());
 		double aimedX = chassis.getPose().x;
 		if (color == 1) aimedX = -aimedX;
-		aimedX -= (front_distance.get_distance()-330)/25.4;
+		aimedX -= (front_distance.get_distance()-340)/25.4;
 		moveToPoint(aimedX, chassis.getPose().y, {.maxSpeed = 60, .minSpeed = 10, .earlyExitRange = 1});
 		// printf("%d\n", front_distance.get_distance());
 
@@ -481,8 +481,8 @@ void auton2() {
 		intakeDirection = 0;
 		auto_arm_state = 4;
 		
-		while (front_distance.get_distance() > 285) {
-			int diff = abs(front_distance.get_distance() - 285);
+		while (front_distance.get_distance() > 290) {
+			int diff = abs(front_distance.get_distance() - 290);
 
 			if (diff > 50) {
 				leftMotorGroup.move(50);
@@ -618,7 +618,7 @@ void soloAutonWinPoint() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	auto_arm_state = 1;
-	moveToPoint(-58, 8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
+	moveToPoint(-58, 9, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
 	pros::delay(100);
 	toggle_intake(true);
 	pros::delay(300);
