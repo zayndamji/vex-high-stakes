@@ -841,8 +841,8 @@ void skills() {
 	moveToPoint(-48, -48, {.maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	turnToPoint(-48, 6, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 	moveToPoint(-48, 6, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1});
-	moveToPoint(-48, 22, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
-	chassis.waitUntil(11);
+	moveToPoint(-48, 25, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1}, true);
+	chassis.waitUntil(14);
 	toggle_clamp();
 	chassis.waitUntilDone();
 
