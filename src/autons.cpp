@@ -145,12 +145,12 @@ void auton1Safe() {
 
 void auton1() {
 	// setup auton 6 X, 1.75 Y
-	setPosition(-54, 25.75, 270);
+	setPosition(-54, 25, 270);
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 	// clamp onto mobile goal 2
-	moveToPoint(-36, 25.75, {.forwards = false, .maxSpeed = 127, .minSpeed = 45, .earlyExitRange = 1.5});
-	moveToPoint(-26, 25.75, {.forwards = false, .maxSpeed = 45, .minSpeed = 10, .earlyExitRange = 1.5}, true);
+	moveToPoint(-36, 25, {.forwards = false, .maxSpeed = 127, .minSpeed = 40, .earlyExitRange = 1.5});
+	moveToPoint(-26, 25, {.forwards = false, .maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1.5}, true);
 	chassis.waitUntil(6);
 	toggle_clamp();
 	chassis.waitUntilDone();
@@ -160,6 +160,7 @@ void auton1() {
 	toggle_intake(true);
 	moveToPoint(-10, 39, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 	turnToPoint(-9, 52, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+	pros::delay(200);
 	moveToPoint(-9, 52, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1.5});
 	pros::delay(100);
 
@@ -173,11 +174,11 @@ void auton1() {
 		turnToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		stop_intake_when_ring_detected = true;
 		moveToPoint(-48, 24, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		turnToPoint(-48, 5, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-		moveToPoint(-48, 5, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
+		turnToPoint(-48, 6, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+		moveToPoint(-48, 6, {.maxSpeed = 40, .minSpeed = 10, .earlyExitRange = 1});
 		pros::delay(800);
 		moveToPoint(-48, -8, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1}, true);
-		pros::delay(500);
+		pros::delay(300);
 		auto_arm_state = 1;
 		stop_intake_when_ring_detected = false;
 		chassis.waitUntilDone();
@@ -224,7 +225,7 @@ void auton1() {
 		// printf("%d\n", front_distance.get_distance());
 		
 		// wiggle
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 5; i++) {
 			leftMotorGroup.move(20);
 			rightMotorGroup.move(-20);
 			pros::delay(100);
@@ -248,11 +249,13 @@ void auton1() {
 		} else {
 			// go to other side
 			toggle_intake(true);
-			moveToPoint(-54, 0.5, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
 			auto_arm_state = 0;
-			turnToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
-			chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-			moveToPoint(-60, -56, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			// moveToPoint(-50, 0, {.forwards = false, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1});
+			pros::delay(400);
+			turnToPoint(-62, -36, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			toggle_doinker();
+			moveToPoint(-62, -36, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
+			// turnToPoint(-62, -60, {.maxSpeed = 127, .minSpeed = 10, .earlyExitRange = 1});
 		}
 	} else {
 		if (matchType == 0) {
