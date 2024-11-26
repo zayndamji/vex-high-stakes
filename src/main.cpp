@@ -1,4 +1,5 @@
 #include "main.h"
+#include "arm.h"
 #include "config.h"
 #include "drive.h"
 #include "lemlib/chassis/chassis.hpp"
@@ -92,48 +93,6 @@ void resetUsingGPS() {
 // 		pros::delay(20);
 // 	}
 // }
-
-int auto_arm_state = 0;
-bool auto_arm_on = true;
-void auto_arm() {
-	while (true) {
-		if (auto_arm_on) {
-			double arm_pos = armEncoder.get_position() / 100.0;
-			double aimed_pos = 2; // idle position (down)
-
-			switch (auto_arm_state) {
-				case 1: // loading position
-					aimed_pos = 24;
-					break;
-				
-				case 2: // scoring position (neutral stake)
-					aimed_pos = 149;
-					break;
-
-				case 3: // scoring position (alliance stake)
-					aimed_pos = 240;
-					break;
-
-				case 4: // idle position (up)
-					aimed_pos = 100;
-					break;
-			}
-
-			double diff = arm_pos - aimed_pos;
-			double speed = -((diff/30.0)*127);
-
-			if (arm_pos > aimed_pos+1) {
-				arm.move(speed);
-			} else if (arm_pos < aimed_pos-1) {
-				arm.move(speed);
-			} else {
-				arm.move(0);
-			}
-		}
-
-		pros::delay(20);
-	}
-}
 
 enum RingColor {
 	RED,
@@ -251,10 +210,8 @@ void initialize() {
 	inertial.set_data_rate(5);
 	verticalEncoder.set_data_rate(5);
 	horizontalEncoder.set_data_rate(5);
-	armEncoder.set_data_rate(5);
-	
-	armEncoder.set_position(0);
-	arm.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+	arm.disableTask();
 
 	optical.set_led_pwm(100);
 
@@ -271,7 +228,6 @@ void initialize() {
 	// });
 	
 	// pros::Task distance_track(distanceTrack);
-	pros::Task arm_task(auto_arm);
 	pros::Task intake_task(color_sort);
 
 	// lemlib::infoSink()->setLowestLevel(lemlib::Level::DEBUG);
@@ -282,7 +238,9 @@ void initialize() {
  * the VEX Competition Switch, following either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
  */
-void disabled() {}
+void disabled() {
+	arm.disableTask();
+}
 
 /**
  * Runs after initialize(), and before autonomous when connected to the Field
@@ -293,7 +251,9 @@ void disabled() {}
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {}
+void competition_initialize() {
+	arm.disableTask();
+}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -376,6 +336,7 @@ void autonomous() {
 	toggle_odom_lift(false);
 	color_sort_on = true;
 	stop_intake_when_ring_detected = false;
+	arm.enableTask();
 
 	// autonTest();
 
@@ -437,6 +398,7 @@ void opcontrol() {
 	toggle_odom_lift(false);
 	color_sort_on = false;
 	stop_intake_when_ring_detected = false;
+	arm.disableTask();
 
 	while (true) {
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
@@ -456,47 +418,34 @@ void opcontrol() {
 		}
 
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-			auto_arm_on = true;
-
-			if (auto_arm_state == 1) {
-				intake.move(-127);
-				pros::delay(40);
-				intake.move(0);
-			}
-
-			auto_arm_state = std::min(auto_arm_state+1, 2);
+			arm.setEnabled(true);
+			arm.setState(arm.nextState());
 		}
 		
 		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-			auto_arm_on = true;
-			
-			auto_arm_state = std::max(auto_arm_state-1, 0);
+			arm.setEnabled(true);
+			arm.setState(arm.prevState());
+		}
+
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+			arm.setEnabled(true);
+			arm.setState(SCORING_NEUTRAL);
 		}
 
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-			auto_arm_on = false;
+			arm.setEnabled(false);
 			arm.move(127);
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-			auto_arm_on = false;
+			arm.setEnabled(false);
 			arm.move(-127);
 		} else {
-			if (!auto_arm_on) {
+			if (!arm.isEnabled()) {
 				arm.move(0);
 			}
 		}
 
-		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-			auto_arm_on = true;
-
-			if (auto_arm_state < 2) {
-				toggle_odom_lift(true);
-
-				intake.move(-127);
-				pros::delay(40);
-				intake.move(0);
-			}
-
-			auto_arm_state = 2;
+		if (arm.isEnabled()) {
+			arm.moveArm();
 		}
 
 		// if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {

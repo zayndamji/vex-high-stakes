@@ -35,9 +35,7 @@ void toggle_intake(bool forwards);
 extern bool stop_intake_when_ring_detected;
 extern bool color_sort_on;
 
-extern pros::Motor arm;
-extern pros::Rotation armEncoder;
-extern int auto_arm_state;
+extern Arm arm;
 
 void toggle_clamp();
 void toggle_clamp(bool new_state);

@@ -41,6 +41,7 @@
  * You should add more #includes here
  */
 //#include "okapi/api.hpp"
+#include "arm.h"
 #include "config.h"
 #include "stopwatch.h"
 #include "selector.h"

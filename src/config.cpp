@@ -162,5 +162,4 @@ void toggle_odom_lift(bool new_state) {
   odom_lift.set_value(odom_lift_state);
 }
 
-pros::Motor arm(16, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
-pros::Rotation armEncoder(20);
+Arm arm(16, pros::v5::MotorGears::green, 20);
