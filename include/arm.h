@@ -32,5 +32,5 @@ class Arm : public pros::Motor, pros::Rotation {
   private:
     ArmState state = IDLE_DOWN;
     bool enabled = true;
-    bool taskEnabled = false;
+    volatile bool taskEnabled = false;
 };
