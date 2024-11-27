@@ -42,6 +42,7 @@
  */
 //#include "okapi/api.hpp"
 #include "arm.h"
+#include "intake.h"
 #include "config.h"
 #include "stopwatch.h"
 #include "selector.h"
