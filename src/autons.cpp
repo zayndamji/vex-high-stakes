@@ -1,11 +1,4 @@
-#include "arm.h"
-#include "config.h"
-#include "drive.h"
-#include "lemlib/chassis/chassis.hpp"
 #include "main.h"
-#include "pros/motors.h"
-#include "pros/rtos.hpp"
-#include "selector.h"
 
 void autonSquareTest() {
 	inertial.set_heading(0);

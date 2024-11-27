@@ -1,4 +1,3 @@
-#include "config.h"
 #include "main.h"
 
 void setPosition(float x, float y, float theta) {

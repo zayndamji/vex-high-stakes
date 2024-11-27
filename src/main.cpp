@@ -1,16 +1,4 @@
 #include "main.h"
-#include "arm.h"
-#include "config.h"
-#include "drive.h"
-#include "lemlib/chassis/chassis.hpp"
-#include "lemlib/logger/logger.hpp"
-#include "lemlib/util.hpp"
-#include "pros/misc.h"
-#include "pros/misc.hpp"
-#include "pros/motors.h"
-#include "pros/optical.h"
-#include "pros/rtos.hpp"
-#include "selector.h"
 
 #if PROS_VERSION_MAJOR >= 4
  #define PROS4

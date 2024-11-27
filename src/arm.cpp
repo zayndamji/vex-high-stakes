@@ -1,6 +1,4 @@
 #include "main.h"
-#include "pros/rtos.h"
-#include "pros/rtos.hpp"
 
 int armPosition[] = { 
   2,   // IDLE_DOWN
