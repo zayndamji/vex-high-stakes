@@ -43,6 +43,7 @@
 #include "barc/chassis.hpp"
 #include "barc/pid.hpp"
 #include "barc/trackingWheel.hpp"
+#include "barc/pose.hpp"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
