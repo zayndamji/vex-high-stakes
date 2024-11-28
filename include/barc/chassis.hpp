@@ -1,6 +1,7 @@
 #pragma once
 
-#include "odom.hpp"
+#include "barc/odom.hpp"
+#include "barc/pid.hpp"
 #include "pros/motor_group.hpp"
 
 namespace barc {
@@ -9,7 +10,7 @@ class Chassis {
   public:
     Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
             float trackWidth, float wheelDiameter, float rpm,
-            Odometry odometry);
+            Odometry odometry, PID lateralPID, PID angularPID);
 
   private:
     pros::MotorGroup* leftMotors;
@@ -20,6 +21,8 @@ class Chassis {
     float rpm;
 
     Odometry odometry;
+    PID lateralPID;
+    PID angularPID;
 };
 
 }
