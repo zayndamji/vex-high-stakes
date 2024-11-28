@@ -65,7 +65,7 @@ void Odometry::update() {
 
 void Odometry::run() {
   if (trackingTask == nullptr) {
-    trackingTask = new pros::Task {[=] {
+    trackingTask = new pros::Task {[&] {
       while (true) {
         update();
         pros::delay(10);
