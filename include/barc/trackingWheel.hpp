@@ -11,16 +11,19 @@ class TrackingWheel {
                   float distance, float gearRatio = 1);
     TrackingWheel(pros::MotorGroup* motors, float diameter,
                   float distance, float rpm);
+
     void reset();
     float getOffset();
     float getDistanceTraveled();
+
   private:
     float diameter;
     float distance;
     float rpm;
+    float gearRatio = 1;
+
     pros::Rotation* rotation = nullptr;
     pros::MotorGroup* motors = nullptr;
-    float gearRatio = 1;
 };
 
 }
