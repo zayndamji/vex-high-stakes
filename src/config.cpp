@@ -162,3 +162,8 @@ void toggle_odom_lift(bool new_state) {
 }
 
 Arm arm(16, pros::v5::MotorGears::green, 20);
+
+// pros::Vision vision (7);
+
+// pros::vision_signature_s_t NEUTRAL_STAKE =
+//   pros::Vision::signature_from_utility(1, -915, 435, -240, -6783, -5239, -6010, 4.600, 0);

@@ -383,6 +383,24 @@ void opcontrol() {
 
 	// autonomous();
 
+	// vision.set_signature(1, &NEUTRAL_STAKE);
+	// while (true) {
+  //   pros::vision_object_s_t object = vision.get_by_sig(0, 1);
+	// 	if (object.height > 10) {
+	// 		int diff = object.x_middle_coord - (VISION_FOV_WIDTH/2);
+	// 		double speed = fmax(diff/5.0, 20);
+  //   	printf("%d, %d, %d, %d, %d\n", object.width, object.height, object.x_middle_coord, object.y_middle_coord, diff);
+	// 		leftMotorGroup.move(-speed);
+	// 		rightMotorGroup.move(speed);
+	// 	} else {
+	// 		leftMotorGroup.move(0);
+	// 		rightMotorGroup.move(0);
+	// 	}
+  //   pros::delay(100);
+  // }
+
+	// return;
+
 	toggle_odom_lift(false);
 	color_sort_on = false;
 	stop_intake_when_ring_detected = false;

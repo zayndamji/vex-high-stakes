@@ -52,3 +52,6 @@ void toggle_odom_lift(bool new_state);
 
 double metersToInches(double m);
 double inchesToMeters(double in);
+
+// extern pros::Vision vision;
+// extern pros::vision_signature_s_t NEUTRAL_STAKE;
