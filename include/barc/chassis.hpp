@@ -6,15 +6,12 @@ namespace barc {
 
 class Chassis {
   public:
-    Chassis(const std::initializer_list<std::int8_t> leftPorts,
-            const std::initializer_list<std::int8_t> rightPorts,
-            const pros::v5::MotorGears gearset,
-            float trackWidth, float wheelDiameter, float rpm);
-    pros::MotorGroup* getLeftMotors();
-    pros::MotorGroup* getRightMotors();
+    Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
+               float trackWidth, float wheelDiameter, float rpm);
+
   private:
-    pros::MotorGroup leftMotors;
-    pros::MotorGroup rightMotors;
+    pros::MotorGroup* leftMotors;
+    pros::MotorGroup* rightMotors;
     float trackWidth;
     float wheelDiameter;
     float rpm;
