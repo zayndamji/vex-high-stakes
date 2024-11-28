@@ -42,6 +42,7 @@
 //#include "okapi/api.hpp"
 #include "barc/chassis.hpp"
 #include "barc/pid.hpp"
+#include "barc/odom.hpp"
 #include "barc/trackingWheel.hpp"
 #include "barc/pose.hpp"
 
