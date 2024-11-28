@@ -35,20 +35,11 @@
 #define PROS_USE_LITERALS
 
 #include "api.h"
-#include "lemlib/api.hpp"
 
 /**
  * You should add more #includes here
  */
 //#include "okapi/api.hpp"
-#include "arm.h"
-#include "intake.h"
-#include "config.h"
-#include "stopwatch.h"
-#include "selector.h"
-#include "autons.h"
-#include "drive.h"
-#include <map>
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
