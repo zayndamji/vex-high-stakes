@@ -40,12 +40,7 @@
  * You should add more #includes here
  */
 //#include "okapi/api.hpp"
-#include "barc/chassis.hpp"
-#include "barc/pid.hpp"
-#include "barc/odom.hpp"
-#include "barc/trackingWheel.hpp"
-#include "barc/pose.hpp"
-#include "barc/exitCondition.hpp"
+#include "barc/api.hpp"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
