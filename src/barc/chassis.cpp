@@ -2,6 +2,7 @@
 #include "barc/odom.hpp"
 #include "barc/pid.hpp"
 #include "barc/exitCondition.hpp"
+#include "pros/misc.h"
 #include "pros/rtos.hpp"
 #include "barc/util.hpp"
 #include <algorithm>
@@ -86,7 +87,7 @@ void Chassis::moveToPoint(Movement movement) {
   Pose target { movement.x, movement.y };
   target.theta = lastPose.angle(target);
 
-  while (!lateralExit.getExit() || !close) {
+  while ((!lateralExit.getExit() || !close) && movementsEnabled) {
     const Pose pose = odometry->getPose(true, true);
     lastPose = pose;
 
