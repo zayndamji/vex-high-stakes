@@ -6,4 +6,8 @@
 namespace barc {
   constexpr float degToRad(float deg) { return deg * M_PI / 180; }
   constexpr float radToDeg(float rad) { return rad * 180 / M_PI; }
+
+  float sanitizeAngle(float angle, bool radians);
+  float angleError(float target, float position, bool radians = true);
+  float slewValue(float target, float current, float maxChange);
 };

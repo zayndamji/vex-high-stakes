@@ -9,7 +9,7 @@ namespace barc {
 class Odometry {
   public:
     Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu* imu);
-    Pose getPose(bool radians);
+    Pose getPose(bool radians = false, bool standardPos = false);
     void setPose(Pose pose, bool radians);
     void update();
     void run();

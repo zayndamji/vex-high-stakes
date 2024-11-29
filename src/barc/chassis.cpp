@@ -3,6 +3,9 @@
 #include "barc/pid.hpp"
 #include "barc/exitCondition.hpp"
 #include "pros/rtos.hpp"
+#include "barc/util.hpp"
+#include <algorithm>
+#include <cmath>
 
 using namespace barc;
 
@@ -67,7 +70,94 @@ void Chassis::run() {
 }
 
 void Chassis::moveToPoint(Movement movement) {
-  
+  // reset PIDs and exit conditions
+  lateralPID.reset();
+  lateralExit.reset();
+  angularPID.reset();
+
+  // variables used for move to point loop
+  Pose lastPose = odometry->getPose(true);
+  bool close = false;
+  float prevLateralOut = 0;
+  float prevAngularOut = 0;
+  std::optional<bool> prevSide = std::nullopt;
+
+  // calculate target pose in standard form
+  Pose target { movement.x, movement.y };
+  target.theta = lastPose.angle(target);
+
+  while (!lateralExit.getExit() || !close) {
+    const Pose pose = odometry->getPose(true, true);
+    lastPose = pose;
+
+    // calculate distance to the target point
+    const float distTarget = pose.distance(target);
+
+    // check if the robot is close enough to the target to start settling
+    if (distTarget < 7.5 && close == false) {
+      close = true;
+      movement.maxSpeed = fmax(fabs(prevLateralOut), 60);
+    }
+
+    // motion chaining
+    const bool side =
+        (pose.y - target.y) * -sin(target.theta) <= (pose.x - target.x) * cos(target.theta) + movement.earlyExitRange;
+    if (prevSide == std::nullopt) prevSide = side;
+    const bool sameSide = side == prevSide;
+
+    // exit if close
+    if (!sameSide && movement.minSpeed != 0) break;
+    prevSide = side;
+
+    // calculate error
+    const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
+    const float angularError = barc::angleError(adjustedRobotTheta, pose.angle(target));
+    float lateralError = pose.distance(target) * cos(barc::angleError(pose.theta, pose.angle(target)));
+
+    // lateral exit conditions
+    lateralExit.update(lateralError);
+
+    // get output from PIDs
+    float lateralOut = lateralPID.update(lateralError);
+    float angularOut = angularPID.update(radToDeg(angularError));
+    if (close) angularOut = 0;
+
+    // apply restrictions on angular speed
+    angularOut = std::clamp(angularOut, -movement.maxSpeed, movement.maxSpeed);
+    angularOut = slewValue(angularOut, prevAngularOut, slew);
+
+    // apply restrictions on lateral speed
+    lateralOut = std::clamp(lateralOut, -movement.maxSpeed, movement.maxSpeed);
+    // constrain lateral output by max accel
+    // but not for decelerating, since that would interfere with settling
+    if (!close) lateralOut = slewValue(lateralOut, prevLateralOut, slew);
+
+    // prevent moving in the wrong direction
+    if (movement.forwards && !close) lateralOut = std::fmax(lateralOut, 0);
+    else if (!movement.forwards && !close) lateralOut = std::fmin(lateralOut, 0);
+
+    // constrain lateral output by the minimum speed
+    if (movement.forwards && lateralOut < fabs(movement.minSpeed) && lateralOut > 0) lateralOut = fabs(movement.minSpeed);
+    if (!movement.forwards && -lateralOut < fabs(movement.minSpeed) && lateralOut < 0) lateralOut = -fabs(movement.minSpeed);
+
+    // update previous output
+    prevAngularOut = angularOut;
+    prevLateralOut = lateralOut;
+
+    // ratio the speeds to respect the max speed
+    float leftPower = lateralOut + angularOut;
+    float rightPower = lateralOut - angularOut;
+    const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) / movement.maxSpeed;
+    if (ratio > 1) {
+      leftPower /= ratio;
+      rightPower /= ratio;
+    }
+
+    leftMotors->move(leftPower);
+    rightMotors->move(rightPower);
+
+    pros::delay(10);
+  }
 }
 
 void Chassis::turnToPoint(Movement movement) {

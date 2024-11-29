@@ -8,9 +8,13 @@ Odometry::Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu
   this->run();
 }
 
-Pose Odometry::getPose(bool radians) {
-  if (radians) return odomPose;
-  else return Pose(odomPose.x, odomPose.y, radToDeg(odomPose.theta));
+Pose Odometry::getPose(bool radians, bool standardPos) {
+  Pose pose = odomPose;
+
+  if (standardPos) pose.theta = M_PI_2 - pose.theta;
+  if (!radians) pose.theta = radToDeg(pose.theta);
+
+  return pose;
 }
 
 void Odometry::setPose(Pose pose, bool radians) {

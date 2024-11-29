@@ -15,10 +15,12 @@ enum MovementType {
 
 struct Movement {
   MovementType type;
-  bool forwards;
-  int maxSpeed;
-  int minSpeed;
-  float earlyExitRange;
+  float x = 0;
+  float y = 0;
+  bool forwards = true;
+  float maxSpeed = 127;
+  float minSpeed = 0;
+  float earlyExitRange = 0;
 };
 
 class Chassis {
