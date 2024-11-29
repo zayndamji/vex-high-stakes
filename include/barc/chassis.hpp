@@ -31,7 +31,7 @@ class Chassis {
 
     void setMovementsEnabled(bool enabled);
     void queue(Movement movement);
-    void waitUntilDone();
+    void waitUntilDone(int numOfMovements = 1);
 
   private:
     pros::MotorGroup* leftMotors;

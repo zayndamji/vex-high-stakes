@@ -25,13 +25,13 @@ void Chassis::queue(Movement movement) {
   movements.push(movement);
 }
 
-void Chassis::waitUntilDone() {
-  // if queue is empty, movement has been completed
+void Chassis::waitUntilDone(int numOfMovements) {
+  // if queue is empty, movements have been completed
   if (movements.size() == 0) return;
 
   // wait until movement number increments
   int currentMovementNumber = movementNumber;
-  while (movementNumber == currentMovementNumber) {
+  while (movementNumber < currentMovementNumber+numOfMovements) {
     pros::delay(10);
   }
 }
