@@ -1,30 +1,30 @@
 #include "main.h"
 
-#define LEFT_MOTOR_PORT_F 1
+#define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M 2
-#define LEFT_MOTOR_PORT_B 3
+#define LEFT_MOTOR_PORT_B -3
 
 pros::MotorGroup leftMotors { LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B };
 
-#define RIGHT_MOTOR_PORT_F 4
-#define RIGHT_MOTOR_PORT_M 5
-#define RIGHT_MOTOR_PORT_B 6
+#define RIGHT_MOTOR_PORT_F 13
+#define RIGHT_MOTOR_PORT_M -12
+#define RIGHT_MOTOR_PORT_B 11
 
 pros::MotorGroup rightMotors { RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B };
 
-#define VERTICAL_PORT 7
-#define VERTICAL_DISTANCE -2.375
+#define VERTICAL_PORT 17
+#define VERTICAL_DISTANCE -1.3125
 
 pros::Rotation vertical { VERTICAL_PORT };
 barc::TrackingWheel verticalWheel { &vertical, 2.75, VERTICAL_DISTANCE };
 
-#define HORIZONTAL_PORT 8
+#define HORIZONTAL_PORT 19
 #define HORIZONTAL_DISTANCE -2.375
 
 pros::Rotation horizontal { HORIZONTAL_PORT };
 barc::TrackingWheel horizontalWheel { &horizontal, 2.75, HORIZONTAL_DISTANCE };
 
-#define IMU_PORT 9
+#define IMU_PORT 4
 
 pros::IMU imu { IMU_PORT };
 
