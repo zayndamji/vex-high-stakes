@@ -26,6 +26,7 @@ void Chassis::setMovementsEnabled(bool enabled) {
 }
 
 void Chassis::queue(Movement movement) {
+  movementsEnabled = true;
   movements.push(movement);
 }
 
@@ -38,6 +39,20 @@ void Chassis::waitUntilDone(int numOfMovements) {
   while (movementNumber < currentMovementNumber+numOfMovements) {
     pros::delay(10);
   }
+}
+
+void Chassis::stop() {
+  move(0);
+}
+
+void Chassis::move(int voltage) {
+  move(voltage, voltage);
+}
+
+void Chassis::move(int leftVoltage, int rightVoltage) {
+  movementsEnabled = false;
+  leftMotors->move(leftVoltage);
+  rightMotors->move(rightVoltage);
 }
 
 void Chassis::runMovement(Movement movement) {
