@@ -1,4 +1,6 @@
 #include "main.h"
+#include "barc/chassis.hpp"
+#include "pros/rtos.hpp"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -37,7 +39,11 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void autonomous() {
+  using namespace barc;
+  chassis.queue({ .type = MOVE_TO_POINT, .x = 24, .y = 24 });
+  chassis.waitUntilDone();
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
