@@ -17,6 +17,10 @@ Chassis::Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
   this->run();
 };
 
+void Chassis::setMovementsEnabled(bool enabled) {
+  movementsEnabled = enabled;
+}
+
 void Chassis::queue(Movement movement) {
   movements.push(movement);
 }

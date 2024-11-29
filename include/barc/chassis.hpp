@@ -29,6 +29,7 @@ class Chassis {
             ExitCondition lateralExit, ExitCondition angularExit,
             float slew);
 
+    void setMovementsEnabled(bool enabled);
     void queue(Movement movement);
     void waitUntilDone();
 
