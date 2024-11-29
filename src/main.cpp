@@ -41,8 +41,10 @@ void competition_initialize() {}
  */
 void autonomous() {
   using namespace barc;
+  chassis.setMovementsEnabled(true);
   chassis.queue({ .type = MOVE_TO_POINT, .x = 24, .y = 24 });
   chassis.waitUntilDone();
+  chassis.stop();
 }
 
 /**
@@ -58,4 +60,6 @@ void autonomous() {
  * operator control task will be stopped. Re-enabling the robot will restart the
  * task, not resume it from where it left off.
  */
-void opcontrol() {}
+void opcontrol() {
+  chassis.setMovementsEnabled(false);
+}
