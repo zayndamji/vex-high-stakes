@@ -1,6 +1,5 @@
-#include "barc/trackingWheel.hpp"
-#include "barc/util.hpp"
 #include <cmath>
+#include "barc/trackingWheel.hpp"
 
 using namespace barc;
 
@@ -42,7 +41,9 @@ float TrackingWheel::getDistanceTraveled() {
           distances.push_back(positions[i] * (diameter * M_PI) * (rpm / in));
       }
 
-      return avg(distances);
+      float sum = 0;
+      for (float distance : distances) { sum += distance; }
+      return sum / distances.size();
     } else {
       return 0;
     }
