@@ -12,7 +12,8 @@ class Chassis {
     Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
             float trackWidth, float wheelDiameter, float rpm,
             Odometry* odometry, PID lateralPID, PID angularPID,
-            ExitCondition lateralExit, ExitCondition angularExit);
+            ExitCondition lateralExit, ExitCondition angularExit,
+            float slew);
 
   private:
     pros::MotorGroup* leftMotors;
@@ -27,6 +28,8 @@ class Chassis {
     PID angularPID;
     ExitCondition lateralExit;
     ExitCondition angularExit;
+
+    float slew;
 };
 
 }

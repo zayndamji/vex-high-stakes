@@ -39,11 +39,13 @@ barc::ExitCondition angularExit { 10, 200 };
 #define TRACK_WIDTH 13.0625
 #define DRIVETRAIN_WHEEL_DIAMETER 2.75
 #define DRIVE_RPM 450
+#define SLEW 20
 
 barc::Chassis chassis {
   &leftMotors, &rightMotors,
   TRACK_WIDTH, DRIVETRAIN_WHEEL_DIAMETER, DRIVE_RPM,
   &twoWheelOdometry,
   lateralPID, angularPID,
-  lateralExit, angularExit
+  lateralExit, angularExit,
+  SLEW
 };
