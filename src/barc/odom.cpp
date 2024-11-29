@@ -4,7 +4,9 @@
 using namespace barc;
 
 Odometry::Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu* imu)
-  : vertical(vertical), horizontal(horizontal), imu(imu) {}
+  : vertical(vertical), horizontal(horizontal), imu(imu) {
+  this->run();
+}
 
 Pose Odometry::getPose(bool radians) {
   if (radians) return odomPose;
