@@ -35,6 +35,10 @@ class Chassis {
     void queue(Movement movement);
     void waitUntilDone(int numOfMovements = 1);
 
+    void stop();
+    void move(int voltage);
+    void move(int leftVoltage, int rightVoltage);
+
   private:
     pros::MotorGroup* leftMotors;
     pros::MotorGroup* rightMotors;
@@ -55,10 +59,6 @@ class Chassis {
     std::queue<Movement> movements;
     pros::Task* movementsTask = nullptr;
     int movementNumber = 0;
-
-    void stop();
-    void move(int voltage);
-    void move(int leftVoltage, int rightVoltage);
 
     void runMovement(Movement movement);
     void run();
