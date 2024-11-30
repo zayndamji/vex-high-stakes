@@ -1,5 +1,6 @@
 #include "barc/odom.hpp"
 #include "barc/util.hpp"
+#include "pros/rtos.h"
 #include "pros/rtos.hpp"
 
 using namespace barc;
@@ -98,9 +99,10 @@ void Odometry::run() {
 
       pros::delay(20);
 
+      uint32_t last = pros::c::millis();
       while (true) {
         update();
-        pros::delay(10);
+        pros::c::task_delay_until(&last, 10);
       }
     }};
   }
