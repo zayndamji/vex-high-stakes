@@ -10,4 +10,5 @@ namespace barc {
   float sanitizeAngle(float angle, bool radians);
   float angleError(float target, float position, bool radians = true);
   float slewValue(float target, float current, float maxChange);
+  float reduce_negative_180_to_180(float angle);
 };

@@ -1,12 +1,11 @@
 #include "barc/odom.hpp"
 #include "barc/util.hpp"
+#include "pros/rtos.hpp"
 
 using namespace barc;
 
 Odometry::Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu* imu)
-  : vertical(vertical), horizontal(horizontal), imu(imu) {
-  this->run();
-}
+  : vertical(vertical), horizontal(horizontal), imu(imu) {}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
   Pose pose = odomPose;
@@ -26,7 +25,12 @@ void Odometry::update() {
   // get the current sensor values
   float verticalRaw = vertical->getDistanceTraveled();;
   float horizontalRaw = horizontal->getDistanceTraveled();
-  float imuRaw = imu->get_rotation();
+  float imuRaw = degToRad(reduce_negative_180_to_180(imu->get_rotation()));
+
+  if (imuRaw == infinity()) {
+    // printf("IMU not calibrated.\n");
+    return;
+  }
 
   // calculate the change in sensor values
   float deltaVertical = verticalRaw - prevVertical;
@@ -67,11 +71,33 @@ void Odometry::update() {
   odomPose.x += localX * -cos(avgHeading);
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
+
+  // printf(
+  //   "%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n", 
+  //   verticalRaw, horizontalRaw, imuRaw,
+  //   deltaVertical, deltaHorizontal, deltaImu,
+  //   prevVertical, prevHorizontal, prevImu,
+  //   heading, avgHeading,
+  //   localX, localY,
+  //   odomPose.x, odomPose.y, odomPose.theta
+  // );
 }
 
 void Odometry::run() {
   if (trackingTask == nullptr) {
     trackingTask = new pros::Task {[&] {
+      imu->set_heading(0);
+      vertical->reset();
+      horizontal->reset();
+
+      pros::delay(20);
+
+      prevVertical = vertical->getDistanceTraveled();
+      prevHorizontal = horizontal->getDistanceTraveled();
+      prevImu = degToRad(reduce_negative_180_to_180(imu->get_heading()));
+
+      pros::delay(20);
+
       while (true) {
         update();
         pros::delay(10);

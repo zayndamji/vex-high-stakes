@@ -23,11 +23,13 @@ Chassis::Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
+  printf("Set movements enabled to %d\n", enabled);
 }
 
 void Chassis::queue(Movement movement) {
   movementsEnabled = true;
   movements.push(movement);
+  printf("Queued movement type %d\n", movement.type);
 }
 
 void Chassis::waitUntilDone(int numOfMovements) {
@@ -39,6 +41,8 @@ void Chassis::waitUntilDone(int numOfMovements) {
   while (movementNumber < currentMovementNumber+numOfMovements) {
     pros::delay(10);
   }
+
+  printf("Movement has been completed\n");
 }
 
 void Chassis::stop() {
@@ -53,6 +57,7 @@ void Chassis::move(int leftVoltage, int rightVoltage) {
   movementsEnabled = false;
   leftMotors->move(leftVoltage);
   rightMotors->move(rightVoltage);
+  printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
 }
 
 void Chassis::runMovement(Movement movement) {
@@ -72,6 +77,7 @@ void Chassis::run() {
       while (true) {
         if (movementsEnabled) {
           if (movements.size() > 0) {
+            printf("Starting to run movement type %d\n", movements.front().type);
             runMovement(movements.front());
 
             movements.pop();
@@ -101,6 +107,8 @@ void Chassis::moveToPoint(Movement movement) {
   // calculate target pose in standard form
   Pose target { movement.x, movement.y };
   target.theta = lastPose.angle(target);
+
+  printf("Starting movement to %f, %f\n", movement.x, movement.y);
 
   while ((!lateralExit.getExit() || !close) && movementsEnabled) {
     const Pose pose = odometry->getPose(true, true);
@@ -174,6 +182,8 @@ void Chassis::moveToPoint(Movement movement) {
 
     pros::delay(10);
   }
+
+  printf("Finished movement to %f, %f\n", movement.x, movement.y);
 }
 
 void Chassis::turnToPoint(Movement movement) {

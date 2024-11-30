@@ -1,5 +1,6 @@
 #include "main.h"
 #include "barc/chassis.hpp"
+#include "config.hpp"
 #include "pros/rtos.hpp"
 
 /**
@@ -8,7 +9,15 @@
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
-void initialize() {}
+void initialize() {
+  imu.reset();
+  while (imu.is_calibrating()) {
+    pros::delay(100);
+  }
+  printf("Inertial calibrated.\n");
+
+  twoWheelOdometry.run();
+}
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -41,9 +50,13 @@ void competition_initialize() {}
  */
 void autonomous() {
   using namespace barc;
+
+  twoWheelOdometry.setPose({ -48, 48, 90 }, false);
+  
   chassis.setMovementsEnabled(true);
-  chassis.queue({ .type = MOVE_TO_POINT, .x = 24, .y = 24 });
-  chassis.waitUntilDone();
+  chassis.queue({ .type = MOVE_TO_POINT, .x = 0, .y = 48, .maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 1 });
+  chassis.queue({ .type = MOVE_TO_POINT, .x = 36, .y = 24, .maxSpeed = 80, .minSpeed = 10, .earlyExitRange = 1 });
+  chassis.waitUntilDone(2);
   chassis.stop();
 }
 

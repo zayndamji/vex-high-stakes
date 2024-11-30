@@ -9,6 +9,7 @@ class Pose {
     float theta;
 
     Pose(float x, float y, float theta = 0);
+    Pose(const Pose& other);
     Pose operator+(const Pose& other) const;
     Pose operator-(const Pose& other) const;
     float operator*(const Pose& other) const;

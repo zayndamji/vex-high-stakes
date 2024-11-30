@@ -9,3 +9,5 @@ extern pros::MotorGroup rightMotors;
 extern pros::IMU imu;
 
 extern barc::Chassis chassis;
+
+extern barc::Odometry twoWheelOdometry;
