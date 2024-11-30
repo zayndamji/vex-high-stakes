@@ -38,8 +38,9 @@ void Chassis::waitUntilDone(int numOfMovements) {
 
   // wait until movement number increments
   int currentMovementNumber = movementNumber;
+  uint32_t last = pros::c::millis();
   while (movementNumber < currentMovementNumber+numOfMovements) {
-    pros::delay(10);
+    pros::c::task_delay_until(&last, 10);
   }
 
   printf("Movement has been completed\n");
@@ -74,6 +75,7 @@ void Chassis::runMovement(Movement movement) {
 void Chassis::run() {
   if (movementsTask == nullptr) {
     movementsTask = new pros::Task {[&] {
+      uint32_t last = pros::c::millis();
       while (true) {
         if (movementsEnabled) {
           if (movements.size() > 0) {
@@ -85,7 +87,7 @@ void Chassis::run() {
           }
         }
 
-        pros::delay(10);
+        pros::c::task_delay_until(&last, 10);
       }
     }};
   }
@@ -109,6 +111,7 @@ void Chassis::moveToPoint(Movement movement) {
 
   printf("Starting movement to %f, %f\n", movement.x, movement.y);
 
+  uint32_t last = pros::c::millis();
   while ((!lateralExit.getExit() || !close) && movementsEnabled) {
     const Pose pose = odometry->getPose(true, true);
     lastPose = pose;
@@ -172,7 +175,7 @@ void Chassis::moveToPoint(Movement movement) {
     leftMotors->move(leftPower);
     rightMotors->move(rightPower);
 
-    pros::delay(10);
+    pros::c::task_delay_until(&last, 10);
   }
 
   printf("Finished movement to %f, %f\n", movement.x, movement.y);

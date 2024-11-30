@@ -75,4 +75,9 @@ void autonomous() {
  */
 void opcontrol() {
   chassis.setMovementsEnabled(false);
+
+  uint32_t last = pros::c::millis();
+  while (true) {
+    pros::c::task_delay_until(&last, 10);
+  }
 }
