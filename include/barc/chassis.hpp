@@ -25,10 +25,10 @@ struct Movement {
 
 class Chassis {
   public:
-    Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
+    Chassis(pros::MotorGroup& leftMotors, pros::MotorGroup& rightMotors,
             float trackWidth, float wheelDiameter, float rpm,
-            Odometry* odometry, PID lateralPID, PID angularPID,
-            ExitCondition lateralExit, ExitCondition angularExit,
+            Odometry& odometry, PID& lateralPID, PID& angularPID,
+            ExitCondition& lateralExit, ExitCondition& angularExit,
             float slew);
 
     void setMovementsEnabled(bool enabled);
@@ -40,18 +40,18 @@ class Chassis {
     void move(int leftVoltage, int rightVoltage);
 
   private:
-    pros::MotorGroup* leftMotors;
-    pros::MotorGroup* rightMotors;
+    pros::MotorGroup& leftMotors;
+    pros::MotorGroup& rightMotors;
 
     float trackWidth;
     float wheelDiameter;
     float rpm;
 
-    Odometry* odometry;
-    PID lateralPID;
-    PID angularPID;
-    ExitCondition lateralExit;
-    ExitCondition angularExit;
+    Odometry& odometry;
+    PID& lateralPID;
+    PID& angularPID;
+    ExitCondition& lateralExit;
+    ExitCondition& angularExit;
 
     float slew;
 

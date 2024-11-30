@@ -10,10 +10,10 @@
 
 using namespace barc;
 
-Chassis::Chassis(pros::MotorGroup* leftMotors, pros::MotorGroup* rightMotors,
+Chassis::Chassis(pros::MotorGroup& leftMotors, pros::MotorGroup& rightMotors,
                  float trackWidth, float wheelDiameter, float rpm,
-                 Odometry* odometry, PID lateralPID, PID angularPID,
-                 ExitCondition lateralExit, ExitCondition angularExit, float slew)
+                 Odometry& odometry, PID& lateralPID, PID& angularPID,
+                 ExitCondition& lateralExit, ExitCondition& angularExit, float slew)
   : leftMotors(leftMotors), rightMotors(rightMotors),
     trackWidth(trackWidth), wheelDiameter(wheelDiameter), rpm(rpm),
     odometry{odometry}, lateralPID(lateralPID), angularPID(angularPID),
@@ -56,8 +56,8 @@ void Chassis::move(int voltage) {
 
 void Chassis::move(int leftVoltage, int rightVoltage) {
   movementsEnabled = false;
-  leftMotors->move(leftVoltage);
-  rightMotors->move(rightVoltage);
+  leftMotors.move(leftVoltage);
+  rightMotors.move(rightVoltage);
   printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
 }
 
@@ -100,7 +100,7 @@ void Chassis::moveToPoint(Movement movement) {
   angularPID.reset();
 
   // variables used for move to point loop
-  Pose lastPose = odometry->getPose(true);
+  Pose lastPose = odometry.getPose(true);
   bool close = false;
   float prevLateralOut = 0;
   float prevAngularOut = 0;
@@ -113,7 +113,7 @@ void Chassis::moveToPoint(Movement movement) {
 
   uint32_t last = pros::c::millis();
   while ((!lateralExit.getExit() || !close) && movementsEnabled) {
-    const Pose pose = odometry->getPose(true, true);
+    const Pose pose = odometry.getPose(true, true);
     lastPose = pose;
 
     // calculate distance to the target point
@@ -172,8 +172,8 @@ void Chassis::moveToPoint(Movement movement) {
       rightPower /= ratio;
     }
 
-    leftMotors->move(leftPower);
-    rightMotors->move(rightPower);
+    leftMotors.move(leftPower);
+    rightMotors.move(rightPower);
 
     pros::c::task_delay_until(&last, 10);
   }

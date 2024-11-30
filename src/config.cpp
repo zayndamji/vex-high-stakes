@@ -28,7 +28,7 @@ barc::TrackingWheel horizontalWheel { &horizontal, 2.75, HORIZONTAL_DISTANCE };
 
 pros::IMU imu { IMU_PORT };
 
-barc::Odometry twoWheelOdometry { &verticalWheel, &horizontalWheel, &imu };
+barc::Odometry twoWheelOdometry { verticalWheel, horizontalWheel, imu };
 
 barc::PID lateralPID { 9, 0, 40 };
 barc::PID angularPID { 3.9, 0, 30 };
@@ -42,9 +42,9 @@ barc::ExitCondition angularExit { 10, 200 };
 #define SLEW 20
 
 barc::Chassis chassis {
-  &leftMotors, &rightMotors,
+  leftMotors, rightMotors,
   TRACK_WIDTH, DRIVETRAIN_WHEEL_DIAMETER, DRIVE_RPM,
-  &twoWheelOdometry,
+  twoWheelOdometry,
   lateralPID, angularPID,
   lateralExit, angularExit,
   SLEW

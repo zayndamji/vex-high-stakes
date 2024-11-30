@@ -8,16 +8,16 @@ namespace barc {
 
 class Odometry {
   public:
-    Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu* imu);
+    Odometry(TrackingWheel& vertical, TrackingWheel& horizontal, pros::Imu& imu);
     Pose getPose(bool radians = false, bool standardPos = false);
     void setPose(Pose pose, bool radians);
     void update();
     void run();
 
   private:
-    TrackingWheel* vertical;
-    TrackingWheel* horizontal;
-    pros::Imu* imu;
+    TrackingWheel& vertical;
+    TrackingWheel& horizontal;
+    pros::Imu& imu;
 
     float prevVertical = 0;
     float prevHorizontal = 0;

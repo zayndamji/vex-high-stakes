@@ -5,7 +5,7 @@
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel* vertical, TrackingWheel* horizontal, pros::Imu* imu)
+Odometry::Odometry(TrackingWheel& vertical, TrackingWheel& horizontal, pros::Imu& imu)
   : vertical(vertical), horizontal(horizontal), imu(imu) {}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
@@ -24,9 +24,9 @@ void Odometry::setPose(Pose pose, bool radians) {
 
 void Odometry::update() {
   // get the current sensor values
-  float verticalRaw = vertical->getDistanceTraveled();;
-  float horizontalRaw = horizontal->getDistanceTraveled();
-  float imuRaw = degToRad(reduce_negative_180_to_180(imu->get_rotation()));
+  float verticalRaw = vertical.getDistanceTraveled();;
+  float horizontalRaw = horizontal.getDistanceTraveled();
+  float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
 
   if (imuRaw == infinity()) {
     // printf("IMU not calibrated.\n");
@@ -48,8 +48,8 @@ void Odometry::update() {
   float avgHeading = odomPose.theta + deltaImu / 2;
 
   // get offsets
-  float verticalOffset = vertical->getOffset();
-  float horizontalOffset = horizontal->getOffset();
+  float verticalOffset = vertical.getOffset();
+  float horizontalOffset = horizontal.getOffset();
 
   // calculate local x and y
   float localX = 0;
@@ -87,15 +87,15 @@ void Odometry::update() {
 void Odometry::run() {
   if (trackingTask == nullptr) {
     trackingTask = new pros::Task {[&] {
-      imu->set_heading(0);
-      vertical->reset();
-      horizontal->reset();
+      imu.set_heading(0);
+      vertical.reset();
+      horizontal.reset();
 
       pros::delay(20);
 
-      prevVertical = vertical->getDistanceTraveled();
-      prevHorizontal = horizontal->getDistanceTraveled();
-      prevImu = degToRad(reduce_negative_180_to_180(imu->get_heading()));
+      prevVertical = vertical.getDistanceTraveled();
+      prevHorizontal = horizontal.getDistanceTraveled();
+      prevImu = degToRad(reduce_negative_180_to_180(imu.get_heading()));
 
       pros::delay(20);
 
