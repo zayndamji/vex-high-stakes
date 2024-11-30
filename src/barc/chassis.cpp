@@ -102,7 +102,6 @@ void Chassis::moveToPoint(Movement movement) {
   bool close = false;
   float prevLateralOut = 0;
   float prevAngularOut = 0;
-  std::optional<bool> prevSide = std::nullopt;
 
   // calculate target pose in standard form
   Pose target { movement.x, movement.y };
@@ -123,15 +122,8 @@ void Chassis::moveToPoint(Movement movement) {
       movement.maxSpeed = fmax(fabs(prevLateralOut), 60);
     }
 
-    // motion chaining
-    const bool side =
-        (pose.y - target.y) * -sin(target.theta) <= (pose.x - target.x) * cos(target.theta) + movement.earlyExitRange;
-    if (prevSide == std::nullopt) prevSide = side;
-    const bool sameSide = side == prevSide;
-
     // exit if close
-    if (!sameSide && movement.minSpeed != 0) break;
-    prevSide = side;
+    if (pose.distance(target) < movement.earlyExitRange && movement.minSpeed != 0) break;
 
     // calculate error
     const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
