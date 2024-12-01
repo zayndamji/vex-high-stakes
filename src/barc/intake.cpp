@@ -15,11 +15,29 @@ void Intake::run() {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {
-          // TODO: move intake
+          move();
         }
 
         pros::c::task_delay_until(&last, 10);
       }
     }};
+  }
+}
+
+void Intake::setState(int state) {
+  this->state = state;
+}
+
+void Intake::move() {
+  switch (state) {
+    case 1:
+      motors.move(127);
+      break;
+    case -1:
+      motors.move(-127);
+      break;
+    default:
+      motors.move(0);
+      break;
   }
 }

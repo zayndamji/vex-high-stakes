@@ -9,6 +9,9 @@ class Intake {
   public:
     Intake(pros::MotorGroup& motors, pros::Optical& optical);
 
+    void setState(int state);
+    void move();
+
     void setTaskEnabled(bool taskEnabled);
     void run();
   
@@ -16,7 +19,9 @@ class Intake {
     pros::MotorGroup& motors;
     pros::Optical& optical;
 
-    bool taskEnabled;
+    int state = 0;
+
+    bool taskEnabled = false;
     pros::Task* intakeTask = nullptr;
 };
 
