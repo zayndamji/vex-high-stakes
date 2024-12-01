@@ -56,7 +56,7 @@ void Chassis::move(int leftVoltage, int rightVoltage) {
   movementsEnabled = false;
   leftMotors.move(leftVoltage);
   rightMotors.move(rightVoltage);
-  printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
+  // printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
 }
 
 void Chassis::runMovement(Movement movement) {
