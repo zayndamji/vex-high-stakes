@@ -1,5 +1,7 @@
 #include "main.h"
 
+#define COLOR RED
+
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M 2
 #define LEFT_MOTOR_PORT_B -3
@@ -57,4 +59,4 @@ Chassis chassis {
 pros::MotorGroup intakeMotors { { INTAKE_PORT }, pros::MotorGears::blue, pros::MotorUnits::degrees };
 pros::Optical intakeOptical { INTAKE_OPTICAL_PORT };
 pros::adi::Pneumatics intakePiston { INTAKE_PISTON_PORT, false };
-Intake intake { intakeMotors, intakeOptical, intakePiston };
+Intake intake { intakeMotors, intakeOptical, intakePiston, COLOR };

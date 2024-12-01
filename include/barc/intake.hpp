@@ -6,6 +6,12 @@
 
 namespace barc {
 
+enum AllianceColor {
+  NONE = 0,
+	RED,
+	BLUE
+};
+
 enum IntakeDirection {
   STOPPED = 0,
   FORWARDS,
@@ -14,13 +20,14 @@ enum IntakeDirection {
 
 class Intake {
   public:
-    Intake(pros::MotorGroup& motors, pros::Optical& optical, pros::adi::Pneumatics& piston);
+    Intake(pros::MotorGroup& motors, pros::Optical& optical, pros::adi::Pneumatics& piston, AllianceColor color);
 
     void setDirection(IntakeDirection direction);
     void move();
 
     void setColorSortEnabled(bool colorSortEnabled);
     void colorSort();
+    AllianceColor get_current_color();
 
     void setTaskEnabled(bool taskEnabled);
     void run();
@@ -29,6 +36,7 @@ class Intake {
     pros::MotorGroup& motors;
     pros::Optical& optical;
     pros::adi::Pneumatics& piston;
+    AllianceColor color;
 
     IntakeDirection direction = STOPPED;
 
