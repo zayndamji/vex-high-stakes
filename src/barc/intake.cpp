@@ -28,19 +28,19 @@ void Intake::run() {
   }
 }
 
-void Intake::setState(int state) {
-  this->state = state;
+void Intake::setDirection(IntakeDirection direction) {
+  this->direction = direction;
 }
 
 void Intake::move() {
-  switch (state) {
-    case 1:
+  switch (direction) {
+    case FORWARDS:
       motors.move(127);
       break;
-    case -1:
+    case REVERSE:
       motors.move(-127);
       break;
-    default:
+    case STOPPED:
       motors.move(0);
       break;
   }
@@ -51,14 +51,14 @@ void Intake::setColorSortEnabled(bool colorSortEnabled) {
 }
 
 void Intake::colorSort() {
-  switch (state) {
-    case 1:
+  switch (direction) {
+    case FORWARDS:
       motors.move(127);
       break;
-    case -1:
+    case REVERSE:
       motors.move(-127);
       break;
-    default:
+    case STOPPED:
       motors.move(0);
       break;
   }
