@@ -76,8 +76,20 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   intake.setTaskEnabled(false);
 
+  pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
   uint32_t last = pros::c::millis();
   while (true) {
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+			intake.setState(1);
+		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+			intake.setState(-1);
+		} else {
+			intake.setState(0);
+		}
+    
+    intake.move();
+
     pros::c::task_delay_until(&last, 10);
   }
 }
