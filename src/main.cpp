@@ -15,6 +15,7 @@ void initialize() {
 
   twoWheelOdometry.run();
   chassis.run();
+  intake.run();
 }
 
 /**
@@ -48,6 +49,7 @@ void competition_initialize() {}
  */
 void autonomous() {
   chassis.setMovementsEnabled(true);
+  intake.setTaskEnabled(true);
 
   twoWheelOdometry.setPose({ -48, 48, 90 }, false);
   
@@ -72,6 +74,7 @@ void autonomous() {
  */
 void opcontrol() {
   chassis.setMovementsEnabled(false);
+  intake.setTaskEnabled(false);
 
   uint32_t last = pros::c::millis();
   while (true) {

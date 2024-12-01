@@ -49,3 +49,10 @@ Chassis chassis {
   lateralExit, angularExit,
   SLEW
 };
+
+#define INTAKE_PORT 15
+#define INTAKE_OPTICAL_PORT 14
+
+pros::MotorGroup intakeMotors { { INTAKE_PORT }, pros::MotorGears::blue, pros::MotorUnits::degrees };
+pros::Optical intakeOptical { INTAKE_OPTICAL_PORT };
+Intake intake { intakeMotors, intakeOptical };
