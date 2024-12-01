@@ -12,6 +12,9 @@ class Intake {
     void setState(int state);
     void move();
 
+    void setColorSortEnabled(bool colorSortEnabled);
+    void colorSort();
+
     void setTaskEnabled(bool taskEnabled);
     void run();
   
@@ -20,6 +23,8 @@ class Intake {
     pros::Optical& optical;
 
     int state = 0;
+
+    bool colorSortEnabled = false;
 
     bool taskEnabled = false;
     pros::Task* intakeTask = nullptr;

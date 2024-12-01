@@ -50,6 +50,7 @@ void competition_initialize() {}
 void autonomous() {
   chassis.setMovementsEnabled(true);
   intake.setTaskEnabled(true);
+  intake.setColorSortEnabled(true);
 
   twoWheelOdometry.setPose({ -48, 48, 90 }, false);
   
@@ -75,6 +76,7 @@ void autonomous() {
 void opcontrol() {
   chassis.setMovementsEnabled(false);
   intake.setTaskEnabled(false);
+  intake.setColorSortEnabled(false);
 
   pros::Controller controller(pros::E_CONTROLLER_MASTER);
 

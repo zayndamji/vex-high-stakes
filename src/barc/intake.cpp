@@ -15,7 +15,11 @@ void Intake::run() {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {
-          move();
+          if (colorSortEnabled) {
+            colorSort();
+          } else {
+            move();
+          }
         }
 
         pros::c::task_delay_until(&last, 10);
@@ -29,6 +33,24 @@ void Intake::setState(int state) {
 }
 
 void Intake::move() {
+  switch (state) {
+    case 1:
+      motors.move(127);
+      break;
+    case -1:
+      motors.move(-127);
+      break;
+    default:
+      motors.move(0);
+      break;
+  }
+}
+
+void Intake::setColorSortEnabled(bool colorSortEnabled) {
+  this->colorSortEnabled = colorSortEnabled;
+}
+
+void Intake::colorSort() {
   switch (state) {
     case 1:
       motors.move(127);
