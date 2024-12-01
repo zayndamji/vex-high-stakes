@@ -4,44 +4,44 @@
 #define LEFT_MOTOR_PORT_M 2
 #define LEFT_MOTOR_PORT_B -3
 
-pros::MotorGroup leftMotors { LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B };
+pros::MotorGroup leftMotors {{ LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B }, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 #define RIGHT_MOTOR_PORT_F 13
 #define RIGHT_MOTOR_PORT_M -12
 #define RIGHT_MOTOR_PORT_B 11
 
-pros::MotorGroup rightMotors { RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B };
+pros::MotorGroup rightMotors {{ RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B }, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 #define VERTICAL_PORT 17
 #define VERTICAL_DISTANCE -1.3125
 
 pros::Rotation vertical { VERTICAL_PORT };
-barc::TrackingWheel verticalWheel { &vertical, 2.75, VERTICAL_DISTANCE };
+TrackingWheel verticalWheel { &vertical, 2.75, VERTICAL_DISTANCE };
 
 #define HORIZONTAL_PORT 19
 #define HORIZONTAL_DISTANCE -2.375
 
 pros::Rotation horizontal { HORIZONTAL_PORT };
-barc::TrackingWheel horizontalWheel { &horizontal, 2.75, HORIZONTAL_DISTANCE };
+TrackingWheel horizontalWheel { &horizontal, 2.75, HORIZONTAL_DISTANCE };
 
 #define IMU_PORT 4
 
 pros::IMU imu { IMU_PORT };
 
-barc::Odometry twoWheelOdometry { verticalWheel, horizontalWheel, imu };
+Odometry twoWheelOdometry { verticalWheel, horizontalWheel, imu };
 
-barc::PID lateralPID { 9, 0, 40 };
-barc::PID angularPID { 3.9, 0, 30 };
+PID lateralPID { 9, 0, 40 };
+PID angularPID { 3.9, 0, 30 };
 
-barc::ExitCondition lateralExit { 6, 500 };
-barc::ExitCondition angularExit { 10, 200 };
+ExitCondition lateralExit { 6, 500 };
+ExitCondition angularExit { 10, 200 };
 
 #define TRACK_WIDTH 13.0625
 #define DRIVETRAIN_WHEEL_DIAMETER 2.75
 #define DRIVE_RPM 450
 #define SLEW 20
 
-barc::Chassis chassis {
+Chassis chassis {
   leftMotors, rightMotors,
   TRACK_WIDTH, DRIVETRAIN_WHEEL_DIAMETER, DRIVE_RPM,
   twoWheelOdometry,
