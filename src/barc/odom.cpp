@@ -87,17 +87,11 @@ void Odometry::update() {
 void Odometry::run() {
   if (trackingTask == nullptr) {
     trackingTask = new pros::Task {[&] {
-      imu.set_heading(0);
-      vertical.reset();
-      horizontal.reset();
-
-      pros::delay(20);
-
       prevVertical = vertical.getDistanceTraveled();
       prevHorizontal = horizontal.getDistanceTraveled();
       prevImu = degToRad(reduce_negative_180_to_180(imu.get_heading()));
 
-      pros::delay(20);
+      pros::delay(10);
 
       uint32_t last = pros::c::millis();
       while (true) {
