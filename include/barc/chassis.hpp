@@ -41,6 +41,8 @@ class Chassis {
 
     void run();
 
+    void arcade(int throttle, int turn);
+
   private:
     pros::MotorGroup& leftMotors;
     pros::MotorGroup& rightMotors;

@@ -90,6 +90,11 @@ void opcontrol() {
     
     intake.move();
 
+    int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+		int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
+
+		chassis.arcade(leftY, leftX);
+
     pros::c::task_delay_until(&last, 10);
   }
 }

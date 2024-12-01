@@ -182,3 +182,7 @@ void Chassis::moveToPoint(Movement movement) {
 void Chassis::turnToPoint(Movement movement) {
   
 }
+
+void Chassis::arcade(int throttle, int turn) {
+  move(throttle + turn, throttle - turn);
+}
