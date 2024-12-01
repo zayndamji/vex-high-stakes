@@ -2,8 +2,8 @@
 
 using namespace barc;
 
-Intake::Intake(pros::MotorGroup& motors, pros::Optical& optical)
-  : motors(motors), optical(optical) {}
+Intake::Intake(pros::MotorGroup& motors, pros::Optical& optical, pros::adi::Pneumatics& piston)
+  : motors(motors), optical(optical), piston(piston) {}
 
 void Intake::setTaskEnabled(bool taskEnabled) {
   this->taskEnabled = taskEnabled;
