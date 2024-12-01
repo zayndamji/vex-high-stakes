@@ -17,9 +17,7 @@ Chassis::Chassis(pros::MotorGroup& leftMotors, pros::MotorGroup& rightMotors,
   : leftMotors(leftMotors), rightMotors(rightMotors),
     trackWidth(trackWidth), wheelDiameter(wheelDiameter), rpm(rpm),
     odometry{odometry}, lateralPID(lateralPID), angularPID(angularPID),
-    lateralExit(lateralExit), angularExit(angularExit), slew(slew) {
-  this->run();
-};
+    lateralExit(lateralExit), angularExit(angularExit), slew(slew) {};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;

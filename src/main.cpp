@@ -17,6 +17,7 @@ void initialize() {
   printf("Inertial calibrated.\n");
 
   twoWheelOdometry.run();
+  chassis.run();
 }
 
 /**

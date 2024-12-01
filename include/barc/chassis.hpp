@@ -39,6 +39,8 @@ class Chassis {
     void move(int voltage);
     void move(int leftVoltage, int rightVoltage);
 
+    void run();
+
   private:
     pros::MotorGroup& leftMotors;
     pros::MotorGroup& rightMotors;
@@ -61,7 +63,6 @@ class Chassis {
     int movementNumber = 0;
 
     void runMovement(Movement movement);
-    void run();
 
     void moveToPoint(Movement movement);
     void turnToPoint(Movement movement);
