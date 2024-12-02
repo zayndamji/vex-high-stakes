@@ -271,15 +271,20 @@ void Chassis::turnToPoint(Movement movement) {
 }
 
 void Chassis::turnToHeading(Movement movement) {
+  // variables used for loop
   float targetTheta;
   float deltaTheta;
-  float motorPower;
-  float prevMotorPower = 0;
+
   float startTheta = odometry.getPose().theta;
-  bool settling = false;
   std::optional<float> prevRawDeltaTheta = std::nullopt;
   std::optional<float> prevDeltaTheta = std::nullopt;
-  std::uint8_t compState = pros::competition::get_status();
+
+  float motorPower;
+  float prevMotorPower = 0;
+
+  bool settling = false;
+
+  // reset PID & exit
   angularExit.reset();
   angularPID.reset();
 
