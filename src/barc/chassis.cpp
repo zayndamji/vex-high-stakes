@@ -212,7 +212,7 @@ void Chassis::turnToPoint(Movement movement) {
   angularExit.reset();
   angularPID.reset();
 
-  // main loop
+  uint32_t last = pros::c::millis();
   while (!angularExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
@@ -266,7 +266,7 @@ void Chassis::turnToPoint(Movement movement) {
     leftMotors.move(motorPower);
     rightMotors.move(-motorPower);
 
-    pros::delay(10);
+    pros::c::task_delay_until(&last, 10);
   }
 }
 
@@ -283,7 +283,7 @@ void Chassis::turnToHeading(Movement movement) {
   angularExit.reset();
   angularPID.reset();
 
-  // main loop
+  uint32_t last = pros::c::millis();
   while (!angularExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
@@ -332,7 +332,7 @@ void Chassis::turnToHeading(Movement movement) {
     leftMotors.move(motorPower);
     rightMotors.move(-motorPower);
 
-    pros::delay(10);
+    pros::c::task_delay_until(&last, 10);
   }
 }
 
