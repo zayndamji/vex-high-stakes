@@ -143,10 +143,8 @@ void Chassis::moveToPoint(Movement movement) {
     angularOut = std::clamp(angularOut, -movement.maxSpeed, movement.maxSpeed);
     angularOut = slewValue(angularOut, prevAngularOut, slew);
 
-    // apply restrictions on lateral speed
+    // apply restrictions on lateral speed - slew only enabled for lateral output when not close to endpoint
     lateralOut = std::clamp(lateralOut, -movement.maxSpeed, movement.maxSpeed);
-    // constrain lateral output by max accel
-    // but not for decelerating, since that would interfere with settling
     if (!close) lateralOut = slewValue(lateralOut, prevLateralOut, slew);
 
     // prevent moving in the wrong direction
