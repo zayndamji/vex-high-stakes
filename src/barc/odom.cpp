@@ -5,26 +5,32 @@
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel& vertical, TrackingWheel& horizontal, pros::Imu& imu)
-  : vertical(vertical), horizontal(horizontal), imu(imu) {}
+Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal,
+                   pros::Imu &imu)
+    : vertical(vertical), horizontal(horizontal), imu(imu) {}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
   Pose pose = odomPose;
 
-  if (standardPos) pose.theta = M_PI_2 - pose.theta;
-  if (!radians) pose.theta = radToDeg(pose.theta);
+  if (standardPos)
+    pose.theta = M_PI_2 - pose.theta;
+  if (!radians)
+    pose.theta = radToDeg(pose.theta);
 
   return pose;
 }
 
 void Odometry::setPose(Pose pose, bool radians) {
-  if (radians) odomPose = pose;
-  else odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
+  if (radians)
+    odomPose = pose;
+  else
+    odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
 }
 
 void Odometry::update() {
   // get the current sensor values
-  float verticalRaw = vertical.getDistanceTraveled();;
+  float verticalRaw = vertical.getDistanceTraveled();
+  ;
   float horizontalRaw = horizontal.getDistanceTraveled();
   float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
 
@@ -59,8 +65,10 @@ void Odometry::update() {
     localX = deltaHorizontal;
     localY = deltaVertical;
   } else {
-    localX = 2 * sin(deltaImu / 2) * (deltaHorizontal / deltaImu + horizontalOffset);
-    localY = 2 * sin(deltaImu / 2) * (deltaVertical / deltaImu + verticalOffset);
+    localX =
+        2 * sin(deltaImu / 2) * (deltaHorizontal / deltaImu + horizontalOffset);
+    localY =
+        2 * sin(deltaImu / 2) * (deltaVertical / deltaImu + verticalOffset);
   }
 
   // save previous pose
@@ -73,20 +81,16 @@ void Odometry::update() {
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
 
-  // printf(
-  //   "%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n", 
-  //   verticalRaw, horizontalRaw, imuRaw,
-  //   deltaVertical, deltaHorizontal, deltaImu,
-  //   prevVertical, prevHorizontal, prevImu,
-  //   heading, avgHeading,
-  //   localX, localY,
-  //   odomPose.x, odomPose.y, odomPose.theta
-  // );
+  // printf("%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | "
+  //        "%.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n",
+  //        verticalRaw, horizontalRaw, imuRaw, deltaVertical, deltaHorizontal,
+  //        deltaImu, prevVertical, prevHorizontal, prevImu, heading,
+  //        avgHeading, localX, localY, odomPose.x, odomPose.y, odomPose.theta);
 }
 
 void Odometry::run() {
   if (trackingTask == nullptr) {
-    trackingTask = new pros::Task {[&] {
+    trackingTask = new pros::Task{[&] {
       prevVertical = vertical.getDistanceTraveled();
       prevHorizontal = horizontal.getDistanceTraveled();
       prevImu = degToRad(reduce_negative_180_to_180(imu.get_heading()));

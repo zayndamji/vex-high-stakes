@@ -2,10 +2,7 @@
 
 using namespace barc;
 
-PID::PID(float kP, float kI, float kD)
-  : kP(kP),
-    kI(kI),
-    kD(kD) {}
+PID::PID(float kP, float kI, float kD) : kP(kP), kI(kI), kD(kD) {}
 
 float PID::update(const float error) {
   // calculate integral
