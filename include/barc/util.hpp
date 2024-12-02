@@ -11,4 +11,5 @@ namespace barc {
   float angleError(float target, float position, bool radians = true);
   float slewValue(float target, float current, float maxChange);
   float reduce_negative_180_to_180(float angle);
+  template <typename T> constexpr T sgn(T value) { return value < 0 ? -1 : 1; };
 };
