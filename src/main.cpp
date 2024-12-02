@@ -52,10 +52,20 @@ void autonomous() {
   intake.setTaskEnabled(true);
   intake.setColorSortEnabled(true);
 
-  twoWheelOdometry.setPose({ -48, 48, 90 }, false);
-  
-  chassis.queue({ .type = MOVE_TO_POINT, .x = 0, .y = 48, .maxSpeed = 80, .minSpeed = 80, .earlyExitRange = 4 });
-  chassis.queue({ .type = MOVE_TO_POINT, .x = 36, .y = 24, .maxSpeed = 80, .minSpeed = 0, .earlyExitRange = 0 });
+  twoWheelOdometry.setPose({-48, 48, 90}, false);
+
+  chassis.queue({.type = MOVE_TO_POINT,
+                 .x = 0,
+                 .y = 48,
+                 .maxSpeed = 80,
+                 .minSpeed = 80,
+                 .earlyExitRange = 4});
+  chassis.queue({.type = MOVE_TO_POINT,
+                 .x = 36,
+                 .y = 24,
+                 .maxSpeed = 80,
+                 .minSpeed = 0,
+                 .earlyExitRange = 0});
   chassis.waitUntilDone(2);
   chassis.stop();
 }
@@ -83,19 +93,19 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-			intake.setDirection(FORWARDS);
-		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-			intake.setDirection(REVERSE);
-		} else {
-			intake.setDirection(STOPPED);
-		}
-    
+      intake.setDirection(FORWARDS);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      intake.setDirection(REVERSE);
+    } else {
+      intake.setDirection(STOPPED);
+    }
+
     intake.move();
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-		int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
+    int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
-		chassis.arcade(leftY, leftX);
+    chassis.arcade(leftY, leftX);
 
     pros::c::task_delay_until(&last, 10);
   }
