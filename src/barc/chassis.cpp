@@ -65,6 +65,9 @@ void Chassis::runMovement(Movement movement) {
   case TURN_TO_POINT:
     turnToPoint(movement);
     break;
+  case TURN_TO_HEADING:
+    turnToHeading(movement);
+    break;
   }
 }
 
@@ -219,6 +222,72 @@ void Chassis::turnToPoint(Movement movement) {
     deltaX = movement.x - pose.x;
     deltaY = movement.y - pose.y;
     targetTheta = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
+
+    // check if settling
+    const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
+    if (prevRawDeltaTheta == std::nullopt)
+      prevRawDeltaTheta = rawDeltaTheta;
+    if (sgn(rawDeltaTheta) != sgn(prevRawDeltaTheta))
+      settling = true;
+    prevRawDeltaTheta = rawDeltaTheta;
+
+    // calculate deltaTheta
+    if (settling)
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    else
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    if (prevDeltaTheta == std::nullopt)
+      prevDeltaTheta = deltaTheta;
+
+    // motion chaining
+    if (movement.minSpeed != 0 && fabs(deltaTheta) < movement.earlyExitRange)
+      break;
+    if (movement.minSpeed != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
+      break;
+
+    // calculate the speed
+    motorPower = angularPID.update(deltaTheta);
+    angularExit.update(deltaTheta);
+
+    // cap the speed
+    if (motorPower > movement.maxSpeed)
+      motorPower = movement.maxSpeed;
+    else if (motorPower < -movement.maxSpeed)
+      motorPower = -movement.maxSpeed;
+    if (fabs(deltaTheta) > 20)
+      motorPower = slewValue(motorPower, prevMotorPower, slew);
+    if (motorPower < 0 && motorPower > -movement.minSpeed)
+      motorPower = -movement.minSpeed;
+    else if (motorPower > 0 && motorPower < movement.minSpeed)
+      motorPower = movement.minSpeed;
+    prevMotorPower = motorPower;
+
+    // move the drivetrain
+    leftMotors.move(motorPower);
+    rightMotors.move(-motorPower);
+
+    pros::delay(10);
+  }
+}
+
+void Chassis::turnToHeading(Movement movement) {
+  float targetTheta;
+  float deltaTheta;
+  float motorPower;
+  float prevMotorPower = 0;
+  float startTheta = odometry.getPose().theta;
+  bool settling = false;
+  std::optional<float> prevRawDeltaTheta = std::nullopt;
+  std::optional<float> prevDeltaTheta = std::nullopt;
+  std::uint8_t compState = pros::competition::get_status();
+  angularExit.reset();
+  angularPID.reset();
+
+  // main loop
+  while (!angularExit.getExit() && movementsEnabled) {
+    // update variables
+    Pose pose = odometry.getPose();
+    targetTheta = movement.theta;
 
     // check if settling
     const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);

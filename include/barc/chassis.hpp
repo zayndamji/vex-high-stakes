@@ -8,12 +8,13 @@
 
 namespace barc {
 
-enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT };
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING };
 
 struct Movement {
   MovementType type;
   float x = 0;
   float y = 0;
+  float theta = 0;
   bool forwards = true;
   float maxSpeed = 127;
   float minSpeed = 0;
@@ -64,6 +65,7 @@ private:
 
   void moveToPoint(Movement movement);
   void turnToPoint(Movement movement);
+  void turnToHeading(Movement movement);
 };
 
 } // namespace barc
