@@ -6,44 +6,37 @@
 
 namespace barc {
 
-enum AllianceColor {
-  NONE = 0,
-	RED,
-	BLUE
-};
+enum AllianceColor { NONE = 0, RED, BLUE };
 
-enum IntakeDirection {
-  STOPPED = 0,
-  FORWARDS,
-  REVERSE
-};
+enum IntakeDirection { STOPPED = 0, FORWARDS, REVERSE };
 
 class Intake {
-  public:
-    Intake(pros::MotorGroup& motors, pros::Optical& optical, pros::adi::Pneumatics& piston, AllianceColor color);
+public:
+  Intake(pros::MotorGroup &motors, pros::Optical &optical,
+         pros::adi::Pneumatics &piston, AllianceColor color);
 
-    void setDirection(IntakeDirection direction);
-    void move();
+  void setDirection(IntakeDirection direction);
+  void move();
 
-    void setColorSortEnabled(bool colorSortEnabled);
-    void colorSort();
-    AllianceColor get_current_color();
+  void setColorSortEnabled(bool colorSortEnabled);
+  void colorSort();
+  AllianceColor get_current_color();
 
-    void setTaskEnabled(bool taskEnabled);
-    void run();
-  
-  private:
-    pros::MotorGroup& motors;
-    pros::Optical& optical;
-    pros::adi::Pneumatics& piston;
-    AllianceColor color;
+  void setTaskEnabled(bool taskEnabled);
+  void run();
 
-    IntakeDirection direction = STOPPED;
+private:
+  pros::MotorGroup &motors;
+  pros::Optical &optical;
+  pros::adi::Pneumatics &piston;
+  AllianceColor color;
 
-    bool colorSortEnabled = false;
+  IntakeDirection direction = STOPPED;
 
-    bool taskEnabled = false;
-    pros::Task* intakeTask = nullptr;
+  bool colorSortEnabled = false;
+
+  bool taskEnabled = false;
+  pros::Task *intakeTask = nullptr;
 };
 
-}
+} // namespace barc

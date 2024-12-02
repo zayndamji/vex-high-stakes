@@ -4,12 +4,12 @@
 #include <vector>
 
 namespace barc {
-  constexpr float degToRad(float deg) { return deg * M_PI / 180; }
-  constexpr float radToDeg(float rad) { return rad * 180 / M_PI; }
+constexpr float degToRad(float deg) { return deg * M_PI / 180; }
+constexpr float radToDeg(float rad) { return rad * 180 / M_PI; }
 
-  float sanitizeAngle(float angle, bool radians);
-  float angleError(float target, float position, bool radians = true);
-  float slewValue(float target, float current, float maxChange);
-  float reduce_negative_180_to_180(float angle);
-  template <typename T> constexpr T sgn(T value) { return value < 0 ? -1 : 1; };
-};
+float sanitizeAngle(float angle, bool radians);
+float angleError(float target, float position, bool radians = true);
+float slewValue(float target, float current, float maxChange);
+float reduce_negative_180_to_180(float angle);
+template <typename T> constexpr T sgn(T value) { return value < 0 ? -1 : 1; };
+}; // namespace barc

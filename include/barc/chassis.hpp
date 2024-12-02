@@ -8,10 +8,7 @@
 
 namespace barc {
 
-enum MovementType {
-  MOVE_TO_POINT = 0,
-  TURN_TO_POINT
-};
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT };
 
 struct Movement {
   MovementType type;
@@ -24,50 +21,49 @@ struct Movement {
 };
 
 class Chassis {
-  public:
-    Chassis(pros::MotorGroup& leftMotors, pros::MotorGroup& rightMotors,
-            float trackWidth, float wheelDiameter, float rpm,
-            Odometry& odometry, PID& lateralPID, PID& angularPID,
-            ExitCondition& lateralExit, ExitCondition& angularExit,
-            float slew);
+public:
+  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors,
+          float trackWidth, float wheelDiameter, float rpm, Odometry &odometry,
+          PID &lateralPID, PID &angularPID, ExitCondition &lateralExit,
+          ExitCondition &angularExit, float slew);
 
-    void setMovementsEnabled(bool enabled);
-    void queue(Movement movement);
-    void waitUntilDone(int numOfMovements = 1);
+  void setMovementsEnabled(bool enabled);
+  void queue(Movement movement);
+  void waitUntilDone(int numOfMovements = 1);
 
-    void stop();
-    void move(int voltage);
-    void move(int leftVoltage, int rightVoltage);
+  void stop();
+  void move(int voltage);
+  void move(int leftVoltage, int rightVoltage);
 
-    void run();
+  void run();
 
-    void arcade(int throttle, int turn);
+  void arcade(int throttle, int turn);
 
-  private:
-    pros::MotorGroup& leftMotors;
-    pros::MotorGroup& rightMotors;
+private:
+  pros::MotorGroup &leftMotors;
+  pros::MotorGroup &rightMotors;
 
-    float trackWidth;
-    float wheelDiameter;
-    float rpm;
+  float trackWidth;
+  float wheelDiameter;
+  float rpm;
 
-    Odometry& odometry;
-    PID& lateralPID;
-    PID& angularPID;
-    ExitCondition& lateralExit;
-    ExitCondition& angularExit;
+  Odometry &odometry;
+  PID &lateralPID;
+  PID &angularPID;
+  ExitCondition &lateralExit;
+  ExitCondition &angularExit;
 
-    float slew;
+  float slew;
 
-    bool movementsEnabled = true;
-    std::queue<Movement> movements;
-    pros::Task* movementsTask = nullptr;
-    int movementNumber = 0;
+  bool movementsEnabled = true;
+  std::queue<Movement> movements;
+  pros::Task *movementsTask = nullptr;
+  int movementNumber = 0;
 
-    void runMovement(Movement movement);
+  void runMovement(Movement movement);
 
-    void moveToPoint(Movement movement);
-    void turnToPoint(Movement movement);
+  void moveToPoint(Movement movement);
+  void turnToPoint(Movement movement);
 };
 
-}
+} // namespace barc
