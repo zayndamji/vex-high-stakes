@@ -56,7 +56,7 @@ Chassis chassis{
 
 #define INTAKE_PORT 15
 #define INTAKE_OPTICAL_PORT 14
-#define INTAKE_PISTON_PORT 'A'
+#define INTAKE_PISTON_PORT 'C'
 
 pros::MotorGroup intakeMotors{
     {INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
