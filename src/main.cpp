@@ -102,6 +102,37 @@ void opcontrol() {
 
     intake.move();
 
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+      arm.setEnabled(true);
+      arm.setState(arm.nextState());
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+      arm.setEnabled(true);
+      arm.setState(arm.prevState());
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+      arm.setEnabled(true);
+      arm.setState(SCORING_NEUTRAL);
+    }
+
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      arm.setEnabled(false);
+      arm.move(127);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      arm.setEnabled(false);
+      arm.move(-127);
+    } else {
+      if (!arm.isEnabled()) {
+        arm.move(0);
+      }
+    }
+
+    if (arm.isEnabled()) {
+      arm.moveArm();
+    }
+
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
