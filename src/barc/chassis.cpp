@@ -106,6 +106,9 @@ void Chassis::run() {
           if (movements.size() > 0) {
             printf("Starting to run movement type %d\n", movements.front().type);
             runMovement(movements.front());
+
+            distanceTraveled = 0;
+
             movements.pop();
             movementNumber += 1;
           }
