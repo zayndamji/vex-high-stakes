@@ -1,17 +1,48 @@
 #pragma once
 
+#include "barc/intake.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/rotation.hpp"
 
 namespace barc {
 
+enum ArmState {
+  IDLE_DOWN = 0,
+  LOADING,
+  SCORING_NEUTRAL,
+  SCORING_ALLIANCE,
+  IDLE_UP
+};
+
 class Arm {
 public:
-  Arm(pros::MotorGroup &motors, pros::Rotation &rotation);
+  Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake);
+
+  void setState(ArmState state);
+  ArmState getState();
+
+  ArmState nextState();
+  ArmState prevState();
+
+  void moveArm();
+
+  void setEnabled(bool enabled);
+  bool isEnabled();
+
+  void setTaskEnabled(bool taskEnabled);
+  void run();
 
 private:
   pros::MotorGroup &motors;
   pros::Rotation &rotation;
+  barc::Intake &intake;
+
+  ArmState state;
+
+  bool enabled;
+
+  bool taskEnabled = false;
+  pros::Task *armTask = nullptr;
 };
 
 } // namespace barc
