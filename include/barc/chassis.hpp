@@ -30,6 +30,7 @@ public:
 
   void setMovementsEnabled(bool enabled);
   void queue(MovementType type, Movement movement);
+  void queue(Movement movement);
   void waitUntilDone(int numOfMovements = 1);
 
   void stop();

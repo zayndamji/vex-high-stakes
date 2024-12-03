@@ -26,8 +26,12 @@ void Chassis::setMovementsEnabled(bool enabled) {
 }
 
 void Chassis::queue(MovementType type, Movement movement) {
-  movementsEnabled = true;
   movement.type = type;
+  queue(movement);
+}
+
+void Chassis::queue(Movement movement) {
+  movementsEnabled = true;
   movements.push(movement);
   printf("Queued movement type %d\n", movement.type);
 }
