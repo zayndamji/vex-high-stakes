@@ -55,15 +55,12 @@ Chassis &Chassis::queue(Movement movement) {
   return *this;
 }
 
-void Chassis::waitUntilDone(int numOfMovements) {
-  // if queue is empty, movements have been completed
-  if (movements.size() == 0)
-    return;
-
-  // wait until movement number increments
+void Chassis::waitUntilDone() {
   int currentMovementNumber = movementNumber;
+  int queueSize = movements.size();
+
   uint32_t last = pros::c::millis();
-  while (movementNumber < currentMovementNumber + numOfMovements) {
+  while (movementNumber < currentMovementNumber + queueSize) {
     pros::c::task_delay_until(&last, 10);
   }
 

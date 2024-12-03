@@ -30,7 +30,7 @@ public:
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
   Chassis &queue(Movement movement);
-  void waitUntilDone(int numOfMovements = 1);
+  void waitUntilDone();
 
   Chassis &moveToPoint(float x, float y, Movement movement);
   Chassis &turnToPoint(float x, float y, Movement movement);
