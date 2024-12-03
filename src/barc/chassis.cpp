@@ -23,6 +23,26 @@ void Chassis::setMovementsEnabled(bool enabled) {
   printf("Set movements enabled to %d\n", enabled);
 }
 
+Chassis &Chassis::moveToPoint(float x, float y, Movement movement) {
+  movement.type = MOVE_TO_POINT;
+  movement.x = x;
+  movement.y = y;
+  return queue(movement);
+}
+
+Chassis &Chassis::turnToPoint(float x, float y, Movement movement) {
+  movement.type = TURN_TO_POINT;
+  movement.x = x;
+  movement.y = y;
+  return queue(movement);
+}
+
+Chassis &Chassis::turnToHeading(float theta, Movement movement) {
+  movement.type = TURN_TO_HEADING;
+  movement.theta = theta;
+  return queue(movement);
+}
+
 Chassis &Chassis::queue(MovementType type, Movement movement) {
   movement.type = type;
   return queue(movement);
@@ -86,13 +106,13 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
 void Chassis::runMovement(Movement movement) {
   switch (movement.type) {
   case MOVE_TO_POINT:
-    moveToPoint(movement);
+    moveToPointInternal(movement);
     break;
   case TURN_TO_POINT:
-    turnToPoint(movement);
+    turnToPointInternal(movement);
     break;
   case TURN_TO_HEADING:
-    turnToHeading(movement);
+    turnToHeadingInternal(movement);
     break;
   }
 }
@@ -120,7 +140,7 @@ void Chassis::run() {
   }
 }
 
-void Chassis::moveToPoint(Movement movement) {
+void Chassis::moveToPointInternal(Movement movement) {
   // reset PIDs and exit conditions
   lateralPID.reset();
   lateralExit.reset();
@@ -219,7 +239,7 @@ void Chassis::moveToPoint(Movement movement) {
   printf("Finished movement to %f, %f\n", movement.x, movement.y);
 }
 
-void Chassis::turnToPoint(Movement movement) {
+void Chassis::turnToPointInternal(Movement movement) {
   // variables used for loop
   float targetTheta;
   float deltaX, deltaY, deltaTheta;
@@ -298,7 +318,7 @@ void Chassis::turnToPoint(Movement movement) {
   }
 }
 
-void Chassis::turnToHeading(Movement movement) {
+void Chassis::turnToHeadingInternal(Movement movement) {
   // variables used for loop
   float targetTheta;
   float deltaTheta;

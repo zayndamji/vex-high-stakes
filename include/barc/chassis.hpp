@@ -32,6 +32,10 @@ public:
   Chassis &queue(Movement movement);
   void waitUntilDone(int numOfMovements = 1);
 
+  Chassis &moveToPoint(float x, float y, Movement movement);
+  Chassis &turnToPoint(float x, float y, Movement movement);
+  Chassis &turnToHeading(float theta, Movement movement);
+
   float getDistanceTraveled();
   void waitUntilDistance(float distance);
 
@@ -67,9 +71,9 @@ private:
 
   void runMovement(Movement movement);
 
-  void moveToPoint(Movement movement);
-  void turnToPoint(Movement movement);
-  void turnToHeading(Movement movement);
+  void moveToPointInternal(Movement movement);
+  void turnToPointInternal(Movement movement);
+  void turnToHeadingInternal(Movement movement);
 
   float distanceTraveled = 0;
 };
