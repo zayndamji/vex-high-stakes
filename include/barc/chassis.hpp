@@ -32,6 +32,9 @@ public:
   Chassis &queue(Movement movement);
   void waitUntilDone(int numOfMovements = 1);
 
+  float getDistanceTraveled();
+  void waitUntilDistance(float distance);
+
   void stop();
   void move(int voltage);
   void move(int leftVoltage, int rightVoltage);
@@ -67,6 +70,8 @@ private:
   void moveToPoint(Movement movement);
   void turnToPoint(Movement movement);
   void turnToHeading(Movement movement);
+
+  float distanceTraveled = 0;
 };
 
 } // namespace barc

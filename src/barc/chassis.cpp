@@ -50,6 +50,23 @@ void Chassis::waitUntilDone(int numOfMovements) {
   printf("Movement has been completed\n");
 }
 
+float Chassis::getDistanceTraveled() { return distanceTraveled; }
+
+void Chassis::waitUntilDistance(float distance) {
+  // if queue is empty, movements have been completed
+  if (movements.size() == 0)
+    return;
+
+  // wait until movement number increments
+  int currentMovementNumber = movementNumber;
+  uint32_t last = pros::c::millis();
+  while (distanceTraveled < distance && movementNumber < currentMovementNumber + 1) {
+    pros::c::task_delay_until(&last, 10);
+  }
+
+  printf("Movement has traveled %f units.\n", distance);
+}
+
 void Chassis::stop() { move(0); }
 
 void Chassis::move(int voltage) { move(voltage, voltage); }
@@ -89,7 +106,6 @@ void Chassis::run() {
           if (movements.size() > 0) {
             printf("Starting to run movement type %d\n", movements.front().type);
             runMovement(movements.front());
-
             movements.pop();
             movementNumber += 1;
           }
@@ -112,6 +128,7 @@ void Chassis::moveToPoint(Movement movement) {
   bool close = false;
   float prevLateralOut = 0;
   float prevAngularOut = 0;
+  distanceTraveled = 0;
 
   // calculate target pose in standard form
   Pose target{movement.x, movement.y};
@@ -122,6 +139,9 @@ void Chassis::moveToPoint(Movement movement) {
   uint32_t last = pros::c::millis();
   while ((!lateralExit.getExit() || !close) && movementsEnabled) {
     const Pose pose = odometry.getPose(true, true);
+
+    // update last position & distance traveled
+    distanceTraveled += pose.distance(lastPose);
     lastPose = pose;
 
     // calculate distance to the target point
@@ -210,6 +230,8 @@ void Chassis::turnToPoint(Movement movement) {
 
   bool settling = false;
 
+  distanceTraveled = 0;
+
   // reset PID & exit
   angularExit.reset();
   angularPID.reset();
@@ -219,6 +241,8 @@ void Chassis::turnToPoint(Movement movement) {
     // update variables
     Pose pose = odometry.getPose();
     pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
+
+    distanceTraveled = fabs(angleError(pose.theta, startTheta, false));
 
     deltaX = movement.x - pose.x;
     deltaY = movement.y - pose.y;
@@ -285,6 +309,8 @@ void Chassis::turnToHeading(Movement movement) {
 
   bool settling = false;
 
+  distanceTraveled = 0;
+
   // reset PID & exit
   angularExit.reset();
   angularPID.reset();
@@ -294,6 +320,8 @@ void Chassis::turnToHeading(Movement movement) {
     // update variables
     Pose pose = odometry.getPose();
     targetTheta = movement.theta;
+
+    distanceTraveled = fabs(angleError(pose.theta, startTheta, false));
 
     // check if settling
     const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
