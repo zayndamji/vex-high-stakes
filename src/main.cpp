@@ -16,6 +16,7 @@ void initialize() {
   twoWheelOdometry.run();
   chassis.run();
   intake.run();
+  arm.run();
 }
 
 /**
