@@ -3,6 +3,7 @@
 #include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/intake.hpp"
+#include "pros/adi.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 
@@ -17,3 +18,6 @@ extern barc::Odometry twoWheelOdometry;
 extern barc::Intake intake;
 
 extern barc::Arm arm;
+
+void toggle_clamp();
+void toggle_clamp(bool enabled);

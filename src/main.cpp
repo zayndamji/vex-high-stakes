@@ -86,6 +86,10 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+      toggle_clamp();
+    }
+
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(FORWARDS);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {

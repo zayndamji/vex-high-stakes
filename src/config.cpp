@@ -65,3 +65,15 @@ Intake intake{intakeMotors, intakeOptical, intakePiston, COLOR};
 pros::MotorGroup armMotors{{ARM_PORT}, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION_PORT};
 Arm arm{armMotors, armRotation, intake};
+
+#define CLAMP_PORT 'A'
+
+pros::adi::Pneumatics clamp{CLAMP_PORT, false};
+bool clamp_enabled = false;
+
+void toggle_clamp() { toggle_clamp(!clamp_enabled); }
+
+void toggle_clamp(bool enabled) {
+  clamp_enabled = enabled;
+  clamp.set_value(enabled);
+}
