@@ -36,6 +36,7 @@ public:
   void stop();
   void move(int voltage);
   void move(int leftVoltage, int rightVoltage);
+  void setBrakeMode(pros::motor_brake_mode_e brakeMode);
 
   void run();
 

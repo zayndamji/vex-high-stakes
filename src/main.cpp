@@ -49,18 +49,14 @@ void competition_initialize() {}
  */
 void autonomous() {
   chassis.setMovementsEnabled(true);
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
   intake.setTaskEnabled(true);
   intake.setColorSortEnabled(true);
 
-  twoWheelOdometry.setPose({-48, 48, 90}, false);
+  arm.setTaskEnabled(true);
 
-  chassis.queue(
-      MOVE_TO_POINT,
-      {.x = 0, .y = 48, .voltMax = 80, .voltMin = 80, .exitRange = 4});
-  chassis.queue(MOVE_TO_POINT,
-                {.x = 36, .y = 24, .voltMax = 80, .exitRange = 0});
-  chassis.waitUntilDone(2);
-  chassis.stop();
+  skills();
 }
 
 /**
@@ -78,8 +74,12 @@ void autonomous() {
  */
 void opcontrol() {
   chassis.setMovementsEnabled(false);
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+
   intake.setTaskEnabled(false);
   intake.setColorSortEnabled(false);
+
+  arm.setTaskEnabled(false);
 
   pros::Controller controller(pros::E_CONTROLLER_MASTER);
 

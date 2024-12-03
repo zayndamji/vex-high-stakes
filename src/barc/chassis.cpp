@@ -62,6 +62,11 @@ void Chassis::move(int leftVoltage, int rightVoltage) {
   // printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
 }
 
+void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
+  leftMotors.set_brake_mode_all(brakeMode);
+  rightMotors.set_brake_mode_all(brakeMode);
+}
+
 void Chassis::runMovement(Movement movement) {
   switch (movement.type) {
   case MOVE_TO_POINT:
