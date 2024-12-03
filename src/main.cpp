@@ -77,8 +77,8 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setTaskEnabled(false);
-  intake.setColorSortEnabled(false);
+  intake.setTaskEnabled(true);
+  intake.setColorSortEnabled(true);
 
   arm.setTaskEnabled(false);
 
@@ -90,6 +90,10 @@ void opcontrol() {
       toggle_clamp();
     }
 
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      toggle_intake_piston();
+    }
+
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(FORWARDS);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
@@ -98,7 +102,7 @@ void opcontrol() {
       intake.setDirection(STOPPED);
     }
 
-    intake.move();
+    // intake.move();
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       arm.setEnabled(true);

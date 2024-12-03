@@ -52,12 +52,21 @@ Chassis chassis{leftMotors, rightMotors, trackWidth,  wheelDiameter, rpm, twoWhe
 
 #define INTAKE_PORT 15
 #define INTAKE_OPTICAL_PORT 14
-#define INTAKE_PISTON_PORT 'C'
+#define INTAKE_PISTON_PORT 'D'
 
 pros::MotorGroup intakeMotors{{INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
 pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
 Intake intake{intakeMotors, intakeOptical, intakePiston, COLOR};
+
+bool intake_piston_enabled = false;
+
+void toggle_intake_piston() { toggle_intake_piston(!intake_piston_enabled); }
+
+void toggle_intake_piston(bool enabled) {
+  intake_piston_enabled = enabled;
+  intakePiston.set_value(enabled);
+}
 
 #define ARM_PORT 16
 #define ARM_ROTATION_PORT 20
@@ -76,4 +85,16 @@ void toggle_clamp() { toggle_clamp(!clamp_enabled); }
 void toggle_clamp(bool enabled) {
   clamp_enabled = enabled;
   clamp.set_value(enabled);
+}
+
+#define DOINKER_PORT 'H'
+
+pros::adi::Pneumatics doinker{DOINKER_PORT, false};
+bool doinker_enabled = false;
+
+void toggle_doinker() { toggle_doinker(!doinker_enabled); }
+
+void toggle_doinker(bool enabled) {
+  doinker_enabled = enabled;
+  doinker.set_value(enabled);
 }

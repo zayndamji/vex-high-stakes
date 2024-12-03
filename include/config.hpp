@@ -19,5 +19,11 @@ extern barc::Intake intake;
 
 extern barc::Arm arm;
 
+void toggle_intake_piston();
+void toggle_intake_piston(bool enabled);
+
 void toggle_clamp();
 void toggle_clamp(bool enabled);
+
+void toggle_doinker();
+void toggle_doinker(bool enabled);

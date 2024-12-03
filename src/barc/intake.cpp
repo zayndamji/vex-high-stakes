@@ -76,10 +76,10 @@ void Intake::colorSort() {
 
     if (current_color == color || current_color == NONE) {
       motors.move(127);
-      piston.set_value(false);
+      // piston.set_value(false);
     } else {
       motors.move(127);
-      piston.set_value(true);
+      // piston.set_value(true);
     }
 
     break;
