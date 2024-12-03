@@ -12,10 +12,10 @@ enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING };
 
 struct Movement {
   MovementType type;
-  bool forwards = true;
   float x = 0;
   float y = 0;
   float theta = 0;
+  bool forwards = true;
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
