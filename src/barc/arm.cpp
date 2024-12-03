@@ -72,6 +72,8 @@ void Arm::moveArm() {
   }
 }
 
+void Arm::move(std::int32_t voltage) { motors.move(voltage); }
+
 void Arm::run() {
   if (armTask == nullptr) {
     armTask = new pros::Task{[&] {

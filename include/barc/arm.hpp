@@ -25,6 +25,7 @@ public:
   ArmState prevState();
 
   void moveArm();
+  void move(std::int32_t voltage);
 
   void setEnabled(bool enabled);
   bool isEnabled();
