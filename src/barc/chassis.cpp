@@ -10,30 +10,29 @@
 
 using namespace barc;
 
-Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors,
-                 float trackWidth, float wheelDiameter, float rpm,
-                 Odometry &odometry, PID &lateralPID, PID &angularPID,
-                 ExitCondition &lateralExit, ExitCondition &angularExit,
+Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
+                 float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
+                 PID &angularPID, ExitCondition &lateralExit, ExitCondition &angularExit,
                  float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
-      wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry},
-      lateralPID(lateralPID), angularPID(angularPID), lateralExit(lateralExit),
-      angularExit(angularExit), slew(slew){};
+      wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
+      angularPID(angularPID), lateralExit(lateralExit), angularExit(angularExit), slew(slew){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
   printf("Set movements enabled to %d\n", enabled);
 }
 
-void Chassis::queue(MovementType type, Movement movement) {
+Chassis &Chassis::queue(MovementType type, Movement movement) {
   movement.type = type;
-  queue(movement);
+  return queue(movement);
 }
 
-void Chassis::queue(Movement movement) {
+Chassis &Chassis::queue(Movement movement) {
   movementsEnabled = true;
   movements.push(movement);
   printf("Queued movement type %d\n", movement.type);
+  return *this;
 }
 
 void Chassis::waitUntilDone(int numOfMovements) {
@@ -88,8 +87,7 @@ void Chassis::run() {
       while (true) {
         if (movementsEnabled) {
           if (movements.size() > 0) {
-            printf("Starting to run movement type %d\n",
-                   movements.front().type);
+            printf("Starting to run movement type %d\n", movements.front().type);
             runMovement(movements.front());
 
             movements.pop();
@@ -140,12 +138,10 @@ void Chassis::moveToPoint(Movement movement) {
       break;
 
     // calculate error
-    const float adjustedRobotTheta =
-        movement.forwards ? pose.theta : pose.theta + M_PI;
-    const float angularError =
-        barc::angleError(adjustedRobotTheta, pose.angle(target));
-    float lateralError = pose.distance(target) *
-                         cos(barc::angleError(pose.theta, pose.angle(target)));
+    const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
+    const float angularError = barc::angleError(adjustedRobotTheta, pose.angle(target));
+    float lateralError =
+        pose.distance(target) * cos(barc::angleError(pose.theta, pose.angle(target)));
 
     // lateral exit conditions
     lateralExit.update(lateralError);
@@ -173,11 +169,9 @@ void Chassis::moveToPoint(Movement movement) {
       lateralOut = std::fmin(lateralOut, 0);
 
     // constrain lateral output by the minimum speed
-    if (movement.forwards && lateralOut < fabs(movement.voltMin) &&
-        lateralOut > 0)
+    if (movement.forwards && lateralOut < fabs(movement.voltMin) && lateralOut > 0)
       lateralOut = fabs(movement.voltMin);
-    if (!movement.forwards && -lateralOut < fabs(movement.voltMin) &&
-        lateralOut < 0)
+    if (!movement.forwards && -lateralOut < fabs(movement.voltMin) && lateralOut < 0)
       lateralOut = -fabs(movement.voltMin);
 
     // update previous output
@@ -187,8 +181,7 @@ void Chassis::moveToPoint(Movement movement) {
     // ratio the speeds to respect the max speed
     float leftPower = lateralOut + angularOut;
     float rightPower = lateralOut - angularOut;
-    const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) /
-                        movement.voltMax;
+    const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) / movement.voltMax;
     if (ratio > 1) {
       leftPower /= ratio;
       rightPower /= ratio;
@@ -225,8 +218,7 @@ void Chassis::turnToPoint(Movement movement) {
   while (!angularExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
-    pose.theta = (movement.forwards) ? fmod(pose.theta, 360)
-                                     : fmod(pose.theta - 180, 360);
+    pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
 
     deltaX = movement.x - pose.x;
     deltaY = movement.y - pose.y;
@@ -350,6 +342,4 @@ void Chassis::turnToHeading(Movement movement) {
   }
 }
 
-void Chassis::arcade(int throttle, int turn) {
-  move(throttle + turn, throttle - turn);
-}
+void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }

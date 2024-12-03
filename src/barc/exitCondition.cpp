@@ -4,8 +4,7 @@
 
 using namespace barc;
 
-ExitCondition::ExitCondition(const float range, const int time)
-    : range(range), time(time) {}
+ExitCondition::ExitCondition(const float range, const int time) : range(range), time(time) {}
 
 bool ExitCondition::getExit() { return done; }
 

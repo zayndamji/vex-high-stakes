@@ -5,8 +5,7 @@
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal,
-                   pros::Imu &imu)
+Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu)
     : vertical(vertical), horizontal(horizontal), imu(imu) {}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
@@ -65,10 +64,8 @@ void Odometry::update() {
     localX = deltaHorizontal;
     localY = deltaVertical;
   } else {
-    localX =
-        2 * sin(deltaImu / 2) * (deltaHorizontal / deltaImu + horizontalOffset);
-    localY =
-        2 * sin(deltaImu / 2) * (deltaVertical / deltaImu + verticalOffset);
+    localX = 2 * sin(deltaImu / 2) * (deltaHorizontal / deltaImu + horizontalOffset);
+    localY = 2 * sin(deltaImu / 2) * (deltaVertical / deltaImu + verticalOffset);
   }
 
   // save previous pose

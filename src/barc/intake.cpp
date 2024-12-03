@@ -2,13 +2,11 @@
 
 using namespace barc;
 
-Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical,
-               pros::adi::Pneumatics &piston, AllianceColor color)
+Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston,
+               AllianceColor color)
     : motors(motors), optical(optical), piston(piston), color(color) {}
 
-void Intake::setTaskEnabled(bool taskEnabled) {
-  this->taskEnabled = taskEnabled;
-}
+void Intake::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
 void Intake::run() {
   if (intakeTask == nullptr) {
@@ -29,9 +27,7 @@ void Intake::run() {
   }
 }
 
-void Intake::setDirection(IntakeDirection direction) {
-  this->direction = direction;
-}
+void Intake::setDirection(IntakeDirection direction) { this->direction = direction; }
 
 void Intake::move() {
   switch (direction) {

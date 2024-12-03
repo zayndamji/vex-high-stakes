@@ -11,8 +11,7 @@ int armPosition[] = {
     100, // IDLE_UP
 };
 
-Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation,
-         barc::Intake &intake)
+Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
     : motors(motors), rotation(rotation), intake(intake) {}
 
 void Arm::setState(ArmState state) {

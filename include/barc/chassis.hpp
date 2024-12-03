@@ -23,14 +23,13 @@ struct Movement {
 
 class Chassis {
 public:
-  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors,
-          float trackWidth, float wheelDiameter, float rpm, Odometry &odometry,
-          PID &lateralPID, PID &angularPID, ExitCondition &lateralExit,
-          ExitCondition &angularExit, float slew);
+  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
+          float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
+          ExitCondition &lateralExit, ExitCondition &angularExit, float slew);
 
   void setMovementsEnabled(bool enabled);
-  void queue(MovementType type, Movement movement);
-  void queue(Movement movement);
+  Chassis &queue(MovementType type, Movement movement);
+  Chassis &queue(Movement movement);
   void waitUntilDone(int numOfMovements = 1);
 
   void stop();
