@@ -12,7 +12,11 @@ int armPosition[] = {
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
-    : motors(motors), rotation(rotation), intake(intake) {}
+    : motors(motors), rotation(rotation), intake(intake) {
+  motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+  rotation.set_data_rate(5);
+  rotation.set_position(0);
+}
 
 void Arm::setState(ArmState state) {
   if (!enabled)
