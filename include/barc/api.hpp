@@ -1,3 +1,4 @@
+#include "arm.hpp"
 #include "chassis.hpp"
 #include "exitCondition.hpp"
 #include "intake.hpp"
