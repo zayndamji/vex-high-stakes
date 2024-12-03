@@ -62,3 +62,11 @@ pros::MotorGroup intakeMotors{
 pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
 pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
 Intake intake{intakeMotors, intakeOptical, intakePiston, COLOR};
+
+#define ARM_PORT 16
+#define ARM_ROTATION_PORT 20
+
+pros::MotorGroup armMotors{
+    {ARM_PORT}, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Rotation armRotation{ARM_ROTATION_PORT};
+Arm arm{armMotors, armRotation, intake};

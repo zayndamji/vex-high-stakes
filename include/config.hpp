@@ -1,5 +1,6 @@
 #pragma once
 
+#include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/intake.hpp"
 #include "pros/imu.hpp"
@@ -14,3 +15,5 @@ extern barc::Chassis chassis;
 extern barc::Odometry twoWheelOdometry;
 
 extern barc::Intake intake;
+
+extern barc::Arm arm;
