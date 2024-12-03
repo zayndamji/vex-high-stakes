@@ -12,13 +12,13 @@ enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING };
 
 struct Movement {
   MovementType type;
+  bool forwards = true;
   float x = 0;
   float y = 0;
   float theta = 0;
-  bool forwards = true;
-  float maxSpeed = 127;
-  float minSpeed = 0;
-  float earlyExitRange = 0;
+  float voltMax = 127;
+  float voltMin = 0;
+  float exitRange = 0;
 };
 
 class Chassis {
@@ -29,7 +29,7 @@ public:
           ExitCondition &angularExit, float slew);
 
   void setMovementsEnabled(bool enabled);
-  void queue(Movement movement);
+  void queue(MovementType type, Movement movement);
   void waitUntilDone(int numOfMovements = 1);
 
   void stop();

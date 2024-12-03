@@ -54,18 +54,11 @@ void autonomous() {
 
   twoWheelOdometry.setPose({-48, 48, 90}, false);
 
-  chassis.queue({.type = MOVE_TO_POINT,
-                 .x = 0,
-                 .y = 48,
-                 .maxSpeed = 80,
-                 .minSpeed = 80,
-                 .earlyExitRange = 4});
-  chassis.queue({.type = MOVE_TO_POINT,
-                 .x = 36,
-                 .y = 24,
-                 .maxSpeed = 80,
-                 .minSpeed = 0,
-                 .earlyExitRange = 0});
+  chassis.queue(
+      MOVE_TO_POINT,
+      {.x = 0, .y = 48, .voltMax = 80, .voltMin = 80, .exitRange = 4});
+  chassis.queue(MOVE_TO_POINT,
+                {.x = 36, .y = 24, .voltMax = 80, .exitRange = 0});
   chassis.waitUntilDone(2);
   chassis.stop();
 }

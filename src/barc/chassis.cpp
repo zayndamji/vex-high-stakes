@@ -25,8 +25,9 @@ void Chassis::setMovementsEnabled(bool enabled) {
   printf("Set movements enabled to %d\n", enabled);
 }
 
-void Chassis::queue(Movement movement) {
+void Chassis::queue(MovementType type, Movement movement) {
   movementsEnabled = true;
+  movement.type = type;
   movements.push(movement);
   printf("Queued movement type %d\n", movement.type);
 }
@@ -122,12 +123,11 @@ void Chassis::moveToPoint(Movement movement) {
     // check if the robot is close enough to the target to start settling
     if (distTarget < 7.5 && close == false) {
       close = true;
-      movement.maxSpeed = fmax(fabs(prevLateralOut), 60);
+      movement.voltMax = fmax(fabs(prevLateralOut), 60);
     }
 
     // exit if close
-    if (pose.distance(target) < movement.earlyExitRange &&
-        movement.minSpeed != 0)
+    if (pose.distance(target) < movement.exitRange && movement.voltMin != 0)
       break;
 
     // calculate error
@@ -148,12 +148,12 @@ void Chassis::moveToPoint(Movement movement) {
       angularOut = 0;
 
     // apply restrictions on angular speed
-    angularOut = std::clamp(angularOut, -movement.maxSpeed, movement.maxSpeed);
+    angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
     angularOut = slewValue(angularOut, prevAngularOut, slew);
 
     // apply restrictions on lateral speed - slew only enabled for lateral
     // output when not close to endpoint
-    lateralOut = std::clamp(lateralOut, -movement.maxSpeed, movement.maxSpeed);
+    lateralOut = std::clamp(lateralOut, -movement.voltMax, movement.voltMax);
     if (!close)
       lateralOut = slewValue(lateralOut, prevLateralOut, slew);
 
@@ -164,12 +164,12 @@ void Chassis::moveToPoint(Movement movement) {
       lateralOut = std::fmin(lateralOut, 0);
 
     // constrain lateral output by the minimum speed
-    if (movement.forwards && lateralOut < fabs(movement.minSpeed) &&
+    if (movement.forwards && lateralOut < fabs(movement.voltMin) &&
         lateralOut > 0)
-      lateralOut = fabs(movement.minSpeed);
-    if (!movement.forwards && -lateralOut < fabs(movement.minSpeed) &&
+      lateralOut = fabs(movement.voltMin);
+    if (!movement.forwards && -lateralOut < fabs(movement.voltMin) &&
         lateralOut < 0)
-      lateralOut = -fabs(movement.minSpeed);
+      lateralOut = -fabs(movement.voltMin);
 
     // update previous output
     prevAngularOut = angularOut;
@@ -179,7 +179,7 @@ void Chassis::moveToPoint(Movement movement) {
     float leftPower = lateralOut + angularOut;
     float rightPower = lateralOut - angularOut;
     const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) /
-                        movement.maxSpeed;
+                        movement.voltMax;
     if (ratio > 1) {
       leftPower /= ratio;
       rightPower /= ratio;
@@ -240,9 +240,9 @@ void Chassis::turnToPoint(Movement movement) {
       prevDeltaTheta = deltaTheta;
 
     // motion chaining
-    if (movement.minSpeed != 0 && fabs(deltaTheta) < movement.earlyExitRange)
+    if (movement.voltMin != 0 && fabs(deltaTheta) < movement.exitRange)
       break;
-    if (movement.minSpeed != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
+    if (movement.voltMin != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
       break;
 
     // calculate the speed
@@ -250,16 +250,16 @@ void Chassis::turnToPoint(Movement movement) {
     angularExit.update(deltaTheta);
 
     // cap the speed
-    if (motorPower > movement.maxSpeed)
-      motorPower = movement.maxSpeed;
-    else if (motorPower < -movement.maxSpeed)
-      motorPower = -movement.maxSpeed;
+    if (motorPower > movement.voltMax)
+      motorPower = movement.voltMax;
+    else if (motorPower < -movement.voltMax)
+      motorPower = -movement.voltMax;
     if (fabs(deltaTheta) > 20)
       motorPower = slewValue(motorPower, prevMotorPower, slew);
-    if (motorPower < 0 && motorPower > -movement.minSpeed)
-      motorPower = -movement.minSpeed;
-    else if (motorPower > 0 && motorPower < movement.minSpeed)
-      motorPower = movement.minSpeed;
+    if (motorPower < 0 && motorPower > -movement.voltMin)
+      motorPower = -movement.voltMin;
+    else if (motorPower > 0 && motorPower < movement.voltMin)
+      motorPower = movement.voltMin;
     prevMotorPower = motorPower;
 
     // move the drivetrain
@@ -311,9 +311,9 @@ void Chassis::turnToHeading(Movement movement) {
       prevDeltaTheta = deltaTheta;
 
     // motion chaining
-    if (movement.minSpeed != 0 && fabs(deltaTheta) < movement.earlyExitRange)
+    if (movement.voltMin != 0 && fabs(deltaTheta) < movement.exitRange)
       break;
-    if (movement.minSpeed != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
+    if (movement.voltMin != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
       break;
 
     // calculate the speed
@@ -321,16 +321,16 @@ void Chassis::turnToHeading(Movement movement) {
     angularExit.update(deltaTheta);
 
     // cap the speed
-    if (motorPower > movement.maxSpeed)
-      motorPower = movement.maxSpeed;
-    else if (motorPower < -movement.maxSpeed)
-      motorPower = -movement.maxSpeed;
+    if (motorPower > movement.voltMax)
+      motorPower = movement.voltMax;
+    else if (motorPower < -movement.voltMax)
+      motorPower = -movement.voltMax;
     if (fabs(deltaTheta) > 20)
       motorPower = slewValue(motorPower, prevMotorPower, slew);
-    if (motorPower < 0 && motorPower > -movement.minSpeed)
-      motorPower = -movement.minSpeed;
-    else if (motorPower > 0 && motorPower < movement.minSpeed)
-      motorPower = movement.minSpeed;
+    if (motorPower < 0 && motorPower > -movement.voltMin)
+      motorPower = -movement.voltMin;
+    else if (motorPower > 0 && motorPower < movement.voltMin)
+      motorPower = movement.voltMin;
     prevMotorPower = motorPower;
 
     // move the drivetrain
