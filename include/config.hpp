@@ -27,3 +27,6 @@ void toggle_clamp(bool enabled);
 
 void toggle_doinker();
 void toggle_doinker(bool enabled);
+
+void toggle_odom_lift();
+void toggle_odom_lift(bool enabled);

@@ -98,3 +98,15 @@ void toggle_doinker(bool enabled) {
   doinker_enabled = enabled;
   doinker.set_value(enabled);
 }
+
+#define ODOM_LIFT_PORT 'B'
+
+pros::adi::Pneumatics odom_lift{ODOM_LIFT_PORT, false};
+bool odom_lift_enabled = false;
+
+void toggle_odom_lift() { toggle_odom_lift(!odom_lift_enabled); }
+
+void toggle_odom_lift(bool enabled) {
+  odom_lift_enabled = enabled;
+  odom_lift.set_value(enabled);
+}
