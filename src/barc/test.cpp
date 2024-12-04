@@ -1,4 +1,6 @@
 #include "barc/test.hpp"
+#include "config.hpp"
+#include "intake.hpp"
 
 using namespace barc;
 
@@ -19,4 +21,18 @@ void barc::trackDistance(Chassis &chassis, Odometry &odometry, int voltage, int 
 
     pros::c::task_delay_until(&last, 10);
   }
+}
+
+void barc::colorSortTest(Chassis &chassis) {
+  intake.setColorSortEnabled(true);
+  intake.setTaskEnabled(true);
+
+  toggle_clamp();
+  pros::delay(400);
+
+  intake.setDirection(barc::FORWARDS);
+  chassis.move(40);
+  pros::delay(8000);
+  chassis.move(0);
+  intake.setDirection(STOPPED);
 }
