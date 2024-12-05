@@ -6,5 +6,6 @@
 #include "pid.hpp"
 #include "pose.hpp"
 #include "test.hpp"
+#include "timer.hpp"
 #include "trackingWheel.hpp"
 #include "util.hpp"

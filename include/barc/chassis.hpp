@@ -19,13 +19,15 @@ struct Movement {
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
+  int timeout = 3000;
 };
 
 class Chassis {
 public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
           float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
-          ExitCondition &lateralExit, ExitCondition &angularExit, float slew);
+          ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
+          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew);
 
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
@@ -59,8 +61,10 @@ private:
   Odometry &odometry;
   PID &lateralPID;
   PID &angularPID;
-  ExitCondition &lateralExit;
-  ExitCondition &angularExit;
+  ExitCondition &lateralLargeExit;
+  ExitCondition &lateralSmallExit;
+  ExitCondition &angularLargeExit;
+  ExitCondition &angularSmallExit;
 
   float slew;
 

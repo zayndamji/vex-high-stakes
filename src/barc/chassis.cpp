@@ -5,6 +5,7 @@
 #include "barc/util.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
+#include "timer.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -12,11 +13,13 @@ using namespace barc;
 
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
                  float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
-                 PID &angularPID, ExitCondition &lateralExit, ExitCondition &angularExit,
-                 float slew)
+                 PID &angularPID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
+                 ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
       wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
-      angularPID(angularPID), lateralExit(lateralExit), angularExit(angularExit), slew(slew){};
+      angularPID(angularPID), lateralLargeExit(lateralLargeExit),
+      lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
+      angularSmallExit(angularSmallExit), slew(slew){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
@@ -140,10 +143,12 @@ void Chassis::run() {
 void Chassis::moveToPointInternal(Movement movement) {
   // reset PIDs and exit conditions
   lateralPID.reset();
-  lateralExit.reset();
+  lateralSmallExit.reset();
+  lateralLargeExit.reset();
   angularPID.reset();
 
   // variables used for move to point loop
+  Timer timer(movement.timeout);
   Pose lastPose = odometry.getPose(true);
   bool close = false;
   float prevLateralOut = 0;
@@ -157,7 +162,9 @@ void Chassis::moveToPointInternal(Movement movement) {
   printf("Starting movement to %f, %f\n", movement.x, movement.y);
 
   uint32_t last = pros::c::millis();
-  while ((!lateralExit.getExit() || !close) && movementsEnabled) {
+  while (!timer.isDone() &&
+         ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
+         movementsEnabled) {
     const Pose pose = odometry.getPose(true, true);
 
     // update last position & distance traveled
@@ -184,7 +191,8 @@ void Chassis::moveToPointInternal(Movement movement) {
         pose.distance(target) * cos(barc::angleError(pose.theta, pose.angle(target)));
 
     // lateral exit conditions
-    lateralExit.update(lateralError);
+    lateralSmallExit.update(lateralError);
+    lateralLargeExit.update(lateralError);
 
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
@@ -241,6 +249,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   float targetTheta;
   float deltaX, deltaY, deltaTheta;
 
+  Timer timer(movement.timeout);
   float startTheta = odometry.getPose().theta;
   std::optional<float> prevRawDeltaTheta = std::nullopt;
   std::optional<float> prevDeltaTheta = std::nullopt;
@@ -253,11 +262,13 @@ void Chassis::turnToPointInternal(Movement movement) {
   distanceTraveled = 0;
 
   // reset PID & exit
-  angularExit.reset();
+  angularSmallExit.reset();
+  angularLargeExit.reset();
   angularPID.reset();
 
   uint32_t last = pros::c::millis();
-  while (!angularExit.getExit() && movementsEnabled) {
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
+         movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
@@ -292,7 +303,8 @@ void Chassis::turnToPointInternal(Movement movement) {
 
     // calculate the speed
     motorPower = angularPID.update(deltaTheta);
-    angularExit.update(deltaTheta);
+    angularSmallExit.update(deltaTheta);
+    angularLargeExit.update(deltaTheta);
 
     // cap the speed
     if (motorPower > movement.voltMax)
@@ -320,6 +332,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   float targetTheta;
   float deltaTheta;
 
+  Timer timer(movement.timeout);
   float startTheta = odometry.getPose().theta;
   std::optional<float> prevRawDeltaTheta = std::nullopt;
   std::optional<float> prevDeltaTheta = std::nullopt;
@@ -332,11 +345,13 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   distanceTraveled = 0;
 
   // reset PID & exit
-  angularExit.reset();
+  angularSmallExit.reset();
+  angularLargeExit.reset();
   angularPID.reset();
 
   uint32_t last = pros::c::millis();
-  while (!angularExit.getExit() && movementsEnabled) {
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
+         movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     targetTheta = movement.theta;
@@ -367,7 +382,8 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
     // calculate the speed
     motorPower = angularPID.update(deltaTheta);
-    angularExit.update(deltaTheta);
+    angularSmallExit.update(deltaTheta);
+    angularLargeExit.update(deltaTheta);
 
     // cap the speed
     if (motorPower > movement.voltMax)

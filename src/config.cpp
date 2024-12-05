@@ -1,3 +1,4 @@
+#include "barc/exitCondition.hpp"
 #include "main.h"
 
 #define COLOR RED
@@ -39,16 +40,25 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu};
 PID lateralPID{9, 0, 40};
 PID angularPID{3.9, 0, 30};
 
-ExitCondition lateralExit{6, 500};
-ExitCondition angularExit{10, 200};
+ExitCondition angularSmallExit{
+    5,   // small error range, in degrees
+    100, // small error range timeout, in milliseconds
+};
+ExitCondition angularLargeExit{
+    10, // large error range, in degrees
+    200 // large error range timeout, in milliseconds
+};
+ExitCondition lateralSmallExit{0, 0};
+ExitCondition lateralLargeExit{0, 0};
 
 const float trackWidth = 13.0625;
 const float wheelDiameter = 2.75;
 const float rpm = 450;
 const float slew = 20;
 
-Chassis chassis{leftMotors, rightMotors, trackWidth,  wheelDiameter, rpm, twoWheelOdometry,
-                lateralPID, angularPID,  lateralExit, angularExit,   slew};
+Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,    rpm,
+                twoWheelOdometry, lateralPID,       angularPID, lateralLargeExit, lateralSmallExit,
+                angularLargeExit, angularSmallExit, slew};
 
 #define INTAKE_PORT 15
 #define INTAKE_OPTICAL_PORT 14
