@@ -1,7 +1,9 @@
-#include "barc/exitCondition.hpp"
 #include "main.h"
 
-#define COLOR RED
+const AllianceColor color = RED;
+const AutonType autonType = NEGATIVE;
+const MatchType matchType = SKILLS;
+const bool withAllianceStake = false;
 
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M 2
@@ -55,6 +57,7 @@ const float trackWidth = 13.0625;
 const float wheelDiameter = 2.75;
 const float rpm = 450;
 const float slew = 20;
+const bool mirrored = color == BLUE;
 
 Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,    rpm,
                 twoWheelOdometry, lateralPID,       angularPID, lateralLargeExit, lateralSmallExit,
@@ -67,7 +70,7 @@ Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,  
 pros::MotorGroup intakeMotors{{INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
 pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
-Intake intake{intakeMotors, intakeOptical, intakePiston, COLOR};
+Intake intake{intakeMotors, intakeOptical, intakePiston, color};
 
 bool intake_piston_enabled = false;
 
