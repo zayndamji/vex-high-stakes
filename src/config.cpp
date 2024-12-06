@@ -58,7 +58,7 @@ const float slew = 20;
 
 Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,    rpm,
                 twoWheelOdometry, lateralPID,       angularPID, lateralLargeExit, lateralSmallExit,
-                angularLargeExit, angularSmallExit, slew};
+                angularLargeExit, angularSmallExit, slew,       mirrored};
 
 #define INTAKE_PORT 15
 #define INTAKE_OPTICAL_PORT 14

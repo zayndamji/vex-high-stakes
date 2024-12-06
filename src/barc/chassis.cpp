@@ -14,12 +14,13 @@ using namespace barc;
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
                  float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
                  PID &angularPID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
-                 ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew)
+                 ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew,
+                 bool mirrored)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
       wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
       angularPID(angularPID), lateralLargeExit(lateralLargeExit),
       lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
-      angularSmallExit(angularSmallExit), slew(slew){};
+      angularSmallExit(angularSmallExit), slew(slew), mirrored(mirrored){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
@@ -104,6 +105,11 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
 }
 
 void Chassis::runMovement(Movement movement) {
+  if (mirrored) {
+    movement.x = -movement.x;
+    movement.theta = 360 - movement.theta;
+  }
+
   switch (movement.type) {
   case MOVE_TO_POINT:
     moveToPointInternal(movement);

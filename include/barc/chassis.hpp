@@ -27,7 +27,8 @@ public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
           float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
           ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
-          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew);
+          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew,
+          bool mirrored = false);
 
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
@@ -80,6 +81,8 @@ private:
   void turnToHeadingInternal(Movement movement);
 
   float distanceTraveled = 0;
+
+  bool mirrored = false;
 };
 
 } // namespace barc
