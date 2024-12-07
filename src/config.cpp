@@ -2,9 +2,9 @@
 
 const AllianceColor color = RED;
 const AutonType autonType = NEGATIVE;
-const MatchType matchType = SKILLS;
-const RiskLevel riskLevel = SAFE;
-const bool withAllianceStake = false;
+const MatchType matchType = QUALS;
+const RiskLevel riskLevel = RUSH;
+const bool withAllianceStake = true;
 
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M 2
