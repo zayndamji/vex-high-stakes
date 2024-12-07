@@ -3,6 +3,7 @@
 const AllianceColor color = RED;
 const AutonType autonType = NEGATIVE;
 const MatchType matchType = SKILLS;
+const RiskLevel riskLevel = SAFE;
 const bool withAllianceStake = false;
 
 #define LEFT_MOTOR_PORT_F -1

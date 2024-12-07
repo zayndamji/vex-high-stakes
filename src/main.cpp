@@ -53,6 +53,18 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+  overallStopwatch.reset();
+
+  printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+
+  if (matchType != SKILLS) {
+    printf("Autonomous Type: %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
+           ((autonType == AWP) ? "AWP" : ((autonType == NEGATIVE) ? "Negative" : "Positive")),
+           ((matchType == QUALS) ? "Quals" : "Elims"));
+  } else {
+    printf("Autonomous Type: Skills\n");
+  }
+
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
@@ -61,7 +73,11 @@ void autonomous() {
 
   arm.setTaskEnabled(true);
 
-  skills();
+  if (matchType == SKILLS) {
+    skills();
+  } else if (autonType == NEGATIVE && riskLevel == RUSH) {
+  }
+
   printf("Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
 
