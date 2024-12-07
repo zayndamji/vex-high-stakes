@@ -124,3 +124,7 @@ void toggle_odom_lift(bool enabled) {
   odom_lift_enabled = enabled;
   odom_lift.set_value(enabled);
 }
+
+#define FRONT_DISTANCE_PORT 18
+
+pros::Distance front_distance{FRONT_DISTANCE_PORT};
