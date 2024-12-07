@@ -9,6 +9,7 @@ int armPosition[] = {
     149, // SCORING_NEUTRAL
     240, // SCORING_ALLIANCE
     100, // IDLE_UP
+    50,  // ABOVE_LOADING
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)

@@ -5,6 +5,7 @@ using namespace barc;
 void negative_rush() {
   // setup auton 6 X, 1.75 Y
   twoWheelOdometry.setPose({-54, 25, 270}, false);
+  arm.setState(ABOVE_LOADING);
 
   // clamp onto mobile goal 2
   chassis.moveToPoint(-36, 25, {.forwards = false, .voltMax = 127, .voltMin = 40, .exitRange = 1.5})
@@ -56,9 +57,6 @@ void negative_rush() {
                      {.voltMax = 60, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
 
-    intake.setDirection(REVERSE);
-    pros::delay(40);
-    intake.setDirection(STOPPED);
     arm.setState(IDLE_UP);
 
     while (front_distance.get_distance() > 290) {
