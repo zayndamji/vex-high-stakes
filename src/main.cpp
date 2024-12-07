@@ -72,6 +72,7 @@ void autonomous() {
   intake.setColorSortEnabled(true);
 
   arm.setTaskEnabled(true);
+  arm.setEnabled(true);
 
   if (matchType == SKILLS) {
     skills();

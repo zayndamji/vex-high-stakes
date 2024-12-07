@@ -31,6 +31,8 @@ void Arm::setState(ArmState state) {
   }
 
   this->state = state;
+
+  printf("Set arm state to %d\n", state);
 }
 
 ArmState Arm::getState() { return state; }
@@ -47,6 +49,8 @@ ArmState Arm::nextState() {
 ArmState Arm::prevState() {
   switch (state) {
   case LOADING:
+    return IDLE_DOWN;
+  case IDLE_DOWN:
     return IDLE_DOWN;
   default:
     return LOADING;
