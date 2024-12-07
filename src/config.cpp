@@ -57,7 +57,7 @@ ExitCondition lateralLargeExit{0, 0};
 const float trackWidth = 13.0625;
 const float wheelDiameter = 2.75;
 const float rpm = 450;
-const float slew = 20;
+const float slew = 40;
 const bool mirrored = color == BLUE;
 
 Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,    rpm,
