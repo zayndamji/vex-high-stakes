@@ -3,6 +3,7 @@
 #include "barc/odom.hpp"
 #include "barc/pid.hpp"
 #include "barc/util.hpp"
+#include "config.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
 #include "timer.hpp"
@@ -149,31 +150,32 @@ void Chassis::run() {
 void Chassis::moveToPointInternal(Movement movement) {
   // reset PIDs and exit conditions
   lateralPID.reset();
-  lateralSmallExit.reset();
   lateralLargeExit.reset();
+  lateralSmallExit.reset();
   angularPID.reset();
 
-  // variables used for move to point loop
-  Timer timer(movement.timeout);
-  Pose lastPose = odometry.getPose(true);
-  bool close = false;
-  float prevLateralOut = 0;
-  float prevAngularOut = 0;
+  // initialize vars used between iterations
+  Pose lastPose = twoWheelOdometry.getPose();
   distanceTraveled = 0;
+  Timer timer(movement.timeout);
+  bool close = false;
+  float prevLateralOut = 0; // previous lateral power
+  float prevAngularOut = 0; // previous angular power
+  const int compState = pros::competition::get_status();
+  std::optional<bool> prevSide = std::nullopt;
 
   // calculate target pose in standard form
-  Pose target{movement.x, movement.y};
+  Pose target(movement.x, movement.y);
   target.theta = lastPose.angle(target);
 
-  printf("Starting movement to %f, %f\n", movement.x, movement.y);
-
-  uint32_t last = pros::c::millis();
+  // main loop
   while (!timer.isDone() &&
          ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
          movementsEnabled) {
-    const Pose pose = odometry.getPose(true, true);
+    // update position
+    const Pose pose = twoWheelOdometry.getPose(true, true);
 
-    // update last position & distance traveled
+    // update distance traveled
     distanceTraveled += pose.distance(lastPose);
     lastPose = pose;
 
@@ -186,17 +188,23 @@ void Chassis::moveToPointInternal(Movement movement) {
       movement.voltMax = fmax(fabs(prevLateralOut), 60);
     }
 
+    // motion chaining
+    const bool side = (pose.y - target.y) * -sin(target.theta) <=
+                      (pose.x - target.x) * cos(target.theta) + movement.exitRange;
+    if (prevSide == std::nullopt)
+      prevSide = side;
+    const bool sameSide = side == prevSide;
     // exit if close
-    if (pose.distance(target) < movement.exitRange && movement.voltMin != 0)
+    if (!sameSide && movement.voltMin != 0)
       break;
+    prevSide = side;
 
     // calculate error
     const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
-    const float angularError = barc::angleError(adjustedRobotTheta, pose.angle(target));
-    float lateralError =
-        pose.distance(target) * cos(barc::angleError(pose.theta, pose.angle(target)));
+    const float angularError = angleError(adjustedRobotTheta, pose.angle(target));
+    float lateralError = pose.distance(target) * cos(angleError(pose.theta, pose.angle(target)));
 
-    // lateral exit conditions
+    // update exit conditions
     lateralSmallExit.update(lateralError);
     lateralLargeExit.update(lateralError);
 
@@ -208,11 +216,12 @@ void Chassis::moveToPointInternal(Movement movement) {
 
     // apply restrictions on angular speed
     angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
-    angularOut = slewValue(angularOut, prevAngularOut, slew);
+    // angularOut = slewValue(angularOut, prevAngularOut, slew);
 
-    // apply restrictions on lateral speed - slew only enabled for lateral
-    // output when not close to endpoint
+    // apply restrictions on lateral speed
     lateralOut = std::clamp(lateralOut, -movement.voltMax, movement.voltMax);
+    // constrain lateral output by max accel
+    // but not for decelerating, since that would interfere with settling
     if (!close)
       lateralOut = slewValue(lateralOut, prevLateralOut, slew);
 
@@ -241,10 +250,12 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
+    // move the drivetrain
     leftMotors.move(leftPower);
     rightMotors.move(rightPower);
 
-    pros::c::task_delay_until(&last, 10);
+    // delay to save resources
+    pros::delay(10);
   }
 
   printf("Finished movement to %f, %f\n", movement.x, movement.y);
