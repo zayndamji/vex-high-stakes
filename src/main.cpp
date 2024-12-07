@@ -76,6 +76,7 @@ void autonomous() {
   if (matchType == SKILLS) {
     skills();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
+    negative_rush();
   }
 
   printf("Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));

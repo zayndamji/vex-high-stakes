@@ -11,3 +11,4 @@ extern const RiskLevel riskLevel;
 extern const bool withAllianceStake;
 
 void skills();
+void negative_rush();
