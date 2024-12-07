@@ -1,5 +1,7 @@
 #include "main.h"
 
+Stopwatch overallStopwatch{"general"};
+
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -7,6 +9,8 @@
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+  printf("Program start.\n");
+
   imu.reset();
   while (imu.is_calibrating()) {
     pros::delay(100);
@@ -58,6 +62,7 @@ void autonomous() {
   arm.setTaskEnabled(true);
 
   skills();
+  printf("Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
 
 /**

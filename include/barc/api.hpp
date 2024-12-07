@@ -5,6 +5,7 @@
 #include "odom.hpp"
 #include "pid.hpp"
 #include "pose.hpp"
+#include "stopwatch.h"
 #include "test.hpp"
 #include "timer.hpp"
 #include "trackingWheel.hpp"
