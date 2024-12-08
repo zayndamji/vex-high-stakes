@@ -204,8 +204,16 @@ void Chassis::moveToPointInternal(Movement movement) {
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
     float angularOut = angularPID.update(radToDeg(angularError));
+    // printf("out-%f, %f\n", lateralOut, angularOut);
+
     if (close)
+      angularOut = angularOut * 0.1;
+    if (distTarget < 5) {
+      angularOut = std::clamp(angularOut, lateralOut / 4, lateralOut / 4);
+    }
+    if (distTarget < 2) {
       angularOut = 0;
+    }
 
     // apply restrictions on angular speed
     angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
@@ -242,6 +250,8 @@ void Chassis::moveToPointInternal(Movement movement) {
       leftPower /= ratio;
       rightPower /= ratio;
     }
+
+    // printf("pow-%f, %f\n", leftPower, rightPower);
 
     // move the drivetrain
     leftMotors.move(leftPower);

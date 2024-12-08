@@ -51,8 +51,8 @@ ExitCondition angularLargeExit{
     10, // large error range, in degrees
     200 // large error range timeout, in milliseconds
 };
-ExitCondition lateralSmallExit{0, 0};
-ExitCondition lateralLargeExit{0, 0};
+ExitCondition lateralSmallExit{0.5, 300};
+ExitCondition lateralLargeExit{2, 600};
 
 const float trackWidth = 13.0625;
 const float wheelDiameter = 2.75;
