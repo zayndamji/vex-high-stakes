@@ -26,7 +26,7 @@ class Chassis {
 public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
           float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
-          ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
+          PID &curvePID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
           ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew,
           bool mirrored = false);
 
@@ -62,6 +62,7 @@ private:
   Odometry &odometry;
   PID &lateralPID;
   PID &angularPID;
+  PID &curvePID;
   ExitCondition &lateralLargeExit;
   ExitCondition &lateralSmallExit;
   ExitCondition &angularLargeExit;

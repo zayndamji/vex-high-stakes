@@ -41,6 +41,7 @@ pros::IMU imu{IMU_PORT};
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu};
 
 PID lateralPID{9, 0, 40};
+PID curvePID{3.9, 0, 30};
 // 2, 9 (.4 degrees off with 45 deg turn)
 // 2.1, 9.2 (.2 deg off with 45 deg turn)
 // 2.3, 0 (.5 deg off with 45 deg turn)
@@ -63,9 +64,10 @@ const float rpm = 450;
 const float slew = 40;
 const bool mirrored = color == BLUE;
 
-Chassis chassis{leftMotors,       rightMotors,      trackWidth, wheelDiameter,    rpm,
-                twoWheelOdometry, lateralPID,       angularPID, lateralLargeExit, lateralSmallExit,
-                angularLargeExit, angularSmallExit, slew,       mirrored};
+Chassis chassis{
+    leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
+    twoWheelOdometry, lateralPID,       curvePID,         angularPID,    lateralLargeExit,
+    lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
 #define INTAKE_PORT 15
 #define INTAKE_OPTICAL_PORT 14

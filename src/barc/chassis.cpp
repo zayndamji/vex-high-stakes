@@ -14,12 +14,12 @@ using namespace barc;
 
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
                  float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
-                 PID &angularPID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
-                 ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew,
-                 bool mirrored)
+                 PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
+                 ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
+                 ExitCondition &angularSmallExit, float slew, bool mirrored)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
       wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
-      angularPID(angularPID), lateralLargeExit(lateralLargeExit),
+      curvePID(curvePID), angularPID(angularPID), lateralLargeExit(lateralLargeExit),
       lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
       angularSmallExit(angularSmallExit), slew(slew), mirrored(mirrored){};
 
@@ -156,7 +156,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   lateralPID.reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  angularPID.reset();
+  curvePID.reset();
 
   // initialize vars used between iterations
   Pose lastPose = twoWheelOdometry.getPose();
@@ -208,7 +208,7 @@ void Chassis::moveToPointInternal(Movement movement) {
 
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
-    float angularOut = angularPID.update(radToDeg(angularError));
+    float angularOut = curvePID.update(radToDeg(angularError));
     // printf("out-%f, %f", lateralOut, angularOut);
 
     if (close)
