@@ -4,11 +4,11 @@ using namespace barc;
 
 void skills() {
   // setup auton
-  twoWheelOdometry.setPose({-57, 0, 90}, false);
+  twoWheelOdometry.setPose({-52.75, 0, 90}, false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   // score preload on red alliance stake
-  chassis.moveToPoint(-63, 0, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 1})
+  chassis.moveToPoint(-64, 0, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 1})
       .waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.move(0);
@@ -21,7 +21,7 @@ void skills() {
       .waitUntilDone();
 
   // clamp onto mobile goal 4
-  chassis.moveToPoint(-48, -22, {.forwards = false, .voltMax = 60, .voltMin = 5, .exitRange = 1})
+  chassis.moveToPoint(-48, -22, {.forwards = false, .voltMax = 50, .voltMin = 5, .exitRange = 1})
       .waitUntilDistance(17);
   toggle_clamp(true);
   chassis.waitUntilDone();
@@ -31,8 +31,7 @@ void skills() {
   chassis.turnToPoint(-27, -24, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-27, -24, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(0, -40, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(0, -40, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(21, -45, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(0, -40, {.voltMax = 127, .voltMin = 60, .exitRange = 3}).waitUntilDone();
   chassis.moveToPoint(21, -45, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
 
@@ -42,14 +41,17 @@ void skills() {
   chassis.moveToPoint(0, -58, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   arm.setState(LOADING);
   chassis.turnToHeading(180, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.move(0);
   pros::delay(700);
   intake.setDirection(STOPPED);
 
   // score ring 23 on neutral stake
-  chassis.move(80);
+  //   chassis.move(80);
   intake.setDirection(REVERSE);
   pros::delay(60);
   intake.setDirection(STOPPED);
+  chassis.move(0);
+  return;
   arm.setState(SCORING_NEUTRAL);
   pros::delay(800);
   chassis.move(0);
