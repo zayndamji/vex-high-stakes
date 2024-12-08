@@ -2,7 +2,7 @@
 
 const AllianceColor color = RED;
 const AutonType autonType = NEGATIVE;
-const MatchType matchType = QUALS;
+const MatchType matchType = SKILLS;
 const RiskLevel riskLevel = RUSH;
 const bool withAllianceStake = true;
 

@@ -15,33 +15,33 @@ void skills() {
   pros::delay(400);
 
   // move towards mobile goal 4
-  chassis.moveToPoint(-48, 0, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, 0, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.turnToPoint(-48, -22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
+  chassis.turnToPoint(-48, -22, {.forwards = false, .voltMax = 127, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
 
   // clamp onto mobile goal 4
-  chassis.moveToPoint(-48, -22, {.forwards = false, .voltMax = 50, .voltMin = 5, .exitRange = 1})
+  chassis.moveToPoint(-48, -22, {.forwards = false, .voltMax = 60, .voltMin = 5, .exitRange = 1})
       .waitUntilDistance(17);
   toggle_clamp(true);
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
 
   // intake and score rings 14, 19
-  chassis.turnToPoint(-27, -24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-27, -24, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-27, -24, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(0, -40, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(0, -40, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(0, -40, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(21, -45, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(21, -45, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(21, -45, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
 
   // intake ring 23
-  chassis.turnToPoint(1, -58, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(0, -58, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(1, -58, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(0, -58, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   arm.setState(LOADING);
-  chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(700);
   intake.setDirection(STOPPED);
 
@@ -60,28 +60,29 @@ void skills() {
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
 
-  chassis.moveToPoint(0, -57, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(0, -47, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
+  chassis.turnToPoint(0, -48, {.forwards = false, .voltMax = 127, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
-  chassis.moveToPoint(0, -47, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
+  chassis.moveToPoint(0, -48, {.forwards = false, .voltMax = 127, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
 
   // score rings 18, 17, 16, 22
-  chassis.turnToPoint(-24, -47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -47, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-45, -47, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, -48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-45, -48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(400);
-  chassis.moveToPoint(-58, -47, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-46, -58, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-58, -48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-46, -58, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, -58, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // place goal in corner
-  chassis.turnToHeading(70, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(70, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(800);
   chassis.move(-90);
   toggle_clamp();
   pros::delay(300);
   chassis.move(0);
+
+  return;
 
   // clamp onto mobile goal 3
   chassis.turnToPoint(-48, -48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
