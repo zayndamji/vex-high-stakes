@@ -92,6 +92,11 @@ void autonomous() {
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToHeading(45).waitUntilDone();
+  // chassis.move(0);
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
   if (matchType == SKILLS) {
     skills();
