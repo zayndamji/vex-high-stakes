@@ -41,7 +41,10 @@ pros::IMU imu{IMU_PORT};
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu};
 
 PID lateralPID{9, 0, 40};
-PID angularPID{3.9, 0, 30};
+// 2, 9 (.4 degrees off with 45 deg turn)
+// 2.1, 9.2 (.2 deg off with 45 deg turn)
+// 2.3, 0 (.5 deg off with 45 deg turn)
+PID angularPID{2.1, 0, 9};
 
 ExitCondition angularSmallExit{
     5,   // small error range, in degrees
