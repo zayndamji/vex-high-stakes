@@ -161,12 +161,12 @@ void Chassis::moveToPointInternal(Movement movement) {
   bool close = false;
   float prevLateralOut = 0; // previous lateral power
   float prevAngularOut = 0; // previous angular power
-  const int compState = pros::competition::get_status();
-  std::optional<bool> prevSide = std::nullopt;
 
   // calculate target pose in standard form
   Pose target(movement.x, movement.y);
   target.theta = lastPose.angle(target);
+
+  printf("Starting movement to %f, %f\n", movement.x, movement.y);
 
   // main loop
   while (!timer.isDone() &&
@@ -188,16 +188,9 @@ void Chassis::moveToPointInternal(Movement movement) {
       movement.voltMax = fmax(fabs(prevLateralOut), 60);
     }
 
-    // motion chaining
-    const bool side = (pose.y - target.y) * -sin(target.theta) <=
-                      (pose.x - target.x) * cos(target.theta) + movement.exitRange;
-    if (prevSide == std::nullopt)
-      prevSide = side;
-    const bool sameSide = side == prevSide;
     // exit if close
-    if (!sameSide && movement.voltMin != 0)
+    if (pose.distance(target) < movement.exitRange && movement.voltMin != 0)
       break;
-    prevSide = side;
 
     // calculate error
     const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
@@ -259,6 +252,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   }
 
   printf("Finished movement to %f, %f\n", movement.x, movement.y);
+  printf("Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
 }
 
 void Chassis::turnToPointInternal(Movement movement) {
@@ -342,6 +336,10 @@ void Chassis::turnToPointInternal(Movement movement) {
 
     pros::c::task_delay_until(&last, 10);
   }
+
+  printf("Finished turn to point %f, %f\n", movement.x, movement.y);
+  Pose pose = odometry.getPose();
+  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
 
 void Chassis::turnToHeadingInternal(Movement movement) {
@@ -421,6 +419,10 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
     pros::c::task_delay_until(&last, 10);
   }
+
+  printf("Finished turn to heading %f\n", movement.theta);
+  Pose pose = odometry.getPose();
+  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
 
 void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }
