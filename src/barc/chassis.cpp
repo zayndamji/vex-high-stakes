@@ -274,7 +274,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   std::optional<bool> clockwise = std::nullopt;
 
   float motorPower;
-  float prevMotorPower = 0;
+  // float prevMotorPower = 0;
 
   bool settling = false;
 
@@ -335,7 +335,7 @@ void Chassis::turnToPointInternal(Movement movement) {
     // if (!clockwise && motorPower > 0)
     //   motorPower = 0;
 
-    prevMotorPower = motorPower;
+    // prevMotorPower = motorPower;
 
     // printf("del=%f,tar=%f,pow=%f\n", deltaTheta, targetTheta, motorPower);
 
@@ -358,11 +358,11 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
   Timer timer(movement.timeout);
   float startTheta = odometry.getPose().theta;
-  std::optional<float> prevRawDeltaTheta = std::nullopt;
-  std::optional<float> prevDeltaTheta = std::nullopt;
+  float prevDeltaTheta;
+  std::optional<bool> clockwise = std::nullopt;
 
   float motorPower;
-  float prevMotorPower = 0;
+  // float prevMotorPower = 0;
 
   bool settling = false;
 
@@ -384,19 +384,16 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
     // check if settling
     const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
-    if (prevRawDeltaTheta == std::nullopt)
-      prevRawDeltaTheta = rawDeltaTheta;
-    if (sgn(rawDeltaTheta) != sgn(prevRawDeltaTheta))
-      settling = true;
-    prevRawDeltaTheta = rawDeltaTheta;
 
     // calculate deltaTheta
     if (settling)
       deltaTheta = angleError(targetTheta, pose.theta, false);
     else
       deltaTheta = angleError(targetTheta, pose.theta, false);
-    if (prevDeltaTheta == std::nullopt)
-      prevDeltaTheta = deltaTheta;
+
+    prevDeltaTheta = deltaTheta;
+    if (clockwise == std::nullopt)
+      clockwise = deltaTheta > 0;
 
     // motion chaining
     if (movement.voltMin != 0 && fabs(deltaTheta) < movement.exitRange)
@@ -414,13 +411,16 @@ void Chassis::turnToHeadingInternal(Movement movement) {
       motorPower = movement.voltMax;
     else if (motorPower < -movement.voltMax)
       motorPower = -movement.voltMax;
-    if (fabs(deltaTheta) > 20)
-      motorPower = slewValue(motorPower, prevMotorPower, slew);
+
+    // if (fabs(deltaTheta) > 20)
+    //   motorPower = slewValue(motorPower, prevMotorPower, slew);
+
     if (motorPower < 0 && motorPower > -movement.voltMin)
       motorPower = -movement.voltMin;
     else if (motorPower > 0 && motorPower < movement.voltMin)
       motorPower = movement.voltMin;
-    prevMotorPower = motorPower;
+
+    // prevMotorPower = motorPower;
 
     // move the drivetrain
     leftMotors.move(motorPower);
