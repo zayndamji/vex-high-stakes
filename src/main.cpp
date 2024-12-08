@@ -74,6 +74,25 @@ void autonomous() {
   arm.setTaskEnabled(true);
   arm.setEnabled(true);
 
+  // testing basic movement
+  // chassis.moveToPoint(0, 24).waitUntilDone();
+  // chassis.move(0);
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
+  // testing basic turns
+  // chassis.turnToPoint(24, 24).waitUntilDone();
+  // chassis.move(0);
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToPoint(-24, 24).waitUntilDone();
+  // chassis.move(0);
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
   if (matchType == SKILLS) {
     skills();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
