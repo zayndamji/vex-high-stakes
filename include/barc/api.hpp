@@ -1,5 +1,6 @@
 #include "arm.hpp"
 #include "chassis.hpp"
+#include "distance.hpp"
 #include "exitCondition.hpp"
 #include "intake.hpp"
 #include "odom.hpp"
