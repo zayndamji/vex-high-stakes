@@ -3,13 +3,13 @@
 
 using namespace barc;
 
-int armPosition[] = {
-    2,   // IDLE_DOWN
-    24,  // LOADING
-    149, // SCORING_NEUTRAL
-    240, // SCORING_ALLIANCE
-    100, // IDLE_UP
-    50,  // ABOVE_LOADING
+float armPosition[] = {
+    2,    // IDLE_DOWN
+    26.5, // LOADING
+    149,  // SCORING_NEUTRAL
+    240,  // SCORING_ALLIANCE
+    100,  // IDLE_UP
+    50,   // ABOVE_LOADING
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
@@ -71,9 +71,9 @@ void Arm::moveArm() {
   double aimedPosition = armPosition[state];
 
   double diff = currentPosition - aimedPosition;
-  double speed = -((diff / 30.0) * 127); // P loop
+  double speed = -((diff / 60.0) * 127); // P loop
 
-  if (std::abs(diff) > 1) {
+  if (std::abs(diff) > 0.5) {
     motors.move(speed);
   } else {
     motors.move(0);
