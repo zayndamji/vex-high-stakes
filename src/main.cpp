@@ -17,6 +17,8 @@ void initialize() {
   }
   printf("Inertial calibrated.\n");
 
+  pros::delay(100);
+
   twoWheelOdometry.run();
   chassis.run();
   intake.run();
