@@ -165,6 +165,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   bool close = false;
   float prevLateralOut = 0; // previous lateral power
   float prevAngularOut = 0; // previous angular power
+  std::optional<bool> prevSide = std::nullopt;
 
   // calculate target pose in standard form
   Pose target(movement.x, movement.y);
@@ -192,10 +193,16 @@ void Chassis::moveToPointInternal(Movement movement) {
       movement.voltMax = fmax(fabs(prevLateralOut), 60);
     }
 
+    // motion chaining
+    const bool side = (pose.y - target.y) * -sin(target.theta) <=
+                      (pose.x - target.x) * cos(target.theta) + movement.exitRange;
+    if (prevSide == std::nullopt)
+      prevSide = side;
+    const bool sameSide = side == prevSide;
     // exit if close
-    if (pose.distance(target) < movement.exitRange &&
-        (movement.voltMin != 0 || movement.exitRange != 0))
+    if (!sameSide && movement.voltMin != 0)
       break;
+    prevSide = side;
 
     // calculate error
     const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
@@ -211,8 +218,6 @@ void Chassis::moveToPointInternal(Movement movement) {
     float angularOut = curvePID.update(radToDeg(angularError));
     // printf("out-%f, %f", lateralOut, angularOut);
 
-    if (close)
-      angularOut = angularOut * 0.1;
     if (distTarget < 2) {
       angularOut = 0;
     }
@@ -254,7 +259,10 @@ void Chassis::moveToPointInternal(Movement movement) {
     }
 
     // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
-    // pose.y);
+    //        pose.y);
+
+    if (fabs(leftPower) < 2 && fabs(rightPower) < 2)
+      break;
 
     // move the drivetrain
     leftMotors.move(leftPower);
