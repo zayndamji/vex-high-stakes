@@ -1,5 +1,6 @@
 #pragma once
 
+#include "barc/distance.hpp"
 #include "barc/pose.hpp"
 #include "barc/trackingWheel.hpp"
 #include "pros/imu.hpp"
@@ -8,7 +9,8 @@ namespace barc {
 
 class Odometry {
 public:
-  Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu);
+  Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu,
+           DistanceOdometry &distance);
   Pose getPose(bool radians = false, bool standardPos = false);
   void setPose(Pose pose, bool radians);
   void update();
@@ -18,6 +20,7 @@ private:
   TrackingWheel &vertical;
   TrackingWheel &horizontal;
   pros::Imu &imu;
+  DistanceOdometry &distance;
 
   float prevVertical = 0;
   float prevHorizontal = 0;

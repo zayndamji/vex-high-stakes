@@ -1,12 +1,14 @@
 #include "barc/odom.hpp"
+#include "barc/distance.hpp"
 #include "barc/util.hpp"
 #include "pros/rtos.h"
 #include "pros/rtos.hpp"
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu)
-    : vertical(vertical), horizontal(horizontal), imu(imu) {}
+Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu,
+                   DistanceOdometry &distance)
+    : vertical(vertical), horizontal(horizontal), imu(imu), distance(distance) {}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
   Pose pose = odomPose;
@@ -76,6 +78,8 @@ void Odometry::update() {
   odomPose.x += localX * -cos(avgHeading);
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
+
+  odomPose = distance.updateOdometry(odomPose);
 
   // printf("%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | "
   //        "%.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n",
