@@ -38,7 +38,12 @@ TrackingWheel horizontalWheel{&horizontal, 2.75, HORIZONTAL_DISTANCE};
 
 pros::IMU imu{IMU_PORT};
 
-Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu};
+#define FRONT_DISTANCE_PORT 18
+
+pros::Distance front_distance{FRONT_DISTANCE_PORT};
+DistanceOdometry distanceOdometry{front_distance};
+
+Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
 PID lateralPID{9, 0, 40};
 PID curvePID{3.9, 0, 30};
@@ -129,7 +134,3 @@ void toggle_odom_lift(bool enabled) {
   odom_lift_enabled = enabled;
   odom_lift.set_value(enabled);
 }
-
-#define FRONT_DISTANCE_PORT 18
-
-pros::Distance front_distance{FRONT_DISTANCE_PORT};

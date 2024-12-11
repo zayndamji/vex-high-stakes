@@ -2,6 +2,7 @@
 
 #include "barc/arm.hpp"
 #include "barc/chassis.hpp"
+#include "barc/distance.hpp"
 #include "barc/intake.hpp"
 #include "pros/adi.hpp"
 #include "pros/distance.hpp"
@@ -33,3 +34,4 @@ void toggle_odom_lift();
 void toggle_odom_lift(bool enabled);
 
 extern pros::Distance front_distance;
+extern barc::DistanceOdometry distanceOdometry;
