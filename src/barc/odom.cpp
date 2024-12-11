@@ -29,7 +29,6 @@ void Odometry::setPose(Pose pose, bool radians) {
 void Odometry::update() {
   // get the current sensor values
   float verticalRaw = vertical.getDistanceTraveled();
-  ;
   float horizontalRaw = horizontal.getDistanceTraveled();
   float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
 
