@@ -30,16 +30,16 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   const float distanceFromFieldWallToCenter = 65.75;
   float distanceToCenterOfField = distanceFromFieldWallToCenter - distanceToWall;
 
-  printf("%f, %f, %f, %f\n", angledDistanceToWall, angleDiff, distanceToWall,
-         distanceToCenterOfField);
+  // printf("%f, %f, %f, %f\n", angledDistanceToWall, angleDiff, distanceToWall,
+  //        distanceToCenterOfField);
 
-  if ((fabs(heading - 0) < 10 || fabs(360 - heading) < 10) && currentPose.y > 0) {
+  if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.y > 0) {
     return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 90) < 10 && currentPose.x > 0) {
+  } else if (fabs(heading - 90) < 5 && currentPose.x > 0) {
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 180) < 10 && currentPose.y < 0) {
+  } else if (fabs(heading - 180) < 5 && currentPose.y < 0) {
     return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 270) < 10 && currentPose.x < 0) {
+  } else if (fabs(heading - 270) < 5 && currentPose.x < 0) {
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
   }
 
