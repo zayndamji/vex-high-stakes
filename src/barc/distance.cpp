@@ -8,12 +8,10 @@ using namespace barc;
 DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance) {}
 
 Pose DistanceOdometry::updateOdometry(Pose currentPose) {
-  float angledDistanceToWall = mmToIn(distance.get_distance());
-
-  if (angledDistanceToWall > 36)
+  if (fabs(currentPose.x) < 48 && fabs(currentPose.y) < 48)
     return currentPose;
 
-  double heading = currentPose.theta;
+  float heading = currentPose.theta;
 
   float angleDiff = fmod(heading, 90);
   if (angleDiff > 45)
@@ -23,21 +21,25 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (angleDiff > 5)
     return currentPose;
 
-  float actualDistanceToWall = angledDistanceToWall * cosf(degToRad(angleDiff));
+  float angledDistanceToWall = mmToIn(distance.get_distance());
+  float distanceToWall = angledDistanceToWall * cosf(degToRad(angleDiff));
+
+  if (distanceToWall > 24)
+    return currentPose;
 
   const float distanceFromFieldWallToCenter = 65.75;
-  float distanceToCenterOfField = distanceFromFieldWallToCenter - actualDistanceToWall;
+  float distanceToCenterOfField = distanceFromFieldWallToCenter - distanceToWall;
 
-  printf("%f, %f, %f, %f\n", angledDistanceToWall, angleDiff, actualDistanceToWall,
+  printf("%f, %f, %f, %f\n", angledDistanceToWall, angleDiff, distanceToWall,
          distanceToCenterOfField);
 
-  if (fabs(heading - 0) < 10 || fabs(360 - heading) < 10) {
+  if ((fabs(heading - 0) < 10 || fabs(360 - heading) < 10) && currentPose.y > 0) {
     return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 90) < 10) {
+  } else if (fabs(heading - 90) < 10 && currentPose.x > 0) {
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 180) < 10) {
+  } else if (fabs(heading - 180) < 10 && currentPose.y < 0) {
     return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 270) < 10) {
+  } else if (fabs(heading - 270) < 10 && currentPose.x < 0) {
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
   }
 
