@@ -66,14 +66,16 @@ void skills() {
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.moveToPoint(-24, -47, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(-58, -47, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-58, -47, {.voltMax = 80}).waitUntilDone();
+  pros::delay(200);
   chassis.turnToPoint(-46, -58, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, -58, {.exitRange = 2}).waitUntilDone();
 
   // place goal in corner
-  chassis.turnToPoint(-56, -56, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-56, -56, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-57, -62, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-57, -62, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.move(0);
+  pros::delay(500);
   toggle_clamp();
   pros::delay(200);
 
@@ -82,7 +84,8 @@ void skills() {
   chassis.moveToPoint(-48, -48, {.exitRange = 2}).waitUntilDone();
   chassis.turnToPoint(-48, 6, {.forwards = false}).waitUntilDone();
   chassis.moveToPoint(-48, 6, {.forwards = false}).waitUntilDone();
-  chassis.moveToPoint(-48, 25, {.forwards = false, .voltMax = 40}).waitUntilDistance(14);
+  chassis.moveToPoint(-48, 25, {.forwards = false, .voltMax = 40, .exitRange = 1})
+      .waitUntilDistance(14);
   toggle_clamp();
   chassis.waitUntilDone();
 
@@ -113,17 +116,17 @@ void skills() {
   chassis.moveToPoint(-46, 58, {.exitRange = 2}).waitUntilDone();
 
   // place goal in corner
-  chassis.turnToPoint(-56, 56, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-56, 56, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-57, 62, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-57, 62, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.move(0);
   toggle_clamp();
   pros::delay(200);
 
-  chassis.turnToPoint(-1.5, 41).waitUntilDone();
-  chassis.moveToPoint(-1.5, 41, {.voltMax = 80}).waitUntilDone();
-  chassis.turnToPoint(0, 58).waitUntilDone();
+  chassis.turnToPoint(0.5, 41).waitUntilDone();
+  chassis.moveToPoint(0.5, 41, {.voltMax = 80}).waitUntilDone();
+  chassis.turnToPoint(0.5, 58).waitUntilDone();
   arm.setState(LOADING);
-  chassis.moveToPoint(0, 58).waitUntilDone();
+  chassis.moveToPoint(0.5, 58).waitUntilDone();
   chassis.turnToHeading(0).waitUntilDone();
   chassis.move(0);
   pros::delay(600);
