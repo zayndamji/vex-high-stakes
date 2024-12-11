@@ -7,7 +7,11 @@ using namespace barc;
 
 DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance) {}
 
+int prevTime = pros::millis();
 Pose DistanceOdometry::updateOdometry(Pose currentPose) {
+  if (pros::millis() - prevTime < 5000)
+    return currentPose;
+
   if (fabs(currentPose.x) < 48 && fabs(currentPose.y) < 48)
     return currentPose;
 
@@ -30,16 +34,25 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   const float distanceFromFieldWallToCenter = 65.75;
   float distanceToCenterOfField = distanceFromFieldWallToCenter - distanceToWall;
 
-  // printf("%f, %f, %f, %f\n", angledDistanceToWall, angleDiff, distanceToWall,
-  //        distanceToCenterOfField);
-
   if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.y > 0) {
+    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    prevTime = pros::millis();
     return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
   } else if (fabs(heading - 90) < 5 && currentPose.x > 0) {
+    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    prevTime = pros::millis();
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
   } else if (fabs(heading - 180) < 5 && currentPose.y < 0) {
+    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    prevTime = pros::millis();
     return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
   } else if (fabs(heading - 270) < 5 && currentPose.x < 0) {
+    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    prevTime = pros::millis();
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
   }
 
