@@ -28,6 +28,7 @@ void Odometry::setPose(Pose pose, bool radians) {
     odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
 }
 
+// int j = 0;
 void Odometry::update() {
   // get the current sensor values
   float verticalRaw = vertical.getDistanceTraveled();
@@ -79,7 +80,14 @@ void Odometry::update() {
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
 
-  odomPose = distance.updateOdometry(odomPose);
+  setPose(distance.updateOdometry(getPose()), false);
+
+  // if (j == 100) {
+  //   printf("(%f, %f, %f)\n", odomPose.x, odomPose.y, odomPose.theta);
+  //   j = 0;
+  // } else {
+  //   j++;
+  // }
 
   // printf("%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | "
   //        "%.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n",
