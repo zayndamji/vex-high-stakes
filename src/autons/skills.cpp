@@ -60,20 +60,22 @@ void skills() {
   chassis.moveToPoint(24, -48, {.exitRange = 2}).waitUntilDone();
 
   // score rings 18, 17, 16, 22
-  chassis.turnToPoint(-24, -47);
+  chassis.turnToPoint(-24, -46.5);
   pros::delay(200);
   intake.setDirection(STOPPED);
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -47, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(-58, -47, {.voltMax = 80}).waitUntilDone();
-  pros::delay(200);
+  chassis.moveToPoint(-24, -46.5, {.exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-48, -46.5, {.voltMax = 60}).waitUntilDone();
+  pros::delay(400);
+  chassis.moveToPoint(-58, -46.5, {.voltMax = 60}).waitUntilDone();
+  pros::delay(600);
   chassis.turnToPoint(-46, -58, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, -58, {.exitRange = 2}).waitUntilDone();
 
   // place goal in corner
-  chassis.turnToPoint(-57, -62, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-57, -62, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-56, -60.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-56, -60.5, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.move(0);
   pros::delay(500);
   toggle_clamp();
@@ -111,7 +113,6 @@ void skills() {
   chassis.moveToPoint(-44, 47, {.exitRange = 2}).waitUntilDone();
   pros::delay(400);
   chassis.moveToPoint(-58, 47, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-  pros::delay(300);
   chassis.turnToPoint(-46, 58, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, 58, {.exitRange = 2}).waitUntilDone();
 
@@ -123,12 +124,10 @@ void skills() {
   pros::delay(200);
 
   chassis.turnToPoint(0.5, 41).waitUntilDone();
-  chassis.moveToPoint(0.5, 41, {.voltMax = 80}).waitUntilDone();
-  chassis.turnToPoint(0.5, 58).waitUntilDone();
-  arm.setState(LOADING);
-  chassis.moveToPoint(0.5, 58).waitUntilDone();
+  chassis.moveToPoint(0.5, 41).waitUntilDone();
   chassis.turnToHeading(0).waitUntilDone();
-  chassis.move(0);
+  arm.setState(LOADING);
+  chassis.moveToPoint(twoWheelOdometry.getPose().x, 58).waitUntilDone();
   pros::delay(600);
   for (int i = 0; i < 2; i++) {
     intake.setDirection(STOPPED);
@@ -147,30 +146,27 @@ void skills() {
   pros::delay(200);
   arm.setState(IDLE_DOWN);
   chassis.waitUntilDone();
+
+  // intake ring 12 into arm
   intake.setDirection(FORWARDS);
-
-  return;
-
-  // move to other side
-  chassis.turnToPoint(0, 48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(0, 48, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-
-  // intake ring 12
-  chassis.turnToPoint(24, 24, {.voltMax = 127, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(24, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(200);
-  intake.setDirection(STOPPED);
+  arm.setState(LOADING);
+  chassis.turnToPoint(24, 24, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(24, 24, {.exitRange = 2}).waitUntilDone();
 
   // clamp onto mobile goal 3
-  chassis.turnToPoint(40, 8, {.forwards = false, .voltMax = 127, .voltMin = 10, .exitRange = 1})
-      .waitUntilDone();
-  chassis.moveToPoint(40, 8, {.forwards = false, .voltMax = 127, .voltMin = 40, .exitRange = 1})
-      .waitUntilDone();
-  chassis.moveToPoint(49, -1, {.forwards = false, .voltMax = 40, .voltMin = 10, .exitRange = 1})
-      .waitUntilDistance(9);
+  chassis.turnToPoint(50, -2, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(50, -2, {.forwards = false, .voltMax = 50}).waitUntilDistance(29);
   toggle_clamp();
+  arm.setState(IDLE_UP);
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
+
+  chassis.turnToHeading(90).waitUntilDone();
+  chassis.moveToPoint(54.5, twoWheelOdometry.getPose().y).waitUntilDone();
+  arm.setState(SCORING_ALLIANCE);
+  pros::delay(1000);
+
+  return;
 
   // score rings 9, 10, 8
   chassis.turnToPoint(44, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
