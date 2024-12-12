@@ -1,14 +1,19 @@
 #include "barc/distance.hpp"
 #include "barc/pose.hpp"
 #include "barc/util.hpp"
+#include "pros/rtos.hpp"
 #include <cmath>
 
 using namespace barc;
 
-DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance) {}
+DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance) {
+  prevTime = pros::millis();
+}
 
-int prevTime = pros::millis();
 Pose DistanceOdometry::updateOdometry(Pose currentPose) {
+  if (!enabled)
+    return currentPose;
+
   if (pros::millis() - prevTime < 5000)
     return currentPose;
 
@@ -58,3 +63,5 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
 
   return currentPose;
 }
+
+void DistanceOdometry::setEnabled(bool enabled) { this->enabled = enabled; }
