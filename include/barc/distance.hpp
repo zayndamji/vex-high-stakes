@@ -15,6 +15,7 @@ public:
 
 private:
   pros::Distance &distance;
+  uint32_t prevDistance = 0;
   uint32_t prevTime = pros::millis();
   bool enabled = false;
 };

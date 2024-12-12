@@ -11,6 +11,11 @@ DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance
 }
 
 Pose DistanceOdometry::updateOdometry(Pose currentPose) {
+  float angledDistanceToWallMm = distance.get_distance();
+  if (angledDistanceToWallMm == prevDistance)
+    return currentPose;
+  prevDistance = angledDistanceToWallMm;
+
   if (!enabled)
     return currentPose;
 
@@ -30,7 +35,7 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (angleDiff > 5)
     return currentPose;
 
-  float angledDistanceToWall = mmToIn(distance.get_distance());
+  float angledDistanceToWall = mmToIn(angledDistanceToWallMm);
   float distanceToWall = angledDistanceToWall * cosf(degToRad(angleDiff));
 
   if (distanceToWall > 24)
