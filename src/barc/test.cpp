@@ -1,6 +1,8 @@
 #include "barc/test.hpp"
 #include "config.hpp"
 #include "intake.hpp"
+#include "pros/misc.hpp"
+#include <cmath>
 
 using namespace barc;
 
@@ -35,4 +37,45 @@ void barc::colorSortTest(Chassis &chassis) {
   pros::delay(8000);
   chassis.move(0);
   intake.setDirection(STOPPED);
+}
+
+void barc::distanceTrack(Chassis &chassis, Odometry &odometry, pros::Controller &controller) {
+  double sumOfDistance = 0;
+  double oldX = 0, oldY = 0;
+  bool isEnabled = false;
+
+  while (true) {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+      Pose pose = odometry.getPose();
+      double error = sqrt(pow(pose.x, 2) + pow(pose.y, 2));
+      printf("%lf,(%lf %lf %lf),%lf\n", sumOfDistance, pose.x, pose.y, pose.theta, error);
+
+      odometry.setPose({0, 0, 0}, false);
+      sumOfDistance = 0;
+      oldX = 0;
+      oldY = 0;
+
+      isEnabled = !isEnabled;
+    }
+
+    if (!isEnabled) {
+      continue;
+    }
+
+    Pose pose = odometry.getPose();
+    double x = pose.x;
+    double y = pose.y;
+
+    sumOfDistance += sqrt(pow((x - oldX), 2) + pow((y - oldY), 2));
+
+    oldX = x;
+    oldY = y;
+
+    int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+    int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
+
+    chassis.arcade(leftY, leftX);
+
+    pros::delay(20);
+  }
 }
