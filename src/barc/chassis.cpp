@@ -218,7 +218,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     float angularOut = curvePID.update(radToDeg(angularError));
     // printf("out-%f, %f", lateralOut, angularOut);
 
-    if (distTarget < 2) {
+    if (distTarget < 4) {
       angularOut = 0;
     }
 
@@ -261,7 +261,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
     //        pose.y);
 
-    if (fabs(leftPower) < 2 && fabs(rightPower) < 2)
+    if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
       break;
 
     // move the drivetrain
