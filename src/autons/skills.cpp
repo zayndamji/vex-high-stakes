@@ -28,11 +28,11 @@ void skills() {
   // intake and score ring 14
   chassis.turnToPoint(-27, -24, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-27, -24, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(-1.5, -41).waitUntilDone();
-  chassis.moveToPoint(-1.5, -41).waitUntilDone();
-  chassis.turnToPoint(-1.5, -58).waitUntilDone();
+  chassis.turnToPoint(-1, -41).waitUntilDone();
+  chassis.moveToPoint(-1, -41).waitUntilDone();
+  chassis.turnToPoint(-1, -58).waitUntilDone();
   arm.setState(LOADING);
-  chassis.moveToPoint(-1.5, -58).waitUntilDone();
+  chassis.moveToPoint(-1, -58).waitUntilDone();
   chassis.turnToHeading(180).waitUntilDone();
   chassis.move(0);
   pros::delay(300);
@@ -63,16 +63,14 @@ void skills() {
   chassis.moveToPoint(24, -48, {.exitRange = 2}).waitUntilDone();
 
   // score rings 18, 17, 16, 22
-  chassis.turnToPoint(-24, -45);
-  pros::delay(200);
   intake.setDirection(STOPPED);
-  chassis.waitUntilDone();
+  chassis.turnToPoint(-24, -44.5).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -46, {.exitRange = 3}).waitUntilDone();
-  chassis.moveToPoint(-48, -46, {.voltMax = 60}).waitUntilDone();
+  chassis.moveToPoint(-24, -45.5, {.exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-48, -45.5, {.voltMax = 60}).waitUntilDone();
   pros::delay(400);
   // distanceOdometry.setEnabled(true);
-  chassis.moveToPoint(-58, -46, {.voltMax = 60}).waitUntilDone();
+  chassis.moveToPoint(-58, -45.5, {.voltMax = 60}).waitUntilDone();
   pros::delay(600);
   // distanceOdometry.setEnabled(false);
   chassis.turnToPoint(-46, -58, {.exitRange = 1}).waitUntilDone();
@@ -81,7 +79,6 @@ void skills() {
   // place goal in corner
   chassis.turnToPoint(-56, -60.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-56, -60.5, {.forwards = false, .exitRange = 2}).waitUntilDone();
-  pros::delay(600);
   toggle_clamp();
   pros::delay(200);
 
@@ -124,14 +121,14 @@ void skills() {
   chassis.moveToPoint(-46, 58, {.exitRange = 2}).waitUntilDone();
 
   // place goal in corner
-  chassis.turnToPoint(-55.5, 60.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-55.5, 60.5, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-54.5, 59.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-54.5, 59.5, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.move(0);
   toggle_clamp();
   pros::delay(200);
 
-  chassis.turnToPoint(-0.5, 41).waitUntilDone();
-  chassis.moveToPoint(-0.5, 41, {.voltMax = 80}).waitUntilDone();
+  chassis.turnToPoint(0, 44).waitUntilDone();
+  chassis.moveToPoint(0, 44).waitUntilDone();
   chassis.turnToHeading(0).waitUntilDone();
   arm.setState(LOADING);
   chassis.moveToPoint(twoWheelOdometry.getPose().x, 58).waitUntilDone();
@@ -165,38 +162,35 @@ void skills() {
   chassis.moveToPoint(24, 24, {.exitRange = 2}).waitUntilDone();
 
   // clamp onto mobile goal 3
-  chassis.turnToPoint(49, -1, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(49, -1, {.forwards = false, .voltMax = 50}).waitUntilDistance(29);
+  chassis.turnToPoint(48, -0.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(48, -0.5, {.forwards = false, .voltMax = 50}).waitUntilDistance(31);
   toggle_clamp();
   arm.setState(IDLE_UP);
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
 
   chassis.turnToHeading(90).waitUntilDone();
-  chassis.moveToPoint(56, twoWheelOdometry.getPose().y).waitUntilDone();
+  chassis.moveToPoint(58, twoWheelOdometry.getPose().y).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   // distanceOdometry.setEnabled(true);
   pros::delay(600);
   // distanceOdometry.setEnabled(false);
 
   // score rings
-  chassis.moveToPoint(44, 0, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(44, 0, {.forwards = false, .exitRange = 2}).waitUntilDone();
   arm.setState(IDLE_UP);
   chassis.turnToPoint(44, 24, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(44, 24, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(46, 46, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(46, 46, {.exitRange = 2}).waitUntilDone();
-
-  // score rings
-  chassis.moveToPoint(44, 40, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(58, 46, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(58, 46, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(50, 46, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(50, 46, {.exitRange = 2}).waitUntilDone();
 
   // score rings
   chassis.moveToPoint(48, 36, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.turnToPoint(60, 46, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(60, 46, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(48, 36, {.forwards = false, .exitRange = 2}).waitUntilDone();
+
+  // score rings
+  chassis.moveToPoint(44, 40, {.forwards = false, .exitRange = 3}).waitUntilDone();
   chassis.turnToPoint(24, 48, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(24, 48, {.exitRange = 2}).waitUntilDone();
 
@@ -205,10 +199,13 @@ void skills() {
   chassis.moveToPoint(46, 0, {.forwards = false, .exitRange = 2}).waitUntilDone();
   chassis.turnToPoint(24, -24, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(24, -24, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(24, -48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(24, -48, {.exitRange = 2}).waitUntilDone();
   chassis.turnToPoint(46, -48, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(46, -48, {.exitRange = 2}).waitUntilDone();
+
+  // score rings
+  chassis.moveToPoint(38, -44, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(46, -56, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(46, -56, {.exitRange = 2}).waitUntilDone();
 
   return;
 
