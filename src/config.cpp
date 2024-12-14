@@ -1,8 +1,8 @@
 #include "main.h"
 
 const AllianceColor color = RED;
-const AutonType autonType = NEGATIVE;
-const MatchType matchType = SKILLS;
+const AutonType autonType = POSITIVE;
+const MatchType matchType = QUALS;
 const RiskLevel riskLevel = RUSH;
 const bool withAllianceStake = true;
 

@@ -11,7 +11,7 @@ void positive_rush() {
   intake.setDirection(FORWARDS);
   chassis.waitUntilDone();
 
-  if (color == 0) {
+  if (color == RED) {
     chassis.moveToPoint(-16.5, -56.5, {.exitRange = 2});
     pros::delay(300);
     intake.setDirection(REVERSE);
@@ -53,9 +53,9 @@ void positive_rush() {
   chassis.moveToPoint(-24, -48, {.exitRange = 2}).waitUntilDone();
   intake.setDirection(STOPPED);
 
-  chassis.turnToPoint(-10, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-10, -40, {.forwards = false, .voltMax = 50, .exitRange = 1})
-      .waitUntilDistance(11);
+  chassis.turnToPoint(-10, -42, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10, -42, {.forwards = false, .voltMax = 50, .exitRange = 2})
+      .waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
@@ -63,12 +63,25 @@ void positive_rush() {
   chassis.moveToPoint(-24, -48, {.exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(-40, -34, {.exitRange = 2}).waitUntilDone();
   toggle_clamp();
-  intake.setDirection(STOPPED);
   chassis.moveToPoint(-40, -34, {.exitRange = 2}).waitUntilDone();
 
   chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -24, {.forwards = false, .voltMax = 60, .exitRange = 1})
+  chassis.moveToPoint(-24, -24, {.forwards = false, .voltMax = 60, .exitRange = 2})
       .waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
+
+  chassis.moveToPoint(-56, -40, {.exitRange = 2}).waitUntilDone();
+  toggle_doinker();
+  chassis.turnToHeading(200, {.exitRange = 2}).waitUntilDone();
+
+  chassis.move(60);
+  pros::delay(600);
+  chassis.move(0);
+
+  chassis.turnToHeading(110, {.exitRange = 2}).waitUntilDone();
+
+  chassis.move(60);
+  pros::delay(600);
+  chassis.move(0);
 }
