@@ -1,7 +1,5 @@
 #include "main.h"
 
-using namespace barc;
-
 void skills() {
   // setup auton
   twoWheelOdometry.setPose({-52.75, 0, 90}, false);

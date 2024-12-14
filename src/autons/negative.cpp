@@ -1,7 +1,5 @@
 #include "main.h"
 
-using namespace barc;
-
 void negative_rush() {
   // setup auton 6 X, 1.75 Y
   twoWheelOdometry.setPose({-54, 25, 270}, false);
