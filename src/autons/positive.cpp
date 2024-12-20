@@ -2,8 +2,11 @@
 
 void positive_rush() {
   // setup auton -5 X, -13 Y
-  twoWheelOdometry.setPose({-53, -61, 90}, false);
-  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+  if (color == RED) {
+    twoWheelOdometry.setPose({-53, -61, 90}, false);
+  } else {
+    twoWheelOdometry.setPose({53, -61, 90}, false);
+  }
 
   arm.setState(LOADING);
   chassis.moveToPoint(-40, -61, {.voltMin = 127, .exitRange = 3});
@@ -66,29 +69,108 @@ void positive_rush() {
   chassis.moveToPoint(-40, -34, {.exitRange = 2}).waitUntilDone();
 
   chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -24, {.forwards = false, .voltMax = 60, .exitRange = 2})
+  chassis.moveToPoint(-24, -24, {.forwards = false, .voltMax = 60, .exitRange = 1})
       .waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.moveToPoint(-56, -40, {.exitRange = 2}).waitUntilDone();
-  toggle_doinker();
-  chassis.turnToHeading(200, {.exitRange = 2}).waitUntilDone();
+  if (withAllianceStake) {
+    intake.setDirection(STOPPED);
+    chassis.turnToPoint(-45, -20, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-45, -20, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-48, -5.5, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-48, -5.5, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
+    pros::delay(400);
+    chassis.moveToPoint(-48, 6, {.exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-48, 1.5, {.forwards = false, .exitRange = 2}).waitUntilDone();
 
-  chassis.move(60);
-  pros::delay(600);
-  chassis.move(0);
+    chassis.turnToHeading(270, {.voltMax = 60, .exitRange = 1}).waitUntilDone();
+    pros::delay(50);
 
-  chassis.turnToHeading(110, {.exitRange = 2}).waitUntilDone();
+    // printf("%d\n", front_distance.get_distance());
+    double aimedX = twoWheelOdometry.getPose().x;
+    if (color == 1)
+      aimedX = -aimedX;
+    aimedX -= (front_distance.get_distance() - 340) / 25.4;
+    chassis.moveToPoint(aimedX, twoWheelOdometry.getPose().y, {.voltMax = 60, .exitRange = 1})
+        .waitUntilDone();
+    // printf("%d\n", front_distance.get_distance());
 
-  chassis.move(60);
-  pros::delay(600);
-  chassis.move(0);
+    arm.setState(IDLE_UP);
+
+    while (front_distance.get_distance() > 290) {
+      int diff = abs(front_distance.get_distance() - 290);
+
+      if (diff > 50) {
+        chassis.move(50);
+      } else {
+        chassis.move(20);
+      }
+
+      // printf("%d\n", front_distance.get_distance());
+
+      pros::delay(10);
+    }
+
+    chassis.move(0);
+    // printf("%d\n", front_distance.get_distance());
+
+    arm.setState(SCORING_ALLIANCE);
+    // printf("%d\n", front_distance.get_distance());
+    chassis.turnToHeading(270, {.voltMax = 60, .exitRange = 1}).waitUntilDone();
+    // printf("%d\n", front_distance.get_distance());
+
+    // wiggle
+    for (int i = 0; i < 2; i++) {
+      chassis.move(20, -20);
+      pros::delay(100);
+      chassis.move(-20, 20);
+      pros::delay(100);
+    }
+
+    if (matchType == 0) {
+      // touch pole
+      chassis.moveToPoint(-24, -18, {.forwards = false, .exitRange = 4});
+      pros::delay(300);
+      arm.setState(IDLE_DOWN);
+      chassis.waitUntilDone();
+      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+      chassis.moveToPoint(-22, 0, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+    } else {
+      // move towards center line
+      intake.setDirection(FORWARDS);
+      chassis.moveToPoint(-16, -36, {.forwards = false, .exitRange = 2});
+      pros::delay(500);
+      arm.setState(IDLE_DOWN);
+      chassis.waitUntilDone();
+    }
+  } else {
+    if (matchType == 0) {
+      // touch pole
+      chassis.moveToPoint(-24, -18, {.forwards = false, .exitRange = 4});
+      pros::delay(500);
+      arm.setState(IDLE_DOWN);
+      chassis.waitUntilDone();
+      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+      chassis.moveToPoint(-24, 0, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+    } else {
+      // move towards center line
+      intake.setDirection(FORWARDS);
+      chassis.moveToPoint(-16, -36, {.forwards = false, .exitRange = 1});
+      pros::delay(500);
+      arm.setState(IDLE_DOWN);
+      chassis.waitUntilDone();
+    }
+  }
 }
 
 void positive_safe() {
   // setup auton -10 in X from -48 in, +7 in Y from -24 in
-  twoWheelOdometry.setPose({-58, -17, 0}, false);
+  if (color == RED) {
+    twoWheelOdometry.setPose({-58, -17, 0}, false);
+  } else {
+    twoWheelOdometry.setPose({58, -17, 0}, false);
+  }
 
   arm.setState(LOADING);
   chassis.moveToPoint(-58, -9, {.exitRange = 2});
@@ -111,9 +193,9 @@ void positive_safe() {
   chassis.waitUntilDone();
 
   // turn and intake ring 9
-  chassis.turnToPoint(-24, -54, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -51, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -54, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-24, -51, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
   pros::delay(700);
 
   // drop goal M2
