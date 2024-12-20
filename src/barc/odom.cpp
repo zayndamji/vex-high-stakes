@@ -80,7 +80,7 @@ void Odometry::update() {
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
 
-  setPose(distance.updateOdometry(getPose()), false);
+  // setPose(distance.updateOdometry(getPose()), false);
 
   // if (j == 100) {
   //   printf("(%f, %f, %f)\n", odomPose.x, odomPose.y, odomPose.theta);
