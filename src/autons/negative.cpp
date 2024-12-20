@@ -141,10 +141,10 @@ void negative_safe() {
   }
 
   arm.setState(LOADING);
-  chassis.moveToPoint(-58, 9, {.exitRange = 2});
-  pros::delay(100);
-  intake.setDirection(FORWARDS);
+  chassis.moveToPoint(-58, 8, {.exitRange = 2});
   pros::delay(300);
+  intake.setDirection(FORWARDS);
+  pros::delay(1000);
   arm.setState(IDLE_UP);
   chassis.waitUntilDone();
 
@@ -153,9 +153,10 @@ void negative_safe() {
   pros::delay(400);
 
   // clamp onto mobile goal 2
-  chassis.moveToPoint(-36, 18, {.forwards = false, .voltMin = 40, .exitRange = 4}).waitUntilDone();
+  chassis.turnToPoint(-36, 18, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, 18, {.forwards = false, .voltMin = 30, .exitRange = 4}).waitUntilDone();
   arm.setState(IDLE_UP);
-  chassis.moveToPoint(-25, 26.5, {.forwards = false, .voltMax = 40, .exitRange = 2})
+  chassis.moveToPoint(-25, 26.5, {.forwards = false, .voltMax = 30, .exitRange = 2})
       .waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
@@ -183,7 +184,8 @@ void negative_safe() {
 
     if (matchType == 0) {
       // touch ladder
-      chassis.moveToPoint(-48, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-48, 0, {.forwards = false, .exitRange = 1}).waitUntilDone();
+      pros::delay(300);
       chassis.turnToPoint(-32, 0, {.exitRange = 1}).waitUntilDone();
       chassis.moveToPoint(-32, 0, {.exitRange = 1}).waitUntilDone();
       chassis.move(40);
