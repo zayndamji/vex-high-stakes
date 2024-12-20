@@ -1,9 +1,9 @@
 #include "main.h"
 
 const AllianceColor color = RED;
-const AutonType autonType = POSITIVE;
+const AutonType autonType = NEGATIVE;
 const MatchType matchType = QUALS;
-const RiskLevel riskLevel = RUSH;
+const RiskLevel riskLevel = SAFE;
 const bool withAllianceStake = true;
 
 #define LEFT_MOTOR_PORT_F -1

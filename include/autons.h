@@ -13,3 +13,4 @@ extern const bool withAllianceStake;
 void skills();
 void negative_rush();
 void positive_rush();
+void negative_safe();

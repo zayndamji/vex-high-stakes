@@ -127,3 +127,94 @@ void negative_rush() {
     }
   }
 }
+
+void negative_safe() {
+  // setup auton -10 in X from -48 in, -7 in Y from 24 in
+  twoWheelOdometry.setPose({-58, 17, 180}, false);
+
+  arm.setState(LOADING);
+  chassis.moveToPoint(-58, 9, {.exitRange = 2});
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(300);
+  arm.setState(IDLE_UP);
+  chassis.waitUntilDone();
+
+  arm.setState(SCORING_ALLIANCE);
+  chassis.turnToPoint(-72, 0, {.exitRange = 1}).waitUntilDone();
+  pros::delay(400);
+
+  // clamp onto mobile goal 2
+  chassis.moveToPoint(-36, 18, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
+  arm.setState(IDLE_UP);
+  chassis.moveToPoint(-25, 25, {.forwards = false, .voltMax = 50, .exitRange = 2})
+      .waitUntilDistance(8);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  // intake ring 2
+  chassis.turnToPoint(-11, 40, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis.moveToPoint(-11, 40, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-9, 51, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-9, 51, {.exitRange = 2}).waitUntilDone();
+
+  // intake ring 1
+  chassis.moveToPoint(-14, 36, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-24, 48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 48, {.exitRange = 2}).waitUntilDone();
+
+  if (withAllianceStake) {
+    // intake stack
+    chassis.turnToPoint(-48, 24, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-48, 24, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-48, 4, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-48, 4, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
+    chassis.moveToPoint(-48, -10, {.exitRange = 2}).waitUntilDone();
+
+    if (matchType == 0) {
+      // touch ladder
+      chassis.moveToPoint(-48, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.turnToPoint(-32, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-32, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.move(40);
+      pros::delay(400);
+      chassis.move(0);
+      arm.setState(IDLE_DOWN);
+    } else {
+      // move back from alliance stake
+      chassis.moveToPoint(-48, 12, {.exitRange = 2}).waitUntilDone();
+      pros::delay(1000);
+      arm.setState(IDLE_DOWN);
+
+      // drive to other side
+      chassis.turnToPoint(-60, -56, {.exitRange = 1}).waitUntilDone();
+      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+      chassis.moveToPoint(-60, -56, {.exitRange = 2}).waitUntilDone();
+      arm.setState(IDLE_DOWN);
+    }
+  } else {
+    if (matchType == 0) {
+      pros::delay(600);
+
+      // touch ladder
+      chassis.turnToPoint(-24, 12, {.exitRange = 1}).waitUntilDone();
+      pros::delay(400);
+      arm.setState(IDLE_DOWN);
+      chassis.moveToPoint(-24, 12, {.exitRange = 2}).waitUntilDone();
+      chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.move(40);
+      pros::delay(400);
+      chassis.move(0);
+    } else {
+      pros::delay(3500);
+      chassis.turnToPoint(-56, 24, {.exitRange = 1}).waitUntilDone();
+      arm.setState(IDLE_DOWN);
+      chassis.moveToPoint(-56, 24, {.exitRange = 2}).waitUntilDone();
+      intake.setDirection(STOPPED);
+      chassis.turnToPoint(-60, -56, {.exitRange = 1}).waitUntilDone();
+      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+      chassis.moveToPoint(-60, -56, {.exitRange = 2}).waitUntilDone();
+    }
+  }
+}
