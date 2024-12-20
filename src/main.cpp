@@ -130,8 +130,8 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setTaskEnabled(true);
-  intake.setColorSortEnabled(true);
+  intake.setTaskEnabled(false);
+  intake.setColorSortEnabled(false);
 
   arm.setTaskEnabled(false);
 
@@ -155,7 +155,7 @@ void opcontrol() {
       intake.setDirection(STOPPED);
     }
 
-    // intake.move();
+    intake.move();
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       arm.setEnabled(true);
