@@ -46,7 +46,7 @@ void skills() {
   arm.setState(SCORING_NEUTRAL);
 
   // score ring 23 on neutral stake
-  chassis.move(60);
+  chassis.move(30);
   pros::delay(800);
   chassis.move(0);
   pros::delay(100);
@@ -83,6 +83,12 @@ void skills() {
   // clamp onto mobile goal 3
   chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-48, -48, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-48, 0, {.forwards = false}).waitUntilDone();
+  chassis.moveToPoint(-48, 0, {.forwards = false, .voltMax = 20, .timeout = 7000}).waitUntilDone();
+  pros::delay(1000);
+  printf("{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
+         twoWheelOdometry.getPose().theta);
+  return;
   chassis.turnToPoint(-48, 6, {.forwards = false}).waitUntilDone();
   chassis.moveToPoint(-48, 6, {.forwards = false}).waitUntilDone();
   chassis.moveToPoint(-48, 25, {.forwards = false, .voltMax = 40, .exitRange = 1})
