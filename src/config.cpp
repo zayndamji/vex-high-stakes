@@ -1,6 +1,6 @@
 #include "main.h"
 
-const AllianceColor color = RED;
+const AllianceColor color = BLUE;
 const AutonType autonType = NEGATIVE;
 const MatchType matchType = QUALS;
 const RiskLevel riskLevel = SAFE;
@@ -43,6 +43,8 @@ pros::IMU imu{IMU_PORT};
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
 DistanceOdometry distanceOdometry{front_distance};
 
+const bool mirrored = color == BLUE;
+
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
 PID lateralPID{9, 0, 40};
@@ -67,7 +69,6 @@ const float trackWidth = 13.0625;
 const float wheelDiameter = 2.75;
 const float rpm = 450;
 const float slew = 10;
-const bool mirrored = color == BLUE;
 
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
