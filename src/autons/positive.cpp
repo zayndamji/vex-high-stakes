@@ -103,18 +103,18 @@ void positive_safe() {
   pros::delay(400);
 
   // clamp onto mobile goal 2
-  chassis.moveToPoint(-36, -18, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-36, -18, {.forwards = false, .voltMin = 40, .exitRange = 4}).waitUntilDone();
   arm.setState(IDLE_UP);
-  chassis.moveToPoint(-25, -25, {.forwards = false, .voltMax = 50, .exitRange = 2})
-      .waitUntilDistance(8);
+  chassis.moveToPoint(-25, -25, {.forwards = false, .voltMax = 40, .exitRange = 2})
+      .waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
 
   // turn and intake ring 9
-  chassis.turnToPoint(-24, -48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -54, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -48, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
-  pros::delay(400);
+  chassis.moveToPoint(-24, -54, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+  pros::delay(700);
 
   // drop goal M2
   chassis.turnToHeading(90, {.voltMin = 80, .exitRange = 1});
@@ -129,7 +129,7 @@ void positive_safe() {
   chassis
       .moveToPoint(-7.5, twoWheelOdometry.getPose().y,
                    {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(15);
+      .waitUntilDistance(13);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(400);
@@ -149,8 +149,9 @@ void positive_safe() {
 
     if (matchType == 0) {
       // touch pole
-      intake.setDirection(STOPPED);
       chassis.turnToPoint(-24, 0, {.exitRange = 4}).waitUntilDone();
+      pros::delay(400);
+      intake.setDirection(STOPPED);
       arm.setState(IDLE_DOWN);
       chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
       chassis.moveToPoint(-24, 0, {.voltMax = 60, .exitRange = 4}).waitUntilDone();

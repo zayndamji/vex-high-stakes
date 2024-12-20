@@ -108,6 +108,8 @@ void autonomous() {
     positive_rush();
   } else if (autonType == NEGATIVE && riskLevel == SAFE) {
     negative_safe();
+  } else if (autonType == POSITIVE && riskLevel == SAFE) {
+    positive_safe();
   }
 
   printf("Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));

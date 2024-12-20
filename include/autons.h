@@ -14,3 +14,4 @@ void skills();
 void negative_rush();
 void positive_rush();
 void negative_safe();
+void positive_safe();
