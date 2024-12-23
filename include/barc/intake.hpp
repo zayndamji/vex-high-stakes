@@ -23,6 +23,7 @@ public:
   AllianceColor get_current_color();
 
   void setTaskEnabled(bool taskEnabled);
+  bool getTaskEnabled();
   void run();
 
 private:

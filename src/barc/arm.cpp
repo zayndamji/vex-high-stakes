@@ -23,11 +23,18 @@ void Arm::setState(ArmState state) {
   if (!enabled)
     return;
 
+  // printf("%d, %d, %f, %f\n", this->state, state, armPosition[state], armPosition[this->state]);
+
   // run intake reverse when moving from loading position to any higher position
   if (this->state == LOADING && armPosition[state] > armPosition[this->state]) {
+    // printf("REVERSE\n");
     intake.setDirection(REVERSE);
+    if (!intake.getTaskEnabled())
+      intake.move();
     pros::delay(40);
     intake.setDirection(STOPPED);
+    if (!intake.getTaskEnabled())
+      intake.move();
   }
 
   this->state = state;

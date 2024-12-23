@@ -11,6 +11,8 @@ Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneu
 
 void Intake::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
+bool Intake::getTaskEnabled() { return taskEnabled; }
+
 void Intake::run() {
   if (intakeTask == nullptr) {
     intakeTask = new pros::Task{[&] {
