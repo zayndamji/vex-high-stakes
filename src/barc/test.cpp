@@ -6,7 +6,7 @@
 
 using namespace barc;
 
-void barc::trackDistance(Chassis &chassis, Odometry &odometry, int voltage, int ms) {
+void barc::trackDistanceOverDefinedTime(Chassis &chassis, Odometry &odometry, int voltage, int ms) {
   printf("Time (ms),X (in),Y (in),Theta (deg),Distance (in)\n");
 
   uint32_t start = pros::c::millis();
@@ -39,7 +39,8 @@ void barc::colorSortTest(Chassis &chassis) {
   intake.setDirection(STOPPED);
 }
 
-void barc::distanceTrack(Chassis &chassis, Odometry &odometry, pros::Controller &controller) {
+void barc::trackDistanceDriverControl(Chassis &chassis, Odometry &odometry,
+                                      pros::Controller &controller) {
   double sumOfDistance = 0;
   double oldX = 0, oldY = 0;
   bool isEnabled = false;
