@@ -146,7 +146,7 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_intake_piston();
+      toggle_doinker();
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
@@ -172,6 +172,7 @@ void opcontrol() {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
       arm.setEnabled(true);
       arm.setState(SCORING_NEUTRAL);
+      toggle_odom_lift(true);
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
