@@ -7,36 +7,36 @@ const RiskLevel riskLevel = SAFE;
 const bool withAllianceStake = true;
 
 #define LEFT_MOTOR_PORT_F -1
-#define LEFT_MOTOR_PORT_M 2
+#define LEFT_MOTOR_PORT_M -2
 #define LEFT_MOTOR_PORT_B -3
 
 pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B},
                             pros::MotorGears::blue,
                             pros::MotorUnits::degrees};
 
-#define RIGHT_MOTOR_PORT_F 13
-#define RIGHT_MOTOR_PORT_M -12
-#define RIGHT_MOTOR_PORT_B 11
+#define RIGHT_MOTOR_PORT_F 4
+#define RIGHT_MOTOR_PORT_M 5
+#define RIGHT_MOTOR_PORT_B 6
 
 pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B},
                              pros::MotorGears::blue,
                              pros::MotorUnits::degrees};
 
-#define VERTICAL_PORT 17
-#define VERTICAL_WHEEL_DIAMETER 2.75
-#define VERTICAL_DISTANCE -1.3125
+#define VERTICAL_PORT 12
+#define VERTICAL_WHEEL_DIAMETER 1.98
+#define VERTICAL_DISTANCE -0.875
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
-#define HORIZONTAL_PORT 19
-#define HORIZONTAL_WHEEL_DIAMETER 2.75
-#define HORIZONTAL_DISTANCE -2.375
+#define HORIZONTAL_PORT 13
+#define HORIZONTAL_WHEEL_DIAMETER 1.98
+#define HORIZONTAL_DISTANCE -3.25
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
-#define IMU_PORT 4
+#define IMU_PORT 11
 
 pros::IMU imu{IMU_PORT};
 
@@ -67,7 +67,7 @@ ExitCondition angularLargeExit{
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
 
-const float trackWidth = 13.0625;
+const float trackWidth = 12.125;
 const float wheelDiameter = 2.75;
 const float rpm = 450;
 const float slew = 10;
@@ -77,7 +77,7 @@ Chassis chassis{
     twoWheelOdometry, lateralPID,       curvePID,         angularPID,    lateralLargeExit,
     lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
-#define INTAKE_PORT 15
+#define INTAKE_PORT -8
 #define INTAKE_OPTICAL_PORT 14
 #define INTAKE_PISTON_PORT 'D'
 
@@ -95,14 +95,16 @@ void toggle_intake_piston(bool enabled) {
   intakePiston.set_value(enabled);
 }
 
-#define ARM_PORT 16
-#define ARM_ROTATION_PORT 20
+#define ARM_PORT_1 10
+#define ARM_PORT_2 -20
+#define ARM_ROTATION_PORT -9
 
-pros::MotorGroup armMotors{{ARM_PORT}, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::MotorGroup armMotors{
+    {ARM_PORT_1, ARM_PORT_2}, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION_PORT};
 Arm arm{armMotors, armRotation, intake};
 
-#define CLAMP_PORT 'A'
+#define CLAMP_PORT 'F'
 
 pros::adi::Pneumatics clamp{CLAMP_PORT, false};
 bool clamp_enabled = false;
