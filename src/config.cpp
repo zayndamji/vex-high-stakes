@@ -49,7 +49,7 @@ const bool mirrored = color == BLUE;
 
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
-PID lateralPID{9, 0, 40};
+PID lateralPID{9, 0, 44};
 PID curvePID{3.9, 0, 30};
 // 2, 9 (.4 degrees off with 45 deg turn)
 // 2.1, 9.2 (.2 deg off with 45 deg turn)
