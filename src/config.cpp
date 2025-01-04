@@ -2,7 +2,7 @@
 
 const AllianceColor color = RED;
 const AutonType autonType = NEGATIVE;
-const MatchType matchType = QUALS;
+const MatchType matchType = SKILLS;
 const RiskLevel riskLevel = SAFE;
 const bool withAllianceStake = true;
 
@@ -23,14 +23,14 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
                              pros::MotorUnits::degrees};
 
 #define VERTICAL_PORT 12
-#define VERTICAL_WHEEL_DIAMETER 1.98
+#define VERTICAL_WHEEL_DIAMETER 2
 #define VERTICAL_DISTANCE -0.875
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 #define HORIZONTAL_PORT 13
-#define HORIZONTAL_WHEEL_DIAMETER 1.98
+#define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -3.25
 
 pros::Rotation horizontal{HORIZONTAL_PORT};

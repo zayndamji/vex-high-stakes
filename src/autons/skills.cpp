@@ -2,7 +2,7 @@
 
 void skills() {
   // setup auton
-  twoWheelOdometry.setPose({-52.75, 0, 90}, false);
+  twoWheelOdometry.setPose({-41, 0, 90}, false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   // score preload on red alliance stake
@@ -84,8 +84,8 @@ void skills() {
   chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-48, -48, {.exitRange = 2}).waitUntilDone();
   chassis.turnToPoint(-48, 0, {.forwards = false}).waitUntilDone();
-  chassis.moveToPoint(-48, 0, {.forwards = false, .voltMax = 20, .timeout = 7000}).waitUntilDone();
-  pros::delay(1000);
+  chassis.moveToPoint(-48, 0, {.forwards = false, .voltMax = 70, .timeout = 7000}).waitUntilDone();
+  pros::delay(3000);
   printf("{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
          twoWheelOdometry.getPose().theta);
   return;

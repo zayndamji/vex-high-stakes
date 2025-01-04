@@ -129,6 +129,9 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+  printf("{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
+         twoWheelOdometry.getPose().theta);
+
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
@@ -138,6 +141,8 @@ void opcontrol() {
   arm.setTaskEnabled(false);
 
   pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
+  barc::trackDistanceDriverControl(chassis, twoWheelOdometry, controller);
 
   uint32_t last = pros::c::millis();
   while (true) {
