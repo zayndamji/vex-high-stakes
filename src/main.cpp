@@ -142,8 +142,6 @@ void opcontrol() {
 
   pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-  barc::trackDistanceDriverControl(chassis, twoWheelOdometry, controller);
-
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
