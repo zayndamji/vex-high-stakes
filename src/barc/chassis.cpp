@@ -245,6 +245,10 @@ void Chassis::moveToPointInternal(Movement movement) {
     if (!movement.forwards && -lateralOut < fabs(movement.voltMin) && lateralOut < 0)
       lateralOut = -fabs(movement.voltMin);
 
+    if (distTarget < 16) {
+      lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
+    }
+
     // update previous output
     prevAngularOut = angularOut;
     prevLateralOut = lateralOut;
