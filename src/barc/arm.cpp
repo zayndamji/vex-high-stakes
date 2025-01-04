@@ -4,12 +4,12 @@
 using namespace barc;
 
 float armPosition[] = {
-    2,    // IDLE_DOWN
-    24.5, // LOADING
-    149,  // SCORING_NEUTRAL
-    240,  // SCORING_ALLIANCE
-    100,  // IDLE_UP
-    70,   // ABOVE_LOADING
+    2,   // IDLE_DOWN
+    29,  // LOADING
+    149, // SCORING_NEUTRAL
+    240, // SCORING_ALLIANCE
+    100, // IDLE_UP
+    70,  // ABOVE_LOADING
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
