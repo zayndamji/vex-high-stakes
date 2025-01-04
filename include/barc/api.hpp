@@ -2,6 +2,7 @@
 #include "chassis.hpp"
 #include "distance.hpp"
 #include "exitCondition.hpp"
+#include "imu.hpp"
 #include "intake.hpp"
 #include "odom.hpp"
 #include "pid.hpp"

@@ -3,6 +3,7 @@
 #include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/distance.hpp"
+#include "barc/imu.hpp"
 #include "barc/intake.hpp"
 #include "pros/adi.hpp"
 #include "pros/distance.hpp"
@@ -11,7 +12,7 @@
 
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
-extern pros::IMU imu;
+extern barc::Inertial imu;
 
 extern barc::Chassis chassis;
 

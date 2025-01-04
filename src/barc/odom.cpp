@@ -101,7 +101,7 @@ void Odometry::run() {
     trackingTask = new pros::Task{[&] {
       prevVertical = vertical.getDistanceTraveled();
       prevHorizontal = horizontal.getDistanceTraveled();
-      prevImu = degToRad(reduce_negative_180_to_180(imu.get_heading()));
+      prevImu = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
 
       pros::delay(10);
 
