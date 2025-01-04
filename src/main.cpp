@@ -100,6 +100,18 @@ void autonomous() {
   // Pose pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
+  // testing long movement
+  // chassis.moveToPoint(0, 72).waitUntilDone();
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.moveToPoint(0, 0, {.forwards = false}).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
+  // return;
+
   if (matchType == SKILLS) {
     skills();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
