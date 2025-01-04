@@ -49,7 +49,8 @@ void barc::trackDistanceDriverControl(Chassis &chassis, Odometry &odometry,
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
       Pose pose = odometry.getPose();
       double error = sqrt(pow(pose.x, 2) + pow(pose.y, 2));
-      printf("%lf,(%lf %lf %lf),%lf\n", sumOfDistance, pose.x, pose.y, pose.theta, error);
+      printf("%lf,(%lf %lf %lf),%lf,%lf%%\n", sumOfDistance, pose.x, pose.y, pose.theta, error,
+             error / sumOfDistance * 100);
 
       odometry.setPose({0, 0, 0}, false);
       sumOfDistance = 0;
