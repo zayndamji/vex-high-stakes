@@ -1,12 +1,13 @@
 #include "barc/odom.hpp"
 #include "barc/distance.hpp"
+#include "barc/imu.hpp"
 #include "barc/util.hpp"
 #include "pros/rtos.h"
 #include "pros/rtos.hpp"
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, pros::Imu &imu,
+Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, Inertial &imu,
                    DistanceOdometry &distance)
     : vertical(vertical), horizontal(horizontal), imu(imu), distance(distance) {}
 
@@ -33,7 +34,7 @@ void Odometry::update() {
   // get the current sensor values
   float verticalRaw = vertical.getDistanceTraveled();
   float horizontalRaw = horizontal.getDistanceTraveled();
-  float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
+  float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_scaled_rotation()));
 
   if (imuRaw == infinity()) {
     // printf("IMU not calibrated.\n");
@@ -101,7 +102,7 @@ void Odometry::run() {
     trackingTask = new pros::Task{[&] {
       prevVertical = vertical.getDistanceTraveled();
       prevHorizontal = horizontal.getDistanceTraveled();
-      prevImu = degToRad(reduce_negative_180_to_180(imu.get_rotation()));
+      prevImu = degToRad(reduce_negative_180_to_180(imu.get_scaled_rotation()));
 
       pros::delay(10);
 
