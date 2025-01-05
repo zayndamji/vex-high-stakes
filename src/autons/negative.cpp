@@ -133,15 +133,15 @@ void negative_rush() {
 }
 
 void negative_safe() {
-  // setup auton -10 in X from -48 in, -7 in Y from 24 in
+  // setup auton -9 in X from -48 in, -7 in Y from 24 in
   if (color == RED) {
-    twoWheelOdometry.setPose({-58, 17, 180}, false);
+    twoWheelOdometry.setPose({-57, 17, 180}, false);
   } else {
-    twoWheelOdometry.setPose({58, 17, 180}, false);
+    twoWheelOdometry.setPose({57, 17, 180}, false);
   }
 
   arm.setState(LOADING);
-  chassis.moveToPoint(-58, 8, {.exitRange = 2});
+  chassis.moveToPoint(-58, 8);
   pros::delay(300);
   intake.setDirection(FORWARDS);
   pros::delay(1000);
@@ -149,12 +149,12 @@ void negative_safe() {
   chassis.waitUntilDone();
 
   arm.setState(SCORING_ALLIANCE);
-  chassis.turnToPoint(-72, 0, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-36, 18, {.forwards = false, .exitRange = 1}).waitUntilDone();
   pros::delay(400);
 
   // clamp onto mobile goal 2
-  chassis.turnToPoint(-36, 18, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-36, 18, {.forwards = false, .voltMin = 30, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-36, 16.5, {.forwards = false, .voltMin = 30, .exitRange = 4})
+      .waitUntilDone();
   arm.setState(IDLE_UP);
   chassis.moveToPoint(-25, 26.5, {.forwards = false, .voltMax = 30, .exitRange = 2})
       .waitUntilDistance(10);
