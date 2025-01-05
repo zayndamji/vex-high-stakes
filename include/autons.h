@@ -1,9 +1,17 @@
-// void autonSquareTest();
-// void autonFullFieldTest();
-void auton1();
-void auton1Safe();
-void auton2();
-void auton2Safe();
-void soloAutonWinPoint();
+#include "barc/intake.hpp"
+
+enum AutonType { NEGATIVE, POSITIVE, AWP };
+enum MatchType { QUALS, ELIMS, SKILLS };
+enum RiskLevel { SAFE, RUSH };
+
+extern const barc::AllianceColor color;
+extern const AutonType autonType;
+extern const MatchType matchType;
+extern const RiskLevel riskLevel;
+extern const bool withAllianceStake;
+
 void skills();
-void autonTest();
+void negative_rush();
+void positive_rush();
+void negative_safe();
+void positive_safe();

@@ -35,20 +35,14 @@
 #define PROS_USE_LITERALS
 
 #include "api.h"
-#include "lemlib/api.hpp"
 
 /**
  * You should add more #includes here
  */
 //#include "okapi/api.hpp"
-#include "arm.h"
-#include "intake.h"
-#include "config.h"
-#include "stopwatch.h"
-#include "selector.h"
 #include "autons.h"
-#include "drive.h"
-#include <map>
+#include "barc/api.hpp"
+#include "config.hpp"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
@@ -61,6 +55,7 @@
 // using namespace pros;
 // using namespace pros::literals;
 // using namespace okapi;
+using namespace barc;
 
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
@@ -86,4 +81,4 @@ void opcontrol(void);
 //#include <iostream>
 #endif
 
-#endif  // _PROS_MAIN_H_
+#endif // _PROS_MAIN_H_

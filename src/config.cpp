@@ -1,169 +1,138 @@
 #include "main.h"
 
-pros::Controller controller(pros::E_CONTROLLER_MASTER);
+const AllianceColor color = RED;
+const AutonType autonType = NEGATIVE;
+const MatchType matchType = QUALS;
+const RiskLevel riskLevel = SAFE;
+const bool withAllianceStake = true;
 
-pros::Optical optical(14);
-pros::Distance front_distance(18);
+#define LEFT_MOTOR_PORT_F -1
+#define LEFT_MOTOR_PORT_M -2
+#define LEFT_MOTOR_PORT_B -3
 
-pros::Motor leftMotorF(-1, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorM(2, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor leftMotorB(-3, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B},
+                            pros::MotorGears::blue,
+                            pros::MotorUnits::degrees};
 
-pros::Motor rightMotorF(13, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorM(-12, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor rightMotorB(11, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+#define RIGHT_MOTOR_PORT_F 4
+#define RIGHT_MOTOR_PORT_M 5
+#define RIGHT_MOTOR_PORT_B 6
 
-pros::MotorGroup leftMotorGroup {{ leftMotorF.get_port(), leftMotorM.get_port(), leftMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
-pros::MotorGroup rightMotorGroup {{ rightMotorF.get_port(), rightMotorM.get_port(), rightMotorB.get_port() }, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees};
+pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B},
+                             pros::MotorGears::blue,
+                             pros::MotorUnits::degrees};
 
-lemlib::Drivetrain drivetrain(&leftMotorGroup, // left motor group
-                              &rightMotorGroup, // right motor group
-                              13.0625, // left to right wheel (center of wheel)
-                              lemlib::Omniwheel::NEW_275, // using new 2.75" omnis
-                              450, // drivetrain rpm is 450
-                              2 // horizontal drift is 2
-);
+#define VERTICAL_PORT 12
+#define VERTICAL_WHEEL_DIAMETER 1.99
+#define VERTICAL_DISTANCE -0.875
 
-pros::IMU inertial(4);
+pros::Rotation vertical{VERTICAL_PORT};
+TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
-pros::Rotation horizontalEncoder(19);
-pros::Rotation verticalEncoder(17);
+#define HORIZONTAL_PORT 13
+#define HORIZONTAL_WHEEL_DIAMETER 1.99
+#define HORIZONTAL_DISTANCE -3.25
 
-lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_275, -2.375);
-lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_275, -1.3125);
+pros::Rotation horizontal{HORIZONTAL_PORT};
+TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
-lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel 1, set to null
-                            nullptr, // vertical tracking wheel 2, set to nullptr as we are using IMEs
-                            &horizontalTrackingWheel, // horizontal tracking wheel 1
-                            nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
-                            &inertial // inertial sensor
-);
+#define IMU_PORT 11
 
-// 7.0 10.0
-// 7.5 15.0
-// 8.0 22.0
-// 8.5 30.0
-// 9.0 38.0
-// 9.5 44.0
-lemlib::ControllerSettings lateralController(9, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              40, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
-                                              40 // maximum acceleration (slew)
-);
+Inertial imu{IMU_PORT, 360.27074483039};
 
-// OLD ROBOT (Robot 1)
-// 2.0 13.0
-// 2.5 20.0
-// 3.0 28.0
-// 3.5 32.0
-// 3.7 35.0
-// 4.0 30.0
-// all the above numbers are fake except for the last 2
+#define FRONT_DISTANCE_PORT 18
 
-// OLD ROBOT (Robot 1.5)
-// 4.0 30.0 DOESNT WORK
-// 3.7 28.0 DOESNT WORK
-// 3.5 28.0 WORKS
-// 3.7 32.0 DOESNT WORK
-// 3.6 30.0 WORKS
-// 3.7 31.0 DOESNT WORK
-// 3.7 33.0 DOESNT WORK
-// 3.7 30.0 WORKS, but overshoots
+pros::Distance front_distance{FRONT_DISTANCE_PORT};
+DistanceOdometry distanceOdometry{front_distance};
 
-// NEW ROBOT (Robot 2.0)
-// 3.5 28.0 WORKS
-// 3.7 28.0 WORKS
-// 3.8 28.0 WORKS
-// 3.9 28.0 WORKS
-// 3.9 30.0 WORKS
-lemlib::ControllerSettings angularController(3.9, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              30, // derivative gain (kD)
-                                              0, // anti windup
-                                              5, // small error range, in degrees
-                                              100, // small error range timeout, in milliseconds
-                                              10, // large error range, in degrees
-                                              200, // large error range timeout, in milliseconds
-                                              0 // maximum acceleration (slew)
-);
+const bool mirrored = color == BLUE;
 
-lemlib::Chassis chassis(drivetrain, // drivetrain settings
-                        lateralController, // lateral PID settings
-                        angularController, // angular PID settings
-                        sensors // odometry sensors
-);
+Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
-// pros::GPS leftGPS(1, inchesToMeters(-3), inchesToMeters(6.5));
-// pros::GPS rightGPS(9, inchesToMeters(0.25), inchesToMeters(6.5));
+PID lateralPID{9, 0, 44};
+PID curvePID{2.1, 0, 9};
+PID angularPID{2, 0, 7};
 
-pros::Motor intake(15, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+ExitCondition angularSmallExit{
+    2,   // small error range, in degrees
+    200, // small error range timeout, in milliseconds
+};
+ExitCondition angularLargeExit{
+    10, // large error range, in degrees
+    300 // large error range timeout, in milliseconds
+};
+ExitCondition lateralSmallExit{0.5, 300};
+ExitCondition lateralLargeExit{2, 600};
 
-int intakeDirection = 0;
-void toggle_intake(bool forwards) {
-  // press R1 to toggle intake forward
-	if (forwards && intakeDirection != 1) {
-		intakeDirection = 1;
-		return;
-	}
+const float trackWidth = 12.125;
+const float wheelDiameter = 2.75;
+const float rpm = 450;
+const float slew = 10;
 
-  // press L1 to toggle intake reverse
-	if (!forwards && intakeDirection != -1) {
-		intakeDirection = -1;
-		return;
-	}
+Chassis chassis{
+    leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
+    twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
+    lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
-	intakeDirection = 0;
+#define INTAKE_PORT -8
+#define INTAKE_OPTICAL_PORT 7
+#define INTAKE_PISTON_PORT 'D'
+
+pros::MotorGroup intakeMotors{{INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
+pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
+Intake intake{intakeMotors, intakeOptical, intakePiston, color};
+
+bool intake_piston_enabled = false;
+
+void toggle_intake_piston() { toggle_intake_piston(!intake_piston_enabled); }
+
+void toggle_intake_piston(bool enabled) {
+  intake_piston_enabled = enabled;
+  intakePiston.set_value(enabled);
 }
 
-pros::adi::Pneumatics clamp('A', false);
-bool clamp_state = false;
-void toggle_clamp() {
-  toggle_clamp(!clamp_state);
-}
-void toggle_clamp(bool new_state) {
-  clamp_state = new_state;
-  clamp.set_value(clamp_state);
-}
+#define ARM_PORT_1 10
+#define ARM_PORT_2 -20
+#define ARM_ROTATION_PORT -9
 
-// pros::adi::Pneumatics intakeRiser('C', false);
-// bool intakeRiserState = false;
-// void toggle_intake_riser() {
-//   intakeRiser.toggle();
-//   intakeRiserState = !intakeRiserState;
-// }
-// void toggle_intake_riser(bool new_state) {
-//   intakeRiser.set_value(new_state);
-//   intakeRiserState = new_state;
-// }
+pros::MotorGroup armMotors{
+    {ARM_PORT_1, ARM_PORT_2}, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Rotation armRotation{ARM_ROTATION_PORT};
+Arm arm{armMotors, armRotation, intake};
 
-pros::adi::Pneumatics doinker('H', false);
-bool doinker_state = false;
-void toggle_doinker() {
-  toggle_doinker(!doinker_state);
-}
-void toggle_doinker(bool new_state) {
-  doinker_state = new_state;
-  doinker.set_value(doinker_state);
+#define CLAMP_PORT 'F'
+
+pros::adi::Pneumatics clamp{CLAMP_PORT, false};
+bool clamp_enabled = false;
+
+void toggle_clamp() { toggle_clamp(!clamp_enabled); }
+
+void toggle_clamp(bool enabled) {
+  clamp_enabled = enabled;
+  clamp.set_value(enabled);
 }
 
-pros::adi::Pneumatics odom_lift('B', false);
-bool odom_lift_state = false;
-void toggle_odom_lift() {
-  toggle_odom_lift(!odom_lift_state);
+#define DOINKER_PORT 'H'
+
+pros::adi::Pneumatics doinker{DOINKER_PORT, false};
+bool doinker_enabled = false;
+
+void toggle_doinker() { toggle_doinker(!doinker_enabled); }
+
+void toggle_doinker(bool enabled) {
+  doinker_enabled = enabled;
+  doinker.set_value(enabled);
 }
-void toggle_odom_lift(bool new_state) {
-  odom_lift_state = new_state;
-  odom_lift.set_value(odom_lift_state);
+
+#define ODOM_LIFT_PORT 'B'
+
+pros::adi::Pneumatics odom_lift{ODOM_LIFT_PORT, false};
+bool odom_lift_enabled = false;
+
+void toggle_odom_lift() { toggle_odom_lift(!odom_lift_enabled); }
+
+void toggle_odom_lift(bool enabled) {
+  odom_lift_enabled = enabled;
+  odom_lift.set_value(enabled);
 }
-
-Arm arm(16, pros::v5::MotorGears::green, 20);
-
-// pros::Vision vision (7);
-
-// pros::vision_signature_s_t NEUTRAL_STAKE =
-//   pros::Vision::signature_from_utility(1, -915, 435, -240, -6783, -5239, -6010, 4.600, 0);

@@ -1,0 +1,38 @@
+#pragma once
+
+#include "barc/arm.hpp"
+#include "barc/chassis.hpp"
+#include "barc/distance.hpp"
+#include "barc/imu.hpp"
+#include "barc/intake.hpp"
+#include "pros/adi.hpp"
+#include "pros/distance.hpp"
+#include "pros/imu.hpp"
+#include "pros/motor_group.hpp"
+
+extern pros::MotorGroup leftMotors;
+extern pros::MotorGroup rightMotors;
+extern barc::Inertial imu;
+
+extern barc::Chassis chassis;
+
+extern barc::Odometry twoWheelOdometry;
+
+extern barc::Intake intake;
+
+extern barc::Arm arm;
+
+void toggle_intake_piston();
+void toggle_intake_piston(bool enabled);
+
+void toggle_clamp();
+void toggle_clamp(bool enabled);
+
+void toggle_doinker();
+void toggle_doinker(bool enabled);
+
+void toggle_odom_lift();
+void toggle_odom_lift(bool enabled);
+
+extern pros::Distance front_distance;
+extern barc::DistanceOdometry distanceOdometry;

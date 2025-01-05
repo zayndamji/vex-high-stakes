@@ -1,0 +1,132 @@
+#include "barc/intake.hpp"
+
+using namespace barc;
+
+Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston,
+               AllianceColor color)
+    : motors(motors), optical(optical), piston(piston), color(color) {
+  optical.set_led_pwm(100);
+  optical.set_integration_time(10);
+}
+
+void Intake::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
+
+bool Intake::getTaskEnabled() { return taskEnabled; }
+
+void Intake::run() {
+  if (intakeTask == nullptr) {
+    intakeTask = new pros::Task{[&] {
+      uint32_t last = pros::c::millis();
+      while (true) {
+        if (taskEnabled) {
+          if (colorSortEnabled) {
+            colorSort();
+          } else {
+            move();
+          }
+        }
+
+        pros::c::task_delay_until(&last, 10);
+      }
+    }};
+  }
+}
+
+void Intake::setDirection(IntakeDirection direction) { this->direction = direction; }
+
+void Intake::move() {
+  switch (direction) {
+  case FORWARDS:
+    motors.move(127);
+    break;
+  case REVERSE:
+    motors.move(-127);
+    break;
+  case STOPPED:
+    motors.move(0);
+    break;
+  }
+}
+
+void Intake::setColorSortEnabled(bool colorSortEnabled) {
+  this->colorSortEnabled = colorSortEnabled;
+}
+
+AllianceColor Intake::get_current_color() {
+  double hue = optical.get_hue();
+  double saturation = optical.get_saturation();
+
+  AllianceColor current_color = NONE;
+  if ((hue > 340 || hue < 10) && saturation > 0.35) {
+    current_color = RED;
+  } else if ((hue > 170 && hue < 225) && saturation > 0.40) {
+    current_color = BLUE;
+  }
+
+  // if detected object is far, then it's not a ring
+  if (optical.get_proximity() < 45) {
+    current_color = NONE;
+  }
+
+  // printf("%lf, %lf, %d, %d\n", hue, saturation, current_color, optical.get_proximity());
+
+  return current_color;
+}
+
+AllianceColor last_color = NONE;
+void Intake::colorSort() {
+  AllianceColor current_color = get_current_color();
+
+  // printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
+  // printf("%d\n", optical.get_proximity());
+
+  if (current_color == color || current_color == NONE) {
+    if (direction == FORWARDS) {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.move(127);
+    } else if (direction == REVERSE) {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.move(-127);
+    } else {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.move(0);
+    }
+  } else {
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+
+    // printf("Sensed ring type %d\n", current_color);
+    while (direction == FORWARDS && current_color != NONE) {
+      motors.move(127);
+      current_color = get_current_color();
+      // printf("%d, %d\n", current_color, iterator);
+      pros::delay(10);
+    }
+
+    // printf("Ring type %d is above optical sensor\n", current_color);
+    double rotations = motors.get_position();
+    while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 115) {
+      motors.move(127);
+      pros::delay(10);
+    }
+
+    // printf("Stopping intake\n");
+    int iterator = 0;
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    while (direction == FORWARDS && iterator < 30) {
+      motors.move(0);
+      pros::delay(10);
+      iterator++;
+    }
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+
+    // printf("Pausing color sort\n");
+    iterator = 0;
+    while (direction == FORWARDS && iterator < 10) {
+      motors.move(127);
+      pros::delay(10);
+      iterator++;
+    }
+
+    // printf("Back to normal\n");
+  }
+}

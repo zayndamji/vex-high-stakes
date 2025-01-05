@@ -1,0 +1,89 @@
+#pragma once
+
+#include "barc/exitCondition.hpp"
+#include "barc/odom.hpp"
+#include "barc/pid.hpp"
+#include "pros/motor_group.hpp"
+#include <queue>
+
+namespace barc {
+
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING };
+
+struct Movement {
+  MovementType type;
+  float x = 0;
+  float y = 0;
+  float theta = 0;
+  bool forwards = true;
+  float voltMax = 127;
+  float voltMin = 0;
+  float exitRange = 0;
+  int timeout = 3000;
+};
+
+class Chassis {
+public:
+  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
+          float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
+          PID &curvePID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
+          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew,
+          bool mirrored = false);
+
+  void setMovementsEnabled(bool enabled);
+  Chassis &queue(MovementType type, Movement movement);
+  Chassis &queue(Movement movement);
+  void waitUntilDone();
+
+  Chassis &moveToPoint(float x, float y, Movement movement = {});
+  Chassis &turnToPoint(float x, float y, Movement movement = {});
+  Chassis &turnToHeading(float theta, Movement movement = {});
+
+  float getDistanceTraveled();
+  void waitUntilDistance(float distance);
+
+  void stop();
+  void move(int voltage);
+  void move(int leftVoltage, int rightVoltage);
+  void setBrakeMode(pros::motor_brake_mode_e brakeMode);
+
+  void run();
+
+  void arcade(int throttle, int turn);
+
+private:
+  pros::MotorGroup &leftMotors;
+  pros::MotorGroup &rightMotors;
+
+  float trackWidth;
+  float wheelDiameter;
+  float rpm;
+
+  Odometry &odometry;
+  PID &lateralPID;
+  PID &angularPID;
+  PID &curvePID;
+  ExitCondition &lateralLargeExit;
+  ExitCondition &lateralSmallExit;
+  ExitCondition &angularLargeExit;
+  ExitCondition &angularSmallExit;
+
+  float slew;
+
+  bool movementsEnabled = true;
+  std::queue<Movement> movements;
+  pros::Task *movementsTask = nullptr;
+  int movementNumber = 0;
+
+  void runMovement(Movement movement);
+
+  void moveToPointInternal(Movement movement);
+  void turnToPointInternal(Movement movement);
+  void turnToHeadingInternal(Movement movement);
+
+  float distanceTraveled = 0;
+
+  bool mirrored = false;
+};
+
+} // namespace barc

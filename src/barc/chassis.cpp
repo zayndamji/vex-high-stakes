@@ -1,0 +1,465 @@
+#include "barc/chassis.hpp"
+#include "barc/exitCondition.hpp"
+#include "barc/odom.hpp"
+#include "barc/pid.hpp"
+#include "barc/util.hpp"
+#include "config.hpp"
+#include "pros/misc.h"
+#include "pros/rtos.hpp"
+#include "timer.hpp"
+#include <algorithm>
+#include <cmath>
+
+using namespace barc;
+
+Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
+                 float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
+                 PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
+                 ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
+                 ExitCondition &angularSmallExit, float slew, bool mirrored)
+    : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
+      wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
+      curvePID(curvePID), angularPID(angularPID), lateralLargeExit(lateralLargeExit),
+      lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
+      angularSmallExit(angularSmallExit), slew(slew), mirrored(mirrored){};
+
+void Chassis::setMovementsEnabled(bool enabled) {
+  movementsEnabled = enabled;
+  printf("Set movements enabled to %d\n", enabled);
+}
+
+Chassis &Chassis::moveToPoint(float x, float y, Movement movement) {
+  movement.type = MOVE_TO_POINT;
+  movement.x = x;
+  movement.y = y;
+  return queue(movement);
+}
+
+Chassis &Chassis::turnToPoint(float x, float y, Movement movement) {
+  movement.type = TURN_TO_POINT;
+  movement.x = x;
+  movement.y = y;
+  return queue(movement);
+}
+
+Chassis &Chassis::turnToHeading(float theta, Movement movement) {
+  movement.type = TURN_TO_HEADING;
+  movement.theta = theta;
+  return queue(movement);
+}
+
+Chassis &Chassis::queue(MovementType type, Movement movement) {
+  movement.type = type;
+  return queue(movement);
+}
+
+Chassis &Chassis::queue(Movement movement) {
+  movementsEnabled = true;
+  if (movement.exitRange > 0 && movement.voltMin == 0)
+    movement.voltMin = 10;
+  movements.push(movement);
+  printf("Queued movement type %d\n", movement.type);
+  return *this;
+}
+
+void Chassis::waitUntilDone() {
+  int currentMovementNumber = movementNumber;
+  int queueSize = movements.size();
+
+  uint32_t last = pros::c::millis();
+  while (movementNumber < currentMovementNumber + queueSize) {
+    pros::c::task_delay_until(&last, 10);
+  }
+
+  printf("Movement has been completed\n");
+}
+
+float Chassis::getDistanceTraveled() { return distanceTraveled; }
+
+void Chassis::waitUntilDistance(float distance) {
+  // if queue is empty, movements have been completed
+  if (movements.size() == 0)
+    return;
+
+  // wait until movement number increments
+  int currentMovementNumber = movementNumber;
+  uint32_t last = pros::c::millis();
+  while (distanceTraveled < distance && movementNumber < currentMovementNumber + 1) {
+    pros::c::task_delay_until(&last, 10);
+  }
+
+  printf("Movement has traveled %f units.\n", distance);
+}
+
+void Chassis::stop() { move(0); }
+
+void Chassis::move(int voltage) { move(voltage, voltage); }
+
+void Chassis::move(int leftVoltage, int rightVoltage) {
+  movementsEnabled = false;
+  leftMotors.move(leftVoltage);
+  rightMotors.move(rightVoltage);
+  // printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
+}
+
+void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
+  leftMotors.set_brake_mode_all(brakeMode);
+  rightMotors.set_brake_mode_all(brakeMode);
+}
+
+void Chassis::runMovement(Movement movement) {
+  if (mirrored) {
+    movement.x = -movement.x;
+    movement.theta = 360 - movement.theta;
+  }
+
+  switch (movement.type) {
+  case MOVE_TO_POINT:
+    moveToPointInternal(movement);
+    break;
+  case TURN_TO_POINT:
+    turnToPointInternal(movement);
+    break;
+  case TURN_TO_HEADING:
+    turnToHeadingInternal(movement);
+    break;
+  }
+
+  chassis.move(0);
+}
+
+void Chassis::run() {
+  if (movementsTask == nullptr) {
+    movementsTask = new pros::Task{[&] {
+      uint32_t last = pros::c::millis();
+      while (true) {
+        if (movementsEnabled) {
+          if (movements.size() > 0) {
+            printf("Starting to run movement type %d\n", movements.front().type);
+            runMovement(movements.front());
+
+            distanceTraveled = 0;
+
+            movements.pop();
+            movementNumber += 1;
+          }
+        }
+
+        pros::c::task_delay_until(&last, 10);
+      }
+    }};
+  }
+}
+
+void Chassis::moveToPointInternal(Movement movement) {
+  // reset PIDs and exit conditions
+  lateralPID.reset();
+  lateralLargeExit.reset();
+  lateralSmallExit.reset();
+  curvePID.reset();
+
+  // initialize vars used between iterations
+  Pose lastPose = twoWheelOdometry.getPose();
+  distanceTraveled = 0;
+  Timer timer(movement.timeout);
+  bool close = false;
+  float prevLateralOut = 0; // previous lateral power
+  float prevAngularOut = 0; // previous angular power
+  std::optional<bool> prevSide = std::nullopt;
+
+  // calculate target pose in standard form
+  Pose target(movement.x, movement.y);
+  target.theta = lastPose.angle(target);
+
+  printf("Starting movement to %f, %f\n", movement.x, movement.y);
+
+  // main loop
+  while (!timer.isDone() &&
+         ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
+         movementsEnabled) {
+    // update position
+    const Pose pose = twoWheelOdometry.getPose(true, true);
+
+    // update distance traveled
+    distanceTraveled += pose.distance(lastPose);
+    lastPose = pose;
+
+    // calculate distance to the target point
+    const float distTarget = pose.distance(target);
+
+    // check if the robot is close enough to the target to start settling
+    if (distTarget < 7.5 && close == false) {
+      close = true;
+      movement.voltMax = fmax(fabs(prevLateralOut), 60);
+    }
+
+    // motion chaining
+    const bool side = (pose.y - target.y) * -sin(target.theta) <=
+                      (pose.x - target.x) * cos(target.theta) + movement.exitRange;
+    if (prevSide == std::nullopt)
+      prevSide = side;
+    const bool sameSide = side == prevSide;
+    // exit if close
+    if (!sameSide && movement.voltMin != 0)
+      break;
+    prevSide = side;
+
+    // calculate error
+    const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
+    const float angularError = angleError(adjustedRobotTheta, pose.angle(target));
+    float lateralError = pose.distance(target) * cos(angleError(pose.theta, pose.angle(target)));
+
+    // update exit conditions
+    lateralSmallExit.update(lateralError);
+    lateralLargeExit.update(lateralError);
+
+    // get output from PIDs
+    float lateralOut = lateralPID.update(lateralError);
+    float angularOut = curvePID.update(radToDeg(angularError));
+    // printf("out-%f, %f", lateralOut, angularOut);
+
+    if (distTarget < 3) {
+      angularOut = 0;
+    }
+
+    // apply restrictions on angular speed
+    angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
+    // angularOut = slewValue(angularOut, prevAngularOut, slew);
+
+    // apply restrictions on lateral speed
+    lateralOut = std::clamp(lateralOut, -movement.voltMax, movement.voltMax);
+    // constrain lateral output by max accel
+    // but not for decelerating, since that would interfere with settling
+    if (!close)
+      lateralOut = slewValue(lateralOut, prevLateralOut, slew);
+
+    // prevent moving in the wrong direction
+    if (movement.forwards && !close)
+      lateralOut = std::fmax(lateralOut, 0);
+    else if (!movement.forwards && !close)
+      lateralOut = std::fmin(lateralOut, 0);
+
+    // constrain lateral output by the minimum speed
+    if (movement.forwards && lateralOut < fabs(movement.voltMin) && lateralOut > 0)
+      lateralOut = fabs(movement.voltMin);
+    if (!movement.forwards && -lateralOut < fabs(movement.voltMin) && lateralOut < 0)
+      lateralOut = -fabs(movement.voltMin);
+
+    // if (distTarget < 12) {
+    //   lateralOut = std::clamp(lateralOut, -6.0f, 6.0f);
+    // }
+
+    if (distTarget < (distanceTraveled / 4.0)) {
+      // printf("Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
+      //        distTarget * 4);
+      lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
+      if (movement.forwards) {
+        if (lateralOut < 0 && lateralOut > -15)
+          lateralOut = 0;
+        else if (lateralOut > 0 && lateralOut < 15)
+          lateralOut = 15;
+      } else {
+        if (lateralOut < 0 && lateralOut > -15)
+          lateralOut = -15;
+        else if (lateralOut > 0 && lateralOut < 15)
+          lateralOut = 0;
+      }
+    }
+
+    // update previous output
+    prevAngularOut = angularOut;
+    prevLateralOut = lateralOut;
+
+    // ratio the speeds to respect the max speed
+    float leftPower = lateralOut + angularOut;
+    float rightPower = lateralOut - angularOut;
+    const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) / movement.voltMax;
+    if (ratio > 1) {
+      leftPower /= ratio;
+      rightPower /= ratio;
+    }
+
+    // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
+    //        pose.y);
+
+    // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
+    //   break;
+
+    // move the drivetrain
+    leftMotors.move(leftPower);
+    rightMotors.move(rightPower);
+
+    // delay to save resources
+    pros::delay(10);
+  }
+
+  printf("Finished movement to %f, %f\n", movement.x, movement.y);
+  printf("Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
+}
+
+void Chassis::turnToPointInternal(Movement movement) {
+  float targetTheta;
+  float deltaX, deltaY, deltaTheta;
+  float motorPower;
+  float prevMotorPower = 0;
+  float startTheta = twoWheelOdometry.getPose().theta;
+  bool settling = false;
+  std::optional<float> prevRawDeltaTheta = std::nullopt;
+  std::optional<float> prevDeltaTheta = std::nullopt;
+  distanceTraveled = 0;
+  Timer timer(movement.timeout);
+  angularLargeExit.reset();
+  angularSmallExit.reset();
+  angularPID.reset();
+
+  // main loop
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
+         movementsEnabled) {
+    // update variables
+    Pose pose = twoWheelOdometry.getPose();
+    pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
+
+    // update completion vars
+    distanceTraveled = fabs(angleError(pose.theta, startTheta, false));
+
+    deltaX = movement.x - pose.x;
+    deltaY = movement.y - pose.y;
+    targetTheta = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
+
+    // check if settling
+    const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
+    if (prevRawDeltaTheta == std::nullopt)
+      prevRawDeltaTheta = rawDeltaTheta;
+    if (sgn(rawDeltaTheta) != sgn(prevRawDeltaTheta))
+      settling = true;
+    prevRawDeltaTheta = rawDeltaTheta;
+
+    // calculate deltaTheta
+    if (settling)
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    else
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    if (prevDeltaTheta == std::nullopt)
+      prevDeltaTheta = deltaTheta;
+
+    // motion chaining
+    if (movement.voltMin != 0 && fabs(deltaTheta) < movement.exitRange)
+      break;
+    if (movement.voltMin != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
+      break;
+
+    // calculate the speed
+    motorPower = angularPID.update(deltaTheta);
+    angularLargeExit.update(deltaTheta);
+    angularSmallExit.update(deltaTheta);
+
+    // cap the speed
+    if (motorPower > movement.voltMax)
+      motorPower = movement.voltMax;
+    else if (motorPower < -movement.voltMax)
+      motorPower = -movement.voltMax;
+
+    if (motorPower < 0 && motorPower > -movement.voltMin)
+      motorPower = -movement.voltMin;
+    else if (motorPower > 0 && motorPower < movement.voltMin)
+      motorPower = movement.voltMin;
+
+    prevMotorPower = motorPower;
+
+    // move the drivetrain
+    leftMotors.move(motorPower);
+    rightMotors.move(-motorPower);
+
+    pros::delay(10);
+  }
+
+  printf("Finished turn to point %f, %f\n", movement.x, movement.y);
+  Pose pose = odometry.getPose();
+  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
+}
+
+void Chassis::turnToHeadingInternal(Movement movement) {
+  // variables used for loop
+  float targetTheta;
+  float deltaTheta;
+
+  Timer timer(movement.timeout);
+  float startTheta = odometry.getPose().theta;
+  float prevDeltaTheta;
+  std::optional<bool> clockwise = std::nullopt;
+
+  float motorPower;
+  // float prevMotorPower = 0;
+
+  bool settling = false;
+
+  distanceTraveled = 0;
+
+  // reset PID & exit
+  angularSmallExit.reset();
+  angularLargeExit.reset();
+  angularPID.reset();
+
+  uint32_t last = pros::c::millis();
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
+         movementsEnabled) {
+    // update variables
+    Pose pose = odometry.getPose();
+    targetTheta = movement.theta;
+
+    distanceTraveled = fabs(angleError(pose.theta, startTheta, false));
+
+    // check if settling
+    const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
+
+    // calculate deltaTheta
+    if (settling)
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    else
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+
+    prevDeltaTheta = deltaTheta;
+    if (clockwise == std::nullopt)
+      clockwise = deltaTheta > 0;
+
+    // motion chaining
+    if ((movement.voltMin != 0 || movement.exitRange != 0) && fabs(deltaTheta) < movement.exitRange)
+      break;
+    if ((movement.voltMin != 0 || movement.exitRange != 0) &&
+        sgn(deltaTheta) != sgn(prevDeltaTheta))
+      break;
+
+    // calculate the speed
+    motorPower = angularPID.update(deltaTheta);
+    angularSmallExit.update(deltaTheta);
+    angularLargeExit.update(deltaTheta);
+
+    // cap the speed
+    if (motorPower > movement.voltMax)
+      motorPower = movement.voltMax;
+    else if (motorPower < -movement.voltMax)
+      motorPower = -movement.voltMax;
+
+    // if (fabs(deltaTheta) > 20)
+    //   motorPower = slewValue(motorPower, prevMotorPower, slew);
+
+    if (motorPower < 0 && motorPower > -movement.voltMin)
+      motorPower = -movement.voltMin;
+    else if (motorPower > 0 && motorPower < movement.voltMin)
+      motorPower = movement.voltMin;
+
+    // prevMotorPower = motorPower;
+
+    // move the drivetrain
+    leftMotors.move(motorPower);
+    rightMotors.move(-motorPower);
+
+    pros::c::task_delay_until(&last, 10);
+  }
+
+  printf("Finished turn to heading %f\n", movement.theta);
+  Pose pose = odometry.getPose();
+  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
+}
+
+void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }
