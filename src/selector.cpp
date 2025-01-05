@@ -9,48 +9,48 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(i).style, lv_color_white());
   }
 
-  if (color == 0) {
+  if (color == RED) {
     lv_style_set_border_color(button_map.at(0).style, lv_color_hex(0xFF3131));
     lv_style_set_text_color(button_map.at(0).style, lv_color_hex(0xFF3131));
-  } else if (color == 1) {
+  } else if (color == BLUE) {
     lv_style_set_border_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
     lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
   }
 
-  if (autonType == 0) {
+  if (autonType == AWP) {
     lv_style_set_border_color(button_map.at(2).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(2).style, lv_color_hex(0x39FF14));
-  } else if (autonType == 1) {
+  } else if (autonType == NEGATIVE) {
     lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
-  } else if (autonType == 2) {
+  } else if (autonType == POSITIVE) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
   }
 
-  if (matchType == 0) {
+  if (matchType == QUALS) {
     lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
-  } else if (matchType == 1) {
+  } else if (matchType == ELIMS) {
     lv_style_set_border_color(button_map.at(6).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(6).style, lv_color_hex(0x39FF14));
-  } else if (matchType == 2) {
+  } else if (matchType == SKILLS) {
     lv_style_set_border_color(button_map.at(7).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(7).style, lv_color_hex(0x39FF14));
   }
 
-  if (withAllianceStake == 0) {
+  if (withAllianceStake == false) {
     lv_style_set_border_color(button_map.at(8).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(8).style, lv_color_hex(0x39FF14));
-  } else if (withAllianceStake == 1) {
+  } else if (withAllianceStake == true) {
     lv_style_set_border_color(button_map.at(9).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(9).style, lv_color_hex(0x39FF14));
   }
 
-  if (riskLevel == 0) {
+  if (riskLevel == SAFE) {
     lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
-  } else if (riskLevel == 1) {
+  } else if (riskLevel == RUSH) {
     lv_style_set_border_color(button_map.at(11).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(11).style, lv_color_hex(0x39FF14));
   }
