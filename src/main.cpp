@@ -13,18 +13,18 @@ void initialize() {
 
   imu.reset();
   while (imu.is_calibrating()) {
-    pros::delay(100);
+    pros::delay(50);
   }
   printf("Inertial calibrated.\n");
 
-  pros::delay(100);
-
-  lvgl_screen_init();
+  pros::delay(50);
 
   twoWheelOdometry.run();
   chassis.run();
   intake.run();
   arm.run();
+
+  lvgl_screen_init();
 }
 
 /**

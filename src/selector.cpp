@@ -146,6 +146,21 @@ void create_button(std::string button_text, int width, int height, int x, int y)
   button_map.push_back(button);
 }
 
+int refresh_screen_loop() {
+  char text[100];
+
+  while (true) {
+    barc::Pose odomPos = twoWheelOdometry.getPose();
+
+    sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
+    lv_label_set_text(stats_label, text);
+
+    pros::delay(500);
+  }
+
+  return 0;
+}
+
 void lvgl_screen_init() {
   // leaking memory rn
   create_button("Red", 120, 40, 5, 5);
@@ -171,4 +186,6 @@ void lvgl_screen_init() {
   lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 300, 5);
 
   refresh_all_buttons();
+
+  pros::Task screen_task(refresh_screen_loop);
 }
