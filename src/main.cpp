@@ -83,6 +83,24 @@ void autonomous() {
   // Pose pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
+  // testing turn to heading
+  // chassis.turnToHeading(90).waitUntilDone();
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToHeading(270).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToHeading(315).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToHeading(0).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
   // testing basic turns
   // chassis.turnToPoint(24, 24).waitUntilDone();
   // chassis.move(0);
@@ -114,7 +132,7 @@ void autonomous() {
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
-  // return;
+  return;
 
   if (matchType == SKILLS) {
     skills();

@@ -51,18 +51,15 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry}
 
 PID lateralPID{9, 0, 44};
 PID curvePID{3.9, 0, 30};
-// 2, 9 (.4 degrees off with 45 deg turn)
-// 2.1, 9.2 (.2 deg off with 45 deg turn)
-// 2.3, 0 (.5 deg off with 45 deg turn)
-PID angularPID{2.1, 0, 9};
+PID angularPID{2, 0, 10};
 
 ExitCondition angularSmallExit{
-    5,   // small error range, in degrees
-    100, // small error range timeout, in milliseconds
+    2,   // small error range, in degrees
+    200, // small error range timeout, in milliseconds
 };
 ExitCondition angularLargeExit{
     10, // large error range, in degrees
-    200 // large error range timeout, in milliseconds
+    300 // large error range timeout, in milliseconds
 };
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
