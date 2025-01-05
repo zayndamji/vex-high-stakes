@@ -75,35 +75,58 @@ AllianceColor Intake::get_current_color() {
 
 AllianceColor last_color = NONE;
 void Intake::colorSort() {
-  switch (direction) {
-  case FORWARDS: {
-    AllianceColor current_color = get_current_color();
+  AllianceColor current_color = get_current_color();
 
-    if (current_color == color || current_color == NONE) {
-      if (last_color != color && last_color != NONE) {
-        motors.move(127);
-        piston.set_value(true);
-        pros::delay(400);
-      } else {
-        motors.move(127);
-        piston.set_value(false);
-      }
-    } else {
-      // printf("Blue\n");
+  // printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
+  // printf("%d\n", optical.get_proximity());
+
+  if (current_color == color || current_color == NONE) {
+    if (direction == FORWARDS) {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       motors.move(127);
-      piston.set_value(true);
+    } else if (direction == REVERSE) {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.move(-127);
+    } else {
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.move(0);
+    }
+  } else {
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+
+    // printf("Sensed ring type %d\n", current_color);
+    while (direction == FORWARDS && current_color != NONE) {
+      motors.move(127);
+      current_color = get_current_color();
+      // printf("%d, %d\n", current_color, iterator);
+      pros::delay(10);
     }
 
-    last_color = current_color;
+    // printf("Ring type %d is above optical sensor\n", current_color);
+    double rotations = motors.get_position();
+    while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 115) {
+      motors.move(127);
+      pros::delay(10);
+    }
 
-    break;
-  }
+    // printf("Stopping intake\n");
+    int iterator = 0;
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    while (direction == FORWARDS && iterator < 30) {
+      motors.move(0);
+      pros::delay(10);
+      iterator++;
+    }
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-  case REVERSE:
-    motors.move(-127);
-    break;
-  case STOPPED:
-    motors.move(0);
-    break;
+    // printf("Pausing color sort\n");
+    iterator = 0;
+    while (direction == FORWARDS && iterator < 10) {
+      motors.move(127);
+      pros::delay(10);
+      iterator++;
+    }
+
+    // printf("Back to normal\n");
   }
 }

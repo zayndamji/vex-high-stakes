@@ -75,7 +75,7 @@ Chassis chassis{
     lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
 #define INTAKE_PORT -8
-#define INTAKE_OPTICAL_PORT 14
+#define INTAKE_OPTICAL_PORT 7
 #define INTAKE_PISTON_PORT 'D'
 
 pros::MotorGroup intakeMotors{{INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
