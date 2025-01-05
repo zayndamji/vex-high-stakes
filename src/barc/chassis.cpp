@@ -216,11 +216,11 @@ void Chassis::moveToPointInternal(Movement movement) {
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
     float angularOut = curvePID.update(radToDeg(angularError));
-    // printf("out-%f, %f", lateralOut, angularOut);
+    printf("out-%f, %f", lateralOut, angularOut);
 
-    if (distTarget < 4) {
-      angularOut = 0;
-    }
+    // if (distTarget < 3) {
+    angularOut = 0;
+    // }
 
     // apply restrictions on angular speed
     angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
@@ -245,8 +245,25 @@ void Chassis::moveToPointInternal(Movement movement) {
     if (!movement.forwards && -lateralOut < fabs(movement.voltMin) && lateralOut < 0)
       lateralOut = -fabs(movement.voltMin);
 
-    if (distTarget < 16) {
+    // if (distTarget < 12) {
+    //   lateralOut = std::clamp(lateralOut, -6.0f, 6.0f);
+    // }
+
+    if (distTarget < (distanceTraveled / 3.0)) {
+      // printf("Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
+      //        distTarget * 4);
       lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
+      if (movement.forwards) {
+        if (lateralOut < 0 && lateralOut > -15)
+          lateralOut = 0;
+        else if (lateralOut > 0 && lateralOut < 15)
+          lateralOut = 15;
+      } else {
+        if (lateralOut < 0 && lateralOut > -15)
+          lateralOut = -15;
+        else if (lateralOut > 0 && lateralOut < 15)
+          lateralOut = 0;
+      }
     }
 
     // update previous output
@@ -262,8 +279,8 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
-    //        pose.y);
+    printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
+           pose.y);
 
     if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
       break;
