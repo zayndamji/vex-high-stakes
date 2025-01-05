@@ -4,7 +4,7 @@ namespace barc {
 
 enum LogLevel { NOTHING = 0, INFO, DEBUG, TRACE };
 
-template <typename... Args> void logMessage(LogLevel level, const char *format, Args...);
+void logMessage(LogLevel level, const char *format, ...);
 
 extern LogLevel currentLevel;
 

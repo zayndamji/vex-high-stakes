@@ -1,14 +1,15 @@
 #include "barc/log.hpp"
 #include <cstdio>
+#include <stdarg.h>
 
-using namespace barc;
+barc::LogLevel barc::currentLevel = NOTHING;
 
-LogLevel currentLevel = NOTHING;
-
-template <typename... Args>
-void barc::logMessage(LogLevel level, const char *format, Args... args) {
+void barc::logMessage(barc::LogLevel level, const char *format, ...) {
   if (currentLevel < level)
     return;
 
-  printf(format, args...);
+  va_list args;
+  va_start(args, format);
+  vprintf(format, args);
+  va_end(args);
 }
