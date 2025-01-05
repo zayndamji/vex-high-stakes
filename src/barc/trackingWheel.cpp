@@ -5,7 +5,9 @@ using namespace barc;
 
 TrackingWheel::TrackingWheel(pros::Rotation *rotation, float diameter, float distance,
                              float gearRatio)
-    : rotation(rotation), diameter(diameter), distance(distance), gearRatio(gearRatio) {}
+    : rotation(rotation), diameter(diameter), distance(distance), gearRatio(gearRatio) {
+  rotation->set_data_rate(5);
+}
 
 TrackingWheel::TrackingWheel(pros::MotorGroup *motors, float diameter, float distance, float rpm)
     : motors(motors), diameter(diameter), distance(distance), rpm(rpm) {}

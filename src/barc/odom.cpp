@@ -9,7 +9,9 @@ using namespace barc;
 
 Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, Inertial &imu,
                    DistanceOdometry &distance)
-    : vertical(vertical), horizontal(horizontal), imu(imu), distance(distance) {}
+    : vertical(vertical), horizontal(horizontal), imu(imu), distance(distance) {
+  imu.set_data_rate(5);
+}
 
 Pose Odometry::getPose(bool radians, bool standardPos) {
   Pose pose = odomPose;
