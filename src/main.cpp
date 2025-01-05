@@ -132,7 +132,7 @@ void autonomous() {
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
-  return;
+  // return;
 
   if (matchType == SKILLS) {
     skills();

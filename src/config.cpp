@@ -50,8 +50,8 @@ const bool mirrored = color == BLUE;
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
 PID lateralPID{9, 0, 44};
-PID curvePID{3.9, 0, 30};
-PID angularPID{2, 0, 10};
+PID curvePID{2.1, 0, 9};
+PID angularPID{2, 0, 7};
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees
@@ -71,7 +71,7 @@ const float slew = 10;
 
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
-    twoWheelOdometry, lateralPID,       curvePID,         angularPID,    lateralLargeExit,
+    twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
     lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
 #define INTAKE_PORT -8
