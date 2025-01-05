@@ -23,14 +23,14 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
                              pros::MotorUnits::degrees};
 
 #define VERTICAL_PORT 12
-#define VERTICAL_WHEEL_DIAMETER 2
+#define VERTICAL_WHEEL_DIAMETER 1.99
 #define VERTICAL_DISTANCE -0.875
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 #define HORIZONTAL_PORT 13
-#define HORIZONTAL_WHEEL_DIAMETER 2
+#define HORIZONTAL_WHEEL_DIAMETER 1.99
 #define HORIZONTAL_DISTANCE -3.25
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
@@ -49,7 +49,7 @@ const bool mirrored = color == BLUE;
 
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
-PID lateralPID{9, 0, 40};
+PID lateralPID{9, 0, 44};
 PID curvePID{3.9, 0, 30};
 // 2, 9 (.4 degrees off with 45 deg turn)
 // 2.1, 9.2 (.2 deg off with 45 deg turn)
