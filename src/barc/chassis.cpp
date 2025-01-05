@@ -29,6 +29,24 @@ void Chassis::setMovementsEnabled(bool enabled) {
   logMessage(DEBUG, "Set movements enabled to %d\n", enabled);
 }
 
+Chassis &Chassis::moveDistance(Movement movement) {
+  Pose pose = odometry.getPose();
+
+  return moveDistance(movement, pose.x, pose.y, pose.theta);
+}
+
+Chassis &Chassis::moveDistance(Movement movement, float startX, float startY) {
+  return moveDistance(movement, startX, startY, odometry.getPose().theta);
+}
+
+Chassis &Chassis::moveDistance(Movement movement, float startX, float startY, float startTheta) {
+  movement.type = MOVE_TO_POINT;
+  movement.x = startX + movement.distance * sin(degToRad(startTheta));
+  movement.y = startY + movement.distance * cos(degToRad(startTheta));
+
+  return queue(movement);
+}
+
 Chassis &Chassis::moveToPoint(float x, float y, Movement movement) {
   movement.type = MOVE_TO_POINT;
   movement.x = x;
@@ -160,7 +178,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   curvePID.reset();
 
   // initialize vars used between iterations
-  Pose lastPose = twoWheelOdometry.getPose();
+  Pose lastPose = odometry.getPose();
   distanceTraveled = 0;
   Timer timer(movement.timeout);
   bool close = false;
@@ -179,7 +197,7 @@ void Chassis::moveToPointInternal(Movement movement) {
          ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
          movementsEnabled) {
     // update position
-    const Pose pose = twoWheelOdometry.getPose(true, true);
+    const Pose pose = odometry.getPose(true, true);
 
     // update distance traveled
     distanceTraveled += pose.distance(lastPose);
@@ -303,7 +321,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   float deltaX, deltaY, deltaTheta;
   float motorPower;
   float prevMotorPower = 0;
-  float startTheta = twoWheelOdometry.getPose().theta;
+  float startTheta = odometry.getPose().theta;
   bool settling = false;
   std::optional<float> prevRawDeltaTheta = std::nullopt;
   std::optional<float> prevDeltaTheta = std::nullopt;
@@ -317,7 +335,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
          movementsEnabled) {
     // update variables
-    Pose pose = twoWheelOdometry.getPose();
+    Pose pose = odometry.getPose();
     pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
 
     // update completion vars

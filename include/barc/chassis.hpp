@@ -15,6 +15,7 @@ struct Movement {
   float x = 0;
   float y = 0;
   float theta = 0;
+  float distance = 0;
   bool forwards = true;
   float voltMax = 127;
   float voltMin = 0;
@@ -34,6 +35,10 @@ public:
   Chassis &queue(MovementType type, Movement movement);
   Chassis &queue(Movement movement);
   void waitUntilDone();
+
+  Chassis &moveDistance(Movement movement);
+  Chassis &moveDistance(Movement movement, float startX, float startY);
+  Chassis &moveDistance(Movement movement, float startX, float startY, float startTheta);
 
   Chassis &moveToPoint(float x, float y, Movement movement = {});
   Chassis &turnToPoint(float x, float y, Movement movement = {});
