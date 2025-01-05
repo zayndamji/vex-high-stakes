@@ -216,7 +216,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
     float angularOut = curvePID.update(radToDeg(angularError));
-    printf("out-%f, %f", lateralOut, angularOut);
+    // printf("out-%f, %f", lateralOut, angularOut);
 
     if (distTarget < 3) {
       angularOut = 0;
@@ -279,8 +279,8 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
-           pose.y);
+    // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
+    //        pose.y);
 
     // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
     //   break;
