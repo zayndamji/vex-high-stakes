@@ -19,6 +19,8 @@ void initialize() {
 
   pros::delay(100);
 
+  lvgl_screen_init();
+
   twoWheelOdometry.run();
   chassis.run();
   intake.run();
