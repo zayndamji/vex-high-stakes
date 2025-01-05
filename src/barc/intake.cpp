@@ -1,4 +1,5 @@
 #include "barc/intake.hpp"
+#include "barc/log.hpp"
 
 using namespace barc;
 
@@ -68,7 +69,7 @@ AllianceColor Intake::get_current_color() {
     current_color = NONE;
   }
 
-  // printf("%lf, %lf, %d, %d\n", hue, saturation, current_color, optical.get_proximity());
+  logMessage(TRACE, "%lf, %lf, %d, %d\n", hue, saturation, current_color, optical.get_proximity());
 
   return current_color;
 }
@@ -76,9 +77,6 @@ AllianceColor Intake::get_current_color() {
 AllianceColor last_color = NONE;
 void Intake::colorSort() {
   AllianceColor current_color = get_current_color();
-
-  // printf("Ring Type %d : hue %lf saturation %lf\n", current_color, hue, saturation);
-  // printf("%d\n", optical.get_proximity());
 
   if (current_color == color || current_color == NONE) {
     if (direction == FORWARDS) {
@@ -94,22 +92,22 @@ void Intake::colorSort() {
   } else {
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-    // printf("Sensed ring type %d\n", current_color);
+    logMessage(TRACE, "Sensed ring type %d\n", current_color);
     while (direction == FORWARDS && current_color != NONE) {
       motors.move(127);
       current_color = get_current_color();
-      // printf("%d, %d\n", current_color, iterator);
+      logMessage(TRACE, "%d, %d\n", current_color);
       pros::delay(10);
     }
 
-    // printf("Ring type %d is above optical sensor\n", current_color);
+    logMessage(TRACE, "Ring type %d is above optical sensor\n", current_color);
     double rotations = motors.get_position();
     while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 115) {
       motors.move(127);
       pros::delay(10);
     }
 
-    // printf("Stopping intake\n");
+    logMessage(TRACE, "Stopping intake\n");
     int iterator = 0;
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     while (direction == FORWARDS && iterator < 30) {
@@ -119,7 +117,7 @@ void Intake::colorSort() {
     }
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-    // printf("Pausing color sort\n");
+    logMessage(TRACE, "Pausing color sort\n");
     iterator = 0;
     while (direction == FORWARDS && iterator < 10) {
       motors.move(127);
@@ -127,6 +125,6 @@ void Intake::colorSort() {
       iterator++;
     }
 
-    // printf("Back to normal\n");
+    logMessage(TRACE, "Back to normal\n");
   }
 }

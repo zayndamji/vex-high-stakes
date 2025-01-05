@@ -1,5 +1,6 @@
 #include "barc/chassis.hpp"
 #include "barc/exitCondition.hpp"
+#include "barc/log.hpp"
 #include "barc/odom.hpp"
 #include "barc/pid.hpp"
 #include "barc/util.hpp"
@@ -25,7 +26,7 @@ Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, fl
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
-  printf("Set movements enabled to %d\n", enabled);
+  logMessage(DEBUG, "Set movements enabled to %d\n", enabled);
 }
 
 Chassis &Chassis::moveToPoint(float x, float y, Movement movement) {
@@ -58,7 +59,7 @@ Chassis &Chassis::queue(Movement movement) {
   if (movement.exitRange > 0 && movement.voltMin == 0)
     movement.voltMin = 10;
   movements.push(movement);
-  printf("Queued movement type %d\n", movement.type);
+  logMessage(DEBUG, "Queued movement type %d\n", movement.type);
   return *this;
 }
 
@@ -71,7 +72,7 @@ void Chassis::waitUntilDone() {
     pros::c::task_delay_until(&last, 10);
   }
 
-  printf("Movement has been completed\n");
+  logMessage(DEBUG, "Movement has been completed\n");
 }
 
 float Chassis::getDistanceTraveled() { return distanceTraveled; }
@@ -88,7 +89,7 @@ void Chassis::waitUntilDistance(float distance) {
     pros::c::task_delay_until(&last, 10);
   }
 
-  printf("Movement has traveled %f units.\n", distance);
+  logMessage(DEBUG, "Movement has traveled %f units.\n", distance);
 }
 
 void Chassis::stop() { move(0); }
@@ -99,7 +100,7 @@ void Chassis::move(int leftVoltage, int rightVoltage) {
   movementsEnabled = false;
   leftMotors.move(leftVoltage);
   rightMotors.move(rightVoltage);
-  // printf("Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
+  logMessage(TRACE, "Moving drivetrain at voltage %d, %d\n", leftVoltage, rightVoltage);
 }
 
 void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
@@ -135,7 +136,7 @@ void Chassis::run() {
       while (true) {
         if (movementsEnabled) {
           if (movements.size() > 0) {
-            printf("Starting to run movement type %d\n", movements.front().type);
+            logMessage(DEBUG, "Starting to run movement type %d\n", movements.front().type);
             runMovement(movements.front());
 
             distanceTraveled = 0;
@@ -171,7 +172,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   Pose target(movement.x, movement.y);
   target.theta = lastPose.angle(target);
 
-  printf("Starting movement to %f, %f\n", movement.x, movement.y);
+  logMessage(DEBUG, "Starting movement to %f, %f\n", movement.x, movement.y);
 
   // main loop
   while (!timer.isDone() &&
@@ -216,7 +217,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
     float angularOut = curvePID.update(radToDeg(angularError));
-    // printf("out-%f, %f", lateralOut, angularOut);
+    logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
     if (distTarget < 3) {
       angularOut = 0;
@@ -250,8 +251,8 @@ void Chassis::moveToPointInternal(Movement movement) {
     // }
 
     if (distTarget < (distanceTraveled / 4.0)) {
-      // printf("Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
-      //        distTarget * 4);
+      logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
+                 distTarget * 4);
       lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
       if (movement.forwards) {
         if (lateralOut < 0 && lateralOut > -15)
@@ -279,8 +280,8 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    // printf(" | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x,
-    //        pose.y);
+    logMessage(TRACE, " | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget,
+               pose.x, pose.y);
 
     // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
     //   break;
@@ -293,8 +294,8 @@ void Chassis::moveToPointInternal(Movement movement) {
     pros::delay(10);
   }
 
-  printf("Finished movement to %f, %f\n", movement.x, movement.y);
-  printf("Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
+  logMessage(DEBUG, "Finished movement to %f, %f\n", movement.x, movement.y);
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
 }
 
 void Chassis::turnToPointInternal(Movement movement) {
@@ -373,9 +374,9 @@ void Chassis::turnToPointInternal(Movement movement) {
     pros::delay(10);
   }
 
-  printf("Finished turn to point %f, %f\n", movement.x, movement.y);
+  logMessage(DEBUG, "Finished turn to point %f, %f\n", movement.x, movement.y);
   Pose pose = odometry.getPose();
-  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
 
 void Chassis::turnToHeadingInternal(Movement movement) {
@@ -457,9 +458,9 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     pros::c::task_delay_until(&last, 10);
   }
 
-  printf("Finished turn to heading %f\n", movement.theta);
+  logMessage(DEBUG, "Finished turn to heading %f\n", movement.theta);
   Pose pose = odometry.getPose();
-  printf("Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
 
 void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }

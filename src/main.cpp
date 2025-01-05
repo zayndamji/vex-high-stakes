@@ -9,13 +9,13 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  printf("Program start.\n");
+  logMessage(INFO, "Program start.\n");
 
   imu.reset();
   while (imu.is_calibrating()) {
     pros::delay(50);
   }
-  printf("Inertial calibrated.\n");
+  logMessage(INFO, "Inertial calibrated.\n");
 
   pros::delay(50);
 
@@ -59,14 +59,14 @@ void competition_initialize() {}
 void autonomous() {
   overallStopwatch.reset();
 
-  printf("Battery Level: %.0lf%%\n", pros::battery::get_capacity());
+  logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
   if (matchType != SKILLS) {
-    printf("Autonomous Type: %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
-           ((autonType == AWP) ? "AWP" : ((autonType == NEGATIVE) ? "Negative" : "Positive")),
-           ((matchType == QUALS) ? "Quals" : "Elims"));
+    logMessage(INFO, "Autonomous Type: %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
+               ((autonType == AWP) ? "AWP" : ((autonType == NEGATIVE) ? "Negative" : "Positive")),
+               ((matchType == QUALS) ? "Quals" : "Elims"));
   } else {
-    printf("Autonomous Type: Skills\n");
+    logMessage(INFO, "Autonomous Type: Skills\n");
   }
 
   chassis.setMovementsEnabled(true);
@@ -148,7 +148,7 @@ void autonomous() {
     positive_safe();
   }
 
-  printf("Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
+  logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
 
 /**
@@ -165,8 +165,8 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-  printf("{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
-         twoWheelOdometry.getPose().theta);
+  logMessage(DEBUG, "{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
+             twoWheelOdometry.getPose().theta);
 
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);

@@ -1,4 +1,5 @@
 #include "barc/distance.hpp"
+#include "barc/log.hpp"
 #include "barc/pose.hpp"
 #include "barc/util.hpp"
 #include "pros/rtos.hpp"
@@ -40,23 +41,23 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   float distanceToCenterOfField = distanceFromFieldWallToCenter - distanceToWall;
 
   if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.y > 0) {
-    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
     prevTime = pros::millis();
     return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
   } else if (fabs(heading - 90) < 5 && currentPose.x > 0) {
-    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
     prevTime = pros::millis();
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
   } else if (fabs(heading - 180) < 5 && currentPose.y < 0) {
-    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
     prevTime = pros::millis();
     return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
   } else if (fabs(heading - 270) < 5 && currentPose.x < 0) {
-    printf("%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-           angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
     prevTime = pros::millis();
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
   }
