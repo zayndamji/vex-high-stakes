@@ -4,11 +4,11 @@ enum AutonType { NEGATIVE, POSITIVE, AWP };
 enum MatchType { QUALS, ELIMS, SKILLS };
 enum RiskLevel { SAFE, RUSH };
 
-extern const barc::AllianceColor color;
-extern const AutonType autonType;
-extern const MatchType matchType;
-extern const RiskLevel riskLevel;
-extern const bool withAllianceStake;
+extern barc::AllianceColor color;
+extern AutonType autonType;
+extern MatchType matchType;
+extern RiskLevel riskLevel;
+extern bool withAllianceStake;
 
 void skills();
 void negative_rush();

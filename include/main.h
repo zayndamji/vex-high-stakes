@@ -43,6 +43,7 @@
 #include "autons.h"
 #include "barc/api.hpp"
 #include "config.hpp"
+#include "selector.hpp"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do

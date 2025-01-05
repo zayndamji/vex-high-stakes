@@ -1,10 +1,10 @@
 #include "main.h"
 
-const AllianceColor color = RED;
-const AutonType autonType = NEGATIVE;
-const MatchType matchType = QUALS;
-const RiskLevel riskLevel = SAFE;
-const bool withAllianceStake = true;
+AllianceColor color = RED;
+AutonType autonType = NEGATIVE;
+MatchType matchType = QUALS;
+RiskLevel riskLevel = SAFE;
+bool withAllianceStake = true;
 
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M -2
