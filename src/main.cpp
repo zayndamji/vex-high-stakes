@@ -101,11 +101,15 @@ void autonomous() {
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
   // testing long movement
-  // chassis.moveToPoint(0, 72).waitUntilDone();
+  // chassis.moveToPoint(-24, 72).waitUntilDone();
   // pros::delay(1000);
   // Pose pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.moveToPoint(0, 0, {.forwards = false}).waitUntilDone();
+  // chassis.moveToPoint(0, -24, {.forwards = false}).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.moveToPoint(0, 0).waitUntilDone();
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
