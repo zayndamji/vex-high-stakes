@@ -44,7 +44,7 @@ async function run() {
     if (chunk.startsWith('Autonomous Duration:')) {
       log += chunk + '\n';
       step = 3;
-      proc.kill();
+      proc.kill('SIGINT');
     }
   });
 
