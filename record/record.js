@@ -31,13 +31,10 @@ async function run() {
       step = 1;
     }
 
-    if (chunk.startsWith('Program start.')) {
-      step = 2;
-    }
-
     if (chunk.startsWith('Temperatures:') ||
         chunk.startsWith('Battery Level:') ||
         chunk.startsWith('Autonomous Type:')) {
+      step = 2;
       log += chunk + '\n';
     }
 
@@ -56,7 +53,10 @@ async function run() {
 
   await goToApplication("Camo Studio");
 
-  await sleep(2000);
+  while (step < 2) {
+    await sleep(20);
+  }
+
   await type(Key.R, [Key.LeftSuper]);
 
   while (step < 3) {
@@ -67,7 +67,7 @@ async function run() {
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
 
   await goToApplication("Camo Studio");
-  await sleep(1500);
+  await sleep(1000);
   await type(Key.R, [Key.LeftSuper]);
 
   await type(Key.AudioPause);
