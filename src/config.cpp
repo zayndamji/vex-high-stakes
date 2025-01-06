@@ -1,7 +1,7 @@
 #include "main.h"
 
 AllianceColor color = RED;
-AutonType autonType = NEGATIVE;
+AutonType autonType = POSITIVE;
 MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = true;

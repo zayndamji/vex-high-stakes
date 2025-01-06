@@ -165,49 +165,48 @@ void positive_rush() {
 }
 
 void positive_safe() {
-  // setup auton -10 in X from -48 in, +7 in Y from -24 in
+  // -7 X, 7 Y, 270 deg
+  // 2.64 X, 0 Y, 45 deg (0 X, 2.64 Y)
   if (color == RED) {
-    twoWheelOdometry.setPose({-58, -17, 0}, false);
+    twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
+                              -24 + 7 + twoWheelOdometry.getPose().x,
+                              270 + twoWheelOdometry.getPose().theta},
+                             false);
   } else {
     twoWheelOdometry.setPose({58, -17, 0}, false);
   }
 
-  arm.setState(LOADING);
-  chassis.moveToPoint(-58, -9, {.exitRange = 2});
-  pros::delay(100);
-  intake.setDirection(FORWARDS);
-  pros::delay(300);
-  arm.setState(IDLE_UP);
-  chassis.waitUntilDone();
-
-  arm.setState(SCORING_ALLIANCE);
-  chassis.turnToPoint(-72, 0, {.exitRange = 1}).waitUntilDone();
+  arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(400);
+  chassis.moveDistance(6, {.exitRange = 1}).waitUntilDone();
+  arm.setState(SCORING_ALLIANCE);
+  pros::delay(300);
 
-  // clamp onto mobile goal 2
-  chassis.moveToPoint(-36, -18, {.forwards = false, .voltMin = 40, .exitRange = 4}).waitUntilDone();
-  arm.setState(IDLE_UP);
-  chassis.moveToPoint(-25, -25, {.forwards = false, .voltMax = 40, .exitRange = 2})
-      .waitUntilDistance(10);
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  arm.setState(ABOVE_LOADING);
+  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .exitRange = 1});
+  chassis.waitUntilDistance(5);
   toggle_clamp();
   chassis.waitUntilDone();
 
   // turn and intake ring 9
-  chassis.turnToPoint(-24, -51, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -46.5, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -51, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-24, -46.5, {.exitRange = 2}).waitUntilDone();
   pros::delay(700);
 
   // drop goal M2
-  chassis.turnToHeading(90, {.voltMin = 80, .exitRange = 1});
+  chassis.turnToHeading(90, {.exitRange = 1});
   pros::delay(100);
   toggle_clamp();
   chassis.waitUntilDone();
-  chassis.turnToHeading(0, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(0, {.exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // clamp onto goal M3 and score ring 9
-  chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 5, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
   chassis
       .moveToPoint(-7.5, twoWheelOdometry.getPose().y,
                    {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
@@ -215,6 +214,18 @@ void positive_safe() {
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(400);
+
+  chassis.moveToPoint(-60, -60, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToHeading(215, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(REVERSE);
+  chassis.move(40);
+  pros::delay(400);
+  chassis.move(0);
+  intake.setDirection(FORWARDS);
+
+  pros::delay(1000);
+
+  return;
 
   chassis.moveToPoint(-13, twoWheelOdometry.getPose().y, {.voltMax = 80, .exitRange = 1})
       .waitUntilDone();
