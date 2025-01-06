@@ -25,6 +25,8 @@ void initialize() {
   arm.run();
 
   lvgl_screen_init();
+
+  currentLevel = DEBUG;
 }
 
 /**
