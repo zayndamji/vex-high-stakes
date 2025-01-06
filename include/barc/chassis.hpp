@@ -20,6 +20,7 @@ struct Movement {
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
+  bool angularCorrection = true;
   int timeout = 3000;
 };
 
