@@ -6,7 +6,15 @@
 
 namespace barc {
 
-enum ArmState { IDLE_DOWN = 0, LOADING, SCORING_NEUTRAL, SCORING_ALLIANCE, IDLE_UP, ABOVE_LOADING };
+enum ArmState {
+  IDLE_DOWN = 0,
+  LOADING,
+  SCORING_NEUTRAL,
+  SCORING_ALLIANCE,
+  IDLE_UP,
+  ABOVE_LOADING,
+  ABOVE_SCORING_ALLIANCE
+};
 
 class Arm {
 public:
