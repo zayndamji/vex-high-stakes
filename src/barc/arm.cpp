@@ -10,7 +10,7 @@ float armPosition[] = {
     149, // SCORING_NEUTRAL
     230, // SCORING_ALLIANCE
     100, // IDLE_UP
-    70,  // ABOVE_LOADING
+    80,  // ABOVE_LOADING
     170  // ABOVE_SCORING_ALLIANCE
 };
 
