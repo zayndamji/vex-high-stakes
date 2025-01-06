@@ -136,6 +136,18 @@ void autonomous() {
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
+  // testing drive distance movements
+  // chassis.turnToHeading(50).waitUntilDone();
+  // chassis.moveDistance({.distance = 24}).waitUntilDone();
+  // pros::delay(1000);
+  // Pose pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // chassis.turnToHeading(250).waitUntilDone();
+  // chassis.moveDistance({.distance = 24}).waitUntilDone();
+  // pros::delay(1000);
+  // pose = twoWheelOdometry.getPose();
+  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
   // return;
 
   if (matchType == SKILLS) {
