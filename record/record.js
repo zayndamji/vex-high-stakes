@@ -16,7 +16,7 @@ async function run() {
   let fullLog = new Date(Date.now()).toLocaleString() + '\n';
   let log = fullLog;
 
-  await type(Key.AudioPause);
+  // await type(Key.AudioPause);
 
   let step = 0;
 
@@ -70,7 +70,7 @@ async function run() {
   await sleep(1000);
   await type(Key.R, [Key.LeftSuper]);
 
-  await type(Key.AudioPause);
+  // await type(Key.AudioPause);
 
   const recentFile = fs.readdirSync(recordingsDir).sort().at(-1);
 
