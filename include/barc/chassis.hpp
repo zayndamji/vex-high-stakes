@@ -36,9 +36,10 @@ public:
   Chassis &queue(Movement movement);
   void waitUntilDone();
 
-  Chassis &moveDistance(Movement movement);
-  Chassis &moveDistance(Movement movement, float startX, float startY);
-  Chassis &moveDistance(Movement movement, float startX, float startY, float startTheta);
+  Chassis &moveDistance(float distance, Movement movement = {});
+  Chassis &moveDistance(float distance, Movement movement, float startX, float startY);
+  Chassis &moveDistance(float distance, Movement movement, float startX, float startY,
+                        float startTheta);
 
   Chassis &moveToPoint(float x, float y, Movement movement = {});
   Chassis &turnToPoint(float x, float y, Movement movement = {});

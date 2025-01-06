@@ -29,18 +29,23 @@ void Chassis::setMovementsEnabled(bool enabled) {
   logMessage(DEBUG, "Set movements enabled to %d\n", enabled);
 }
 
-Chassis &Chassis::moveDistance(Movement movement) {
+Chassis &Chassis::moveDistance(float distance, Movement movement) {
   Pose pose = odometry.getPose();
 
-  return moveDistance(movement, pose.x, pose.y, pose.theta);
+  movement.distance = distance;
+
+  return moveDistance(distance, movement, pose.x, pose.y, pose.theta);
 }
 
-Chassis &Chassis::moveDistance(Movement movement, float startX, float startY) {
-  return moveDistance(movement, startX, startY, odometry.getPose().theta);
+Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY) {
+  movement.distance = distance;
+  return moveDistance(distance, movement, startX, startY, odometry.getPose().theta);
 }
 
-Chassis &Chassis::moveDistance(Movement movement, float startX, float startY, float startTheta) {
+Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY,
+                               float startTheta) {
   movement.type = MOVE_TO_POINT;
+  movement.distance = distance;
   movement.x = startX + movement.distance * sin(degToRad(startTheta));
   movement.y = startY + movement.distance * cos(degToRad(startTheta));
 
@@ -237,7 +242,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     float angularOut = curvePID.update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
-    if (distTarget < 3) {
+    if (distTarget < 4) {
       angularOut = 0;
     }
 
