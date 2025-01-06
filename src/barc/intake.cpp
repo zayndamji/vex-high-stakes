@@ -69,7 +69,8 @@ AllianceColor Intake::get_current_color() {
     current_color = NONE;
   }
 
-  logMessage(TRACE, "%lf, %lf, %d, %d\n", hue, saturation, current_color, optical.get_proximity());
+  // logMessage(TRACE, "%lf, %lf, %d, %d\n", hue, saturation, current_color,
+  // optical.get_proximity());
 
   return current_color;
 }
