@@ -155,7 +155,7 @@ int refresh_screen_loop() {
     sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
     lv_label_set_text(stats_label, text);
 
-    pros::delay(500);
+    pros::delay(200);
   }
 
   return 0;
