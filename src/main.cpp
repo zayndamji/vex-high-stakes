@@ -64,9 +64,9 @@ void autonomous() {
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
 
   if (matchType != SKILLS) {
-    logMessage(INFO, "Autonomous Type: %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
+    logMessage(INFO, "Autonomous Type: %s %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
                ((autonType == AWP) ? "AWP" : ((autonType == NEGATIVE) ? "Negative" : "Positive")),
-               ((matchType == QUALS) ? "Quals" : "Elims"));
+               ((matchType == QUALS) ? "Quals" : "Elims"), ((riskLevel == SAFE) ? "Safe" : "Rush"));
   } else {
     logMessage(INFO, "Autonomous Type: Skills\n");
   }
