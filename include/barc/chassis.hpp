@@ -21,6 +21,8 @@ struct Movement {
   float voltMin = 0;
   float exitRange = 0;
   bool angularCorrection = true;
+  bool driveClamping = true;
+  bool turnClamping = true;
   int timeout = 3000;
 };
 

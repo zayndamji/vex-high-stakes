@@ -277,20 +277,22 @@ void Chassis::moveToPointInternal(Movement movement) {
     prevAngularOut = angularOut;
     prevLateralOut = lateralOut;
 
-    if (distTarget < (distanceTraveled / 4.0)) {
-      logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
-                 distTarget * 4);
-      lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
-      if (movement.forwards) {
-        if (lateralOut < 0 && lateralOut > -15)
-          lateralOut = 0;
-        else if (lateralOut > 0 && lateralOut < 15)
-          lateralOut = 15;
-      } else {
-        if (lateralOut < 0 && lateralOut > -15)
-          lateralOut = -15;
-        else if (lateralOut > 0 && lateralOut < 15)
-          lateralOut = 0;
+    if (movement.driveClamping) {
+      if (distTarget < (distanceTraveled / 4.0)) {
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
+                   distTarget * 4);
+        lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
+        if (movement.forwards) {
+          if (lateralOut < 0 && lateralOut > -15)
+            lateralOut = 0;
+          else if (lateralOut > 0 && lateralOut < 15)
+            lateralOut = 15;
+        } else {
+          if (lateralOut < 0 && lateralOut > -15)
+            lateralOut = -15;
+          else if (lateralOut > 0 && lateralOut < 15)
+            lateralOut = 0;
+        }
       }
     }
 
@@ -394,14 +396,16 @@ void Chassis::turnToPointInternal(Movement movement) {
 
     prevMotorPower = motorPower;
 
-    if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
-      logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
-                 deltaTheta * 2);
-      motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
-      if (motorPower < 0 && motorPower > -10)
-        motorPower = -10;
-      else if (motorPower > 0 && motorPower < 10)
-        motorPower = 10;
+    if (movement.turnClamping) {
+      if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
+                   deltaTheta * 2);
+        motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
+        if (motorPower < 0 && motorPower > -10)
+          motorPower = -10;
+        else if (motorPower > 0 && motorPower < 10)
+          motorPower = 10;
+      }
     }
 
     // move the drivetrain
@@ -486,14 +490,16 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     else if (motorPower > 0 && motorPower < movement.voltMin)
       motorPower = movement.voltMin;
 
-    if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
-      logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
-                 deltaTheta * 2);
-      motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
-      if (motorPower < 0 && motorPower > -10)
-        motorPower = -10;
-      else if (motorPower > 0 && motorPower < 10)
-        motorPower = 10;
+    if (movement.turnClamping) {
+      if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
+                   deltaTheta * 2);
+        motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
+        if (motorPower < 0 && motorPower > -10)
+          motorPower = -10;
+        else if (motorPower > 0 && motorPower < 10)
+          motorPower = 10;
+      }
     }
 
     // prevMotorPower = motorPower;
