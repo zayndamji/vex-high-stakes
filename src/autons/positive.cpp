@@ -166,112 +166,71 @@ void positive_rush() {
 
 void positive_safe() {
   // -7 X, 7 Y, 270 deg
-  // 2.64 X, 0 Y, 45 deg (0 X, 2.64 Y)
+  // 2.64 X, -1 Y, 41.5 deg (-1 X, 2.64 Y)
   if (color == RED) {
-    twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
-                              -24 + 7 + twoWheelOdometry.getPose().x,
-                              270 + twoWheelOdometry.getPose().theta},
-                             false);
+    twoWheelOdometry.setPose({-48 - 6, -14.36, 270 + twoWheelOdometry.getPose().theta}, false);
   } else {
-    twoWheelOdometry.setPose({58, -17, 0}, false);
+    twoWheelOdometry.setPose({48 + 6, -14.36, 270}, false);
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
-  pros::delay(400);
-  chassis.moveDistance(6, {.exitRange = 1}).waitUntilDone();
+  pros::delay(500);
+  chassis.moveDistance(7.5, {.exitRange = 1}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
-  pros::delay(300);
+  pros::delay(600);
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .exitRange = 1});
-  chassis.waitUntilDistance(5);
+  chassis.turnToPoint(-24, -21, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-20, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-14, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
 
   // turn and intake ring 9
-  chassis.turnToPoint(-24, -46.5, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -46, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -46.5, {.exitRange = 2}).waitUntilDone();
-  pros::delay(700);
+  chassis.moveToPoint(-24, -46, {.exitRange = 2}).waitUntilDone();
+  pros::delay(400);
 
   // drop goal M2
-  chassis.turnToHeading(90, {.exitRange = 1});
-  pros::delay(100);
   toggle_clamp();
-  chassis.waitUntilDone();
-  chassis.turnToHeading(0, {.exitRange = 1}).waitUntilDone();
-  pros::delay(100);
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 2, .driveClamping = false})
+      .waitUntilDone();
+  chassis.moveDistance(5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // clamp onto goal M3 and score ring 9
-  chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
-  chassis
-      .moveToPoint(-7.5, twoWheelOdometry.getPose().y,
-                   {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(13);
+  chassis.turnToHeading(275, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
+      .waitUntilDistance(7);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(400);
 
-  chassis.moveToPoint(-60, -60, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToHeading(215, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-56, -55, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-56, -55, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+
+  chassis.turnToHeading(215, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   intake.setDirection(REVERSE);
-  chassis.move(40);
+  chassis.move(50);
+  pros::delay(300);
+  chassis.move(0);
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(300);
+
+  chassis.moveDistance(-24, {.forwards = false, .exitRange = 3, .driveClamping = false})
+      .waitUntilDone();
+  pros::delay(300);
+  chassis.moveToPoint(-24, -14, {.forwards = false, .exitRange = 3, .driveClamping = false})
+      .waitUntilDone();
+  chassis.turnToHeading(0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  arm.setState(IDLE_DOWN);
+  intake.setDirection(STOPPED);
+  chassis.move(50);
   pros::delay(400);
   chassis.move(0);
-  intake.setDirection(FORWARDS);
-
-  pros::delay(1000);
-
-  return;
-
-  chassis.moveToPoint(-13, twoWheelOdometry.getPose().y, {.voltMax = 80, .exitRange = 1})
-      .waitUntilDone();
-  pros::delay(100);
-
-  if (withAllianceStake) {
-    chassis.turnToPoint(-48, -24, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-48, -24, {.exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-48, -4, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-48, -4, {.voltMax = 40, .exitRange = 1}).waitUntilDone();
-    pros::delay(600);
-    chassis.moveToPoint(-48, 8, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-48, 0, {.exitRange = 1}).waitUntilDone();
-
-    if (matchType == 0) {
-      // touch pole
-      chassis.turnToPoint(-24, 0, {.exitRange = 4}).waitUntilDone();
-      pros::delay(400);
-      intake.setDirection(STOPPED);
-      arm.setState(IDLE_DOWN);
-      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-      chassis.moveToPoint(-24, 0, {.voltMax = 60, .exitRange = 4}).waitUntilDone();
-    } else {
-      // move towards center line
-      intake.setDirection(STOPPED);
-      chassis.moveToPoint(-16, -36, {.forwards = false, .exitRange = 2});
-      pros::delay(500);
-      arm.setState(IDLE_DOWN);
-      chassis.waitUntilDone();
-    }
-  } else {
-    if (matchType == 0) {
-      // touch pole
-      pros::delay(500);
-      chassis.moveToPoint(-24, -18, {.exitRange = 4});
-      pros::delay(500);
-      arm.setState(IDLE_DOWN);
-      chassis.waitUntilDone();
-
-      intake.setDirection(STOPPED);
-      chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-      chassis.moveToPoint(-24, 0, {.voltMax = 60, .exitRange = 2}).waitUntilDone();
-    } else {
-      // intake ring
-      pros::delay(2000);
-      intake.setDirection(STOPPED);
-    }
-  }
 }
