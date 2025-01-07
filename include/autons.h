@@ -11,6 +11,7 @@ extern RiskLevel riskLevel;
 extern bool withAllianceStake;
 
 void skills();
+void solo_awp();
 void negative_rush();
 void positive_rush();
 void negative_safe();

@@ -152,6 +152,8 @@ void autonomous() {
 
   if (matchType == SKILLS) {
     skills();
+  } else if (autonType == AWP) {
+    solo_awp();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
     negative_rush();
   } else if (autonType == POSITIVE && riskLevel == RUSH) {
