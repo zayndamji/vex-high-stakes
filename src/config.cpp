@@ -1,10 +1,10 @@
 #include "main.h"
 
 AllianceColor color = RED;
-AutonType autonType = AWP;
-MatchType matchType = QUALS;
-RiskLevel riskLevel = SAFE;
-bool withAllianceStake = true;
+AutonType autonType = POSITIVE;
+MatchType matchType = ELIMS;
+RiskLevel riskLevel = RUSH;
+bool withAllianceStake = false;
 
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M -2

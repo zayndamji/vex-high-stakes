@@ -1,12 +1,46 @@
+#include "config.hpp"
 #include "main.h"
 
 void positive_rush() {
-  // setup auton -5 X, -13 Y
+  // -48 - 7 X, -24 - 7 Y, 90 deg
+  // -1 X, 2.2 Y, 14 deg (-2.2 X, 1 Y, 104 deg)
   if (color == RED) {
-    twoWheelOdometry.setPose({-53, -61, 90}, false);
+    twoWheelOdometry.setPose({-48 - 7 - 2.2, -24 - 7 + 1, 90 + twoWheelOdometry.getPose().theta},
+                             false);
   } else {
     twoWheelOdometry.setPose({53, -61, 90}, false);
   }
+
+  chassis.moveDistance(38, {.exitRange = 1, .angularCorrection = false});
+  chassis.waitUntilDistance(32);
+  toggle_doinker();
+  chassis.waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  toggle_doinker();
+
+  chassis.turnToHeading(200, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-15, {.forwards = false, .voltMax = 35, .exitRange = 1});
+  chassis.waitUntilDistance(10);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  intake.setDirection(FORWARDS);
+  chassis.moveDistance(30, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-52, -48, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-20, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  toggle_clamp();
+  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
+
+  chassis.turnToHeading(265, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-14, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(10);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
+
+  return;
 
   arm.setState(LOADING);
   chassis.moveToPoint(-40, -61, {.voltMin = 127, .exitRange = 3});
