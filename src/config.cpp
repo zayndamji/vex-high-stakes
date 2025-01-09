@@ -113,7 +113,7 @@ void toggle_clamp(bool enabled) {
   clamp.set_value(enabled);
 }
 
-#define DOINKER_PORT 'H'
+#define DOINKER_PORT 'G'
 
 pros::adi::Pneumatics doinker{DOINKER_PORT, false};
 bool doinker_enabled = false;
