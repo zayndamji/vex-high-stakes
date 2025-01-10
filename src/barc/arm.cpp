@@ -81,9 +81,13 @@ void Arm::moveArm() {
   double aimedPosition = armPosition[state];
 
   double diff = currentPosition - aimedPosition;
-  double speed = -((diff / 60.0) * 127); // P loop
 
-  if (std::abs(diff) > 0.5) {
+  const double diffToStartPLoop = 60.0;
+  const int maxVoltage = 127;
+  double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
+
+  const double exitRange = 0.5;
+  if (std::abs(diff) > exitRange) {
     motors.move(speed);
   } else {
     motors.move(0);
