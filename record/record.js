@@ -67,7 +67,7 @@ async function run() {
   await type(Key.D, [Key.LeftShift, Key.LeftSuper]);
 
   await goToApplication("Camo Studio");
-  await sleep(1000);
+  await sleep(500);
   await type(Key.R, [Key.LeftSuper]);
 
   // await type(Key.AudioPause);
