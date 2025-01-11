@@ -251,8 +251,6 @@ void opcontrol() {
 
     chassis.arcade(leftY, leftX);
 
-    distanceOdometry.updateOdometry(twoWheelOdometry.getPose());
-
-    pros::c::task_delay_until(&last, 100);
+    pros::c::task_delay_until(&last, 10);
   }
 }
