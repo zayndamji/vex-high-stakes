@@ -28,8 +28,12 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (angleDiff > 5)
     return currentPose;
 
-  float angledDistanceToLadder = mmToIn(distance.get_distance());
+  float distanceSensorReading = distance.get_distance();
+  float angledDistanceToLadder = mmToIn(distanceSensorReading);
   float distanceToLadder = angledDistanceToLadder * cosf(degToRad(angleDiff));
+
+  // const float distanceBetweenCenterAndSensor = 8.00; // inches
+  // float xdistanceBetweenCenterAndSensor = distanceBetweenCenterAndSensor;
 
   if (distanceToLadder > 24)
     return currentPose;
@@ -37,21 +41,22 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   const float distanceFromLadderToCenter = 30.6016;
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
 
-  logMessage(DEBUG, "Distance: %f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-             angledDistanceToLadder, angleDiff, distanceToLadder, distanceToCenterOfField);
+  logMessage(DEBUG, "Distance: {%f, %f, %f}, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y,
+             heading, angleDiff, distanceSensorReading, angledDistanceToLadder, distanceToLadder,
+             distanceToCenterOfField);
 
   if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.x > 0) {
     prevTime = pros::millis();
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 90) < 5 && currentPose.y > 0) {
+  } else if (fabs(heading - 90) < 5 && currentPose.y < 0) {
     prevTime = pros::millis();
-    return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
+    return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
   } else if (fabs(heading - 180) < 5 && currentPose.x < 0) {
     prevTime = pros::millis();
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 270) < 5 && currentPose.y < 0) {
+  } else if (fabs(heading - 270) < 5 && currentPose.y > 0) {
     prevTime = pros::millis();
-    return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
+    return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
   }
 
   return currentPose;
