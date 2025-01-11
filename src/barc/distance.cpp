@@ -37,7 +37,7 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   const float distanceFromLadderToCenter = 31.0709;
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
 
-  logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+  logMessage(DEBUG, "Distance: %f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
              angledDistanceToLadder, angleDiff, distanceToLadder, distanceToCenterOfField);
 
   if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.x > 0) {
