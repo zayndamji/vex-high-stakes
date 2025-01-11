@@ -6,8 +6,8 @@ using namespace barc;
 
 float armPosition[] = {
     2,   // IDLE_DOWN
-    29,  // LOADING
-    149, // SCORING_NEUTRAL
+    30,  // LOADING
+    156, // SCORING_NEUTRAL
     230, // SCORING_ALLIANCE
     100, // IDLE_UP
     80,  // ABOVE_LOADING
@@ -82,11 +82,18 @@ void Arm::moveArm() {
 
   double diff = currentPosition - aimedPosition;
 
-  const double diffToStartPLoop = 60.0;
-  const int maxVoltage = 127;
+  double diffToStartPLoop = 50.0;
+  int maxVoltage = 70;
+  if (state != LOADING) {
+    diffToStartPLoop = 70.0;
+    maxVoltage = 127;
+  }
   double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
 
-  const double exitRange = 0.5;
+  double exitRange = 0.5;
+  if (state != LOADING) {
+    exitRange = 3.0;
+  }
   if (std::abs(diff) > exitRange) {
     motors.move(speed);
   } else {
