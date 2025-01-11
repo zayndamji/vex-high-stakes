@@ -26,15 +26,25 @@ void skills() {
   // intake and score ring 14
   chassis.turnToPoint(-27, -24, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-27, -24, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(-1, -41).waitUntilDone();
-  chassis.moveToPoint(-1, -41).waitUntilDone();
+  chassis.turnToPoint(-1, -46).waitUntilDone();
+  chassis.moveToPoint(-1, -46).waitUntilDone();
+  chassis.turnToPoint(24, -48).waitUntilDone();
+  chassis.moveToPoint(24, -48).waitUntilDone();
+  distanceOdometry.setEnabled(true);
+  chassis.turnToPoint(0, -48, {.forwards = false}).waitUntilDone();
+  chassis.moveToPoint(0, -48, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  pros::delay(500);
+  distanceOdometry.setEnabled(false);
+
+  return;
+
+  // score on neutral stake
   chassis.turnToPoint(-1, -58).waitUntilDone();
   arm.setState(LOADING);
   chassis.moveToPoint(-1, -58).waitUntilDone();
   chassis.turnToHeading(180).waitUntilDone();
   chassis.move(0);
   pros::delay(300);
-  // distanceOdometry.setEnabled(true);
   pros::delay(300);
   for (int i = 0; i < 2; i++) {
     intake.setDirection(STOPPED);
@@ -42,7 +52,6 @@ void skills() {
     intake.setDirection(FORWARDS);
     pros::delay(100);
   }
-  // distanceOdometry.setEnabled(false);
   arm.setState(SCORING_NEUTRAL);
 
   // score ring 23 on neutral stake

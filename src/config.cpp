@@ -2,7 +2,7 @@
 
 AllianceColor color = RED;
 AutonType autonType = AWP;
-MatchType matchType = QUALS;
+MatchType matchType = SKILLS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = false;
 
