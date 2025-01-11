@@ -50,7 +50,7 @@ const bool mirrored = color == BLUE;
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
 
 PID lateralPID{9, 0, 44};
-PID curvePID{2.1, 0, 9};
+PID curvePID{3, 0, 9};
 PID angularPID{1.7, 0, 8};
 
 ExitCondition angularSmallExit{
