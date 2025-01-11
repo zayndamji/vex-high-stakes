@@ -139,30 +139,30 @@ void positive_rush() {
     chassis.turnToHeading(270, {.voltMax = 60, .exitRange = 1}).waitUntilDone();
     pros::delay(50);
 
-    // printf("%d\n", front_distance.get_distance());
-    double aimedX = twoWheelOdometry.getPose().x;
-    if (color == 1)
-      aimedX = -aimedX;
-    aimedX -= (front_distance.get_distance() - 340) / 25.4;
-    chassis.moveToPoint(aimedX, twoWheelOdometry.getPose().y, {.voltMax = 60, .exitRange = 1})
-        .waitUntilDone();
-    // printf("%d\n", front_distance.get_distance());
+    // // printf("%d\n", front_distance.get_distance());
+    // double aimedX = twoWheelOdometry.getPose().x;
+    // if (color == 1)
+    //   aimedX = -aimedX;
+    // aimedX -= (front_distance.get_distance() - 340) / 25.4;
+    // chassis.moveToPoint(aimedX, twoWheelOdometry.getPose().y, {.voltMax = 60, .exitRange = 1})
+    //     .waitUntilDone();
+    // // printf("%d\n", front_distance.get_distance());
 
-    arm.setState(IDLE_UP);
+    // arm.setState(IDLE_UP);
 
-    while (front_distance.get_distance() > 290) {
-      int diff = abs(front_distance.get_distance() - 290);
+    // while (front_distance.get_distance() > 290) {
+    //   int diff = abs(front_distance.get_distance() - 290);
 
-      if (diff > 50) {
-        chassis.move(50);
-      } else {
-        chassis.move(20);
-      }
+    //   if (diff > 50) {
+    //     chassis.move(50);
+    //   } else {
+    //     chassis.move(20);
+    //   }
 
-      // printf("%d\n", front_distance.get_distance());
+    //   // printf("%d\n", front_distance.get_distance());
 
-      pros::delay(10);
-    }
+    //   pros::delay(10);
+    // }
 
     chassis.move(0);
     // printf("%d\n", front_distance.get_distance());
