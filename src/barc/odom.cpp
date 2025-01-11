@@ -31,6 +31,8 @@ void Odometry::setPose(Pose pose, bool radians) {
     odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
 }
 
+void Odometry::updateUsingDistance() { setPose(distance.updateOdometry(getPose()), false); }
+
 // int j = 0;
 void Odometry::update() {
   // get the current sensor values
@@ -82,8 +84,6 @@ void Odometry::update() {
   odomPose.x += localX * -cos(avgHeading);
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
-
-  // setPose(distance.updateOdometry(getPose()), false);
 
   // if (j == 100) {
   //   printf("(%f, %f, %f)\n", odomPose.x, odomPose.y, odomPose.theta);

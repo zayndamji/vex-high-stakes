@@ -14,6 +14,7 @@ public:
            DistanceOdometry &distance);
   Pose getPose(bool radians = false, bool standardPos = false);
   void setPose(Pose pose, bool radians);
+  void updateUsingDistance();
   void update();
   void run();
 
