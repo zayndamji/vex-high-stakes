@@ -34,7 +34,7 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (distanceToLadder > 24)
     return currentPose;
 
-  const float distanceFromLadderToCenter = 31.0709;
+  const float distanceFromLadderToCenter = 30.6016;
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
 
   logMessage(DEBUG, "Distance: %f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
