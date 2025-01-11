@@ -40,10 +40,10 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 Inertial imu{IMU_PORT, 360.27074483039};
 
-#define FRONT_DISTANCE_PORT 18
+#define LEFT_DISTANCE_PORT 19
 
-pros::Distance front_distance{FRONT_DISTANCE_PORT};
-DistanceOdometry distanceOdometry{front_distance};
+pros::Distance left_distance{LEFT_DISTANCE_PORT};
+DistanceOdometry distanceOdometry{left_distance};
 
 const bool mirrored = color == BLUE;
 

@@ -15,10 +15,7 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (!enabled)
     return currentPose;
 
-  if (pros::millis() - prevTime < 5000)
-    return currentPose;
-
-  if (fabs(currentPose.x) < 48 && fabs(currentPose.y) < 48)
+  if (fabs(currentPose.x) < 24 && fabs(currentPose.y) < 24)
     return currentPose;
 
   float heading = currentPose.theta;
@@ -31,35 +28,30 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (angleDiff > 5)
     return currentPose;
 
-  float angledDistanceToWall = mmToIn(distance.get_distance());
-  float distanceToWall = angledDistanceToWall * cosf(degToRad(angleDiff));
+  float angledDistanceToLadder = mmToIn(distance.get_distance());
+  float distanceToLadder = angledDistanceToLadder * cosf(degToRad(angleDiff));
 
-  if (distanceToWall > 24)
+  if (distanceToLadder > 24)
     return currentPose;
 
-  const float distanceFromFieldWallToCenter = 65.75;
-  float distanceToCenterOfField = distanceFromFieldWallToCenter - distanceToWall;
+  const float distanceFromLadderToCenter = 31.0709;
+  float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
 
-  if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.y > 0) {
-    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
-    prevTime = pros::millis();
-    return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 90) < 5 && currentPose.x > 0) {
-    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+  logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
+             angledDistanceToLadder, angleDiff, distanceToLadder, distanceToCenterOfField);
+
+  if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.x > 0) {
     prevTime = pros::millis();
     return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 180) < 5 && currentPose.y < 0) {
-    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+  } else if (fabs(heading - 90) < 5 && currentPose.y > 0) {
     prevTime = pros::millis();
-    return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 270) < 5 && currentPose.x < 0) {
-    logMessage(TRACE, "%f, %f, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y, heading,
-               angledDistanceToWall, angleDiff, distanceToWall, distanceToCenterOfField);
+    return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
+  } else if (fabs(heading - 180) < 5 && currentPose.x < 0) {
     prevTime = pros::millis();
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
+  } else if (fabs(heading - 270) < 5 && currentPose.y < 0) {
+    prevTime = pros::millis();
+    return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
   }
 
   return currentPose;
