@@ -74,11 +74,13 @@ Chassis chassis{
     twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
     lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
 
-#define INTAKE_PORT -8
+#define INTAKE_PORT_1 -8
+#define INTAKE_PORT_2 14
 #define INTAKE_OPTICAL_PORT 7
 #define INTAKE_PISTON_PORT 'D'
 
-pros::MotorGroup intakeMotors{{INTAKE_PORT}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+pros::MotorGroup intakeMotors{
+    {INTAKE_PORT_1, INTAKE_PORT_2}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
 pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
 Intake intake{intakeMotors, intakeOptical, intakePiston, color};
