@@ -1,58 +1,56 @@
 #include "main.h"
 
 void skills() {
-  // setup auton
-  twoWheelOdometry.setPose({-41, 0, 90}, false);
+  // -41, 0, 90 (initial setup)
+  // -62, 0, 90 (displayed as 0, -21, 0 on brain, final position)
+  color = RED;
+  twoWheelOdometry.setPose({-62, 0, 90}, false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   // score preload on red alliance stake
-  chassis.moveToPoint(-63, 0, {.forwards = false, .voltMax = 70}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.move(0);
   pros::delay(400);
 
   // move towards mobile goal 4
-  chassis.moveToPoint(-48, 0, {.exitRange = 2}).waitUntilDone();
-  intake.setDirection(STOPPED);
-  chassis.turnToPoint(-48, -22, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, 0, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-48, -22, {.forwards = false, .exitRange = 1, .turnClamping = false})
+      .waitUntilDone();
 
   // clamp onto mobile goal 4
-  chassis.moveToPoint(-48, -22, {.forwards = false, .voltMax = 50, .exitRange = 2})
+  chassis
+      .moveToPoint(-48, -22,
+                   {.forwards = false, .voltMax = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDistance(17);
   toggle_clamp(true);
   chassis.waitUntilDone();
-  intake.setDirection(FORWARDS);
 
   // intake and score ring 14
-  chassis.turnToPoint(-27, -24, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-27, -24, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(-1, -46).waitUntilDone();
-  chassis.moveToPoint(-1, -46).waitUntilDone();
-  chassis.turnToPoint(24, -48).waitUntilDone();
-  chassis.moveToPoint(24, -48).waitUntilDone();
-  distanceOdometry.setEnabled(true);
-  chassis.turnToPoint(0, -48, {.forwards = false}).waitUntilDone();
-  chassis.moveToPoint(0, -48, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  pros::delay(500);
-  distanceOdometry.setEnabled(false);
+  chassis.turnToPoint(-27, -24, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-27, -24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
-  return;
+  // go to ring on other side
+  chassis.turnToPoint(-1, -41, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-1, -41, {.voltMin = 40, .exitRange = 6, .driveClamping = false})
+      .waitUntilDone();
+  arm.setState(LOADING);
+  chassis.moveToPoint(20, -45, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  distanceOdometry.setEnabled(true);
+  chassis.turnToPoint(-2, -42, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-2, -42, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
+  distanceOdometry.setEnabled(false);
+  arm.setState(IDLE_UP);
 
   // score on neutral stake
-  chassis.turnToPoint(-1, -58).waitUntilDone();
-  arm.setState(LOADING);
-  chassis.moveToPoint(-1, -58).waitUntilDone();
-  chassis.turnToHeading(180).waitUntilDone();
-  chassis.move(0);
-  pros::delay(300);
-  pros::delay(300);
-  for (int i = 0; i < 2; i++) {
-    intake.setDirection(STOPPED);
-    pros::delay(100);
-    intake.setDirection(FORWARDS);
-    pros::delay(100);
-  }
+  chassis.turnToHeading(180, {.voltMax = 80}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis.moveDistance(16, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  chassis.turnToHeading(180, {.exitRange = 1});
   arm.setState(SCORING_NEUTRAL);
+  pros::delay(600);
+  chassis.waitUntilDone();
+
+  return;
 
   // score ring 23 on neutral stake
   chassis.move(30);
