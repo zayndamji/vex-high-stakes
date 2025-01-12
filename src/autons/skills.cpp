@@ -17,11 +17,11 @@ void skills() {
 
   // clamp onto mobile goal 4
   chassis
-      .moveDistance(-12, {.forwards = false, .voltMin = 70, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-11, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
   chassis
-      .moveDistance(-8, {.forwards = false, .voltMax = 70, .exitRange = 1, .driveClamping = false})
-      .waitUntilDistance(5);
+      .moveDistance(-9, {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false})
+      .waitUntilDistance(6);
   toggle_clamp(true);
   chassis.waitUntilDone();
 
@@ -30,7 +30,7 @@ void skills() {
   chassis.moveToPoint(-27, -24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
   // go to ring on other side
-  chassis.moveToPoint(-1, -39, {.voltMin = 127, .exitRange = 6, .driveClamping = false})
+  chassis.moveToPoint(-1, -41, {.voltMin = 127, .exitRange = 6, .driveClamping = false})
       .waitUntilDone();
   chassis.moveToPoint(20, -45, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
@@ -41,15 +41,15 @@ void skills() {
   // move back to neutral stake
   leftDistanceOdometry.setEnabled(true);
   chassis.turnToPoint(0.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(0.5, -40, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(0.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
   leftDistanceOdometry.setEnabled(false);
   arm.setState(IDLE_UP);
 
   // score on neutral stake
-  chassis.turnToHeading(180, {.voltMax = 80}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 70}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(18, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  chassis.moveDistance(19, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   intake.setDirection(STOPPED);
   arm.setState(SCORING_NEUTRAL);
   for (int i = 0; i < 3; i++) {
@@ -61,7 +61,7 @@ void skills() {
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 1, .angularCorrection = false})
       .waitUntilDone();
   arm.setState(LOADING);
-  pros::delay(500);
+  pros::delay(700);
 
   intake.setDirection(FORWARDS);
   pros::delay(400);
@@ -79,23 +79,21 @@ void skills() {
   // move back
   chassis
       .moveToPoint(
-          0, -49,
+          0, -48,
           {.forwards = false, .exitRange = 4, .angularCorrection = false, .driveClamping = false})
       .waitUntilDone();
   arm.setState(IDLE_DOWN);
-  chassis.turnToPoint(-56, -48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-56, -47, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   intake.setDirection(FORWARDS);
 
-  chassis.moveToPoint(-56, -48, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-56, -47, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   chassis.turnToHeading(135, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(15, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   chassis.turnToHeading(65, {.exitRange = 4, .turnClamping = false}).waitUntilDone();
   toggle_clamp();
-  chassis
-      .moveDistance(-10,
-                    {.forwards = false, .exitRange = 3, .driveClamping = false, .timeout = 1000})
-      .waitUntilDone();
+  chassis.move(-50);
+  pros::delay(500);
 
   // clamp onto mobile goal 3
   chassis.moveToPoint(-48, -24, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
@@ -113,7 +111,7 @@ void skills() {
   // intake rings and go to other side
   chassis.turnToPoint(-24, 24, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 24, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(-1, 39, {.voltMin = 127, .exitRange = 6, .driveClamping = false})
+  chassis.moveToPoint(-1, 41, {.voltMin = 127, .exitRange = 6, .driveClamping = false})
       .waitUntilDone();
   chassis.moveToPoint(20, 45, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
@@ -132,7 +130,7 @@ void skills() {
   // score on neutral stake
   chassis.turnToHeading(0, {.voltMax = 80}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(17, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  chassis.moveDistance(19, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   intake.setDirection(STOPPED);
   arm.setState(SCORING_NEUTRAL);
   for (int i = 0; i < 3; i++) {
@@ -162,21 +160,21 @@ void skills() {
   // move back
   chassis
       .moveToPoint(
-          0, 45.5,
+          0, 46.5,
           {.forwards = false, .exitRange = 4, .angularCorrection = false, .driveClamping = false})
       .waitUntilDone();
   arm.setState(IDLE_DOWN);
   intake.setDirection(FORWARDS);
 
-  chassis.turnToPoint(-56, 45.5, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-  chassis.moveToPoint(-56, 45.5, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-56, 46.5, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-56, 46.5, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   chassis.turnToHeading(45, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(15, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   chassis.turnToHeading(115, {.exitRange = 4, .turnClamping = false}).waitUntilDone();
   toggle_clamp();
   chassis
-      .moveDistance(-10,
+      .moveDistance(-12,
                     {.forwards = false, .exitRange = 3, .driveClamping = false, .timeout = 1000})
       .waitUntilDone();
 
@@ -186,20 +184,47 @@ void skills() {
   arm.setState(LOADING);
   chassis.moveToPoint(24, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
-  chassis.turnToPoint(49, -1, {.forwards = false, .exitRange = 1, .turnClamping = false})
-      .waitUntilDone();
-  chassis
-      .moveToPoint(49, -1,
-                   {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false})
-      .waitUntilDistance(26);
+  chassis.turnToPoint(46.5, 1.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(46.5, 1.5, {.forwards = false, .voltMax = 50, .exitRange = 1})
+      .waitUntilDistance(25);
   toggle_clamp();
   chassis.waitUntilDone();
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
-  chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(7.5, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90).waitUntilDone();
+  chassis
+      .moveDistance((front_distance.get_distance() - 370) / 25.4,
+                    {.voltMax = 60, .voltMin = 10, .exitRange = 1, .angularCorrection = false})
+      .waitUntilDone();
+  printf("disastasnce: %d\n", front_distance.get_distance());
+
+  while (front_distance.get_distance() > 330) {
+    int diff = abs(front_distance.get_distance() - 330);
+
+    if (diff > 50) {
+      chassis.move(40);
+    } else {
+      chassis.move(20);
+    }
+
+    printf("disastasnce: %d\n", front_distance.get_distance());
+
+    pros::delay(10);
+  }
+  printf("disastasnce: %d\n", front_distance.get_distance());
+
+  chassis.move(0);
   arm.setState(SCORING_ALLIANCE);
-  pros::delay(1000);
+
+  // wiggle
+  for (int i = 0; i < 5; i++) {
+    chassis.move(20);
+    pros::delay(100);
+    chassis.move(-20);
+    pros::delay(100);
+  }
+
+  chassis.move(0);
 
   return;
 
