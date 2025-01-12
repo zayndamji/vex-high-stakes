@@ -34,6 +34,6 @@ void toggle_doinker(bool enabled);
 void toggle_odom_lift();
 void toggle_odom_lift(bool enabled);
 
-extern pros::Distance left_distance;
 extern barc::DistanceOdometry leftDistanceOdometry;
 extern barc::DistanceOdometry rightDistanceOdometry;
+extern pros::Distance front_distance;
