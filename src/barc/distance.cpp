@@ -8,18 +8,21 @@
 using namespace barc;
 
 DistanceOdometry::DistanceOdometry(pros::Distance &distance, float distanceSensorHeadingOffset,
-                                   float distanceFromLadderToCenter)
+                                   float distanceFromLadderToCenter,
+                                   float distanceBetweenCenterAndSensor)
     : distance(distance), distanceSensorHeadingOffset(distanceSensorHeadingOffset),
-      distanceFromLadderToCenter(distanceFromLadderToCenter) {
+      distanceFromLadderToCenter(distanceFromLadderToCenter),
+      distanceBetweenCenterAndSensor(distanceBetweenCenterAndSensor) {
   prevTime = pros::millis();
 }
 
-Pose DistanceOdometry::updateOdometry(Pose currentPose) {
+float DistanceOdometry::validReading(Pose currentPose) {
   if (!enabled)
-    return currentPose;
+    return infinityf();
 
+  // check that robot isn't under ladder
   if (fabs(currentPose.x) < 24 && fabs(currentPose.y) < 24)
-    return currentPose;
+    return infinityf();
 
   float heading = currentPose.theta;
 
@@ -28,42 +31,79 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
     angleDiff = angleDiff - 90;
   angleDiff = fabs(angleDiff);
 
+  // check that angle isn't larger than 5 deg from straight right angle
   if (angleDiff > 5)
-    return currentPose;
+    return infinityf();
 
   float distanceSensorReading = distance.get_distance();
   float angledDistanceToLadder = mmToIn(distanceSensorReading);
-  float distanceToLadder = angledDistanceToLadder * cosf(degToRad(angleDiff));
+  float distanceToLadder =
+      (distanceBetweenCenterAndSensor + angledDistanceToLadder) * cosf(degToRad(angleDiff));
 
-  // const float distanceBetweenCenterAndSensor = 8.00; // inches
-  // float xdistanceBetweenCenterAndSensor = distanceBetweenCenterAndSensor;
-
+  // check that distance to ladder isn't more than 24 inches
   if (distanceToLadder > 24)
-    return currentPose;
+    return infinityf();
 
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
-
   float adjustedHeading = fmod(heading + distanceSensorHeadingOffset, 360);
 
-  logMessage(DEBUG, "Distance: {%f, %f, %f}, %f, %f, %f, %f, %f, %f\n", currentPose.x,
-             currentPose.y, heading, adjustedHeading, angleDiff, distanceSensorReading,
-             angledDistanceToLadder, distanceToLadder, distanceToCenterOfField);
-
   if ((fabs(adjustedHeading - 0) < 5 || fabs(360 - adjustedHeading) < 5) && currentPose.y < 0) {
-    prevTime = pros::millis();
-    return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
+    x = false;
+    positive = false;
+    return distanceToCenterOfField;
   } else if (fabs(adjustedHeading - 90) < 5 && currentPose.x < 0) {
-    prevTime = pros::millis();
-    return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
+    x = true;
+    positive = false;
+    return distanceToCenterOfField;
   } else if (fabs(adjustedHeading - 180) < 5 && currentPose.y > 0) {
-    prevTime = pros::millis();
-    return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
+    x = false;
+    positive = true;
+    return distanceToCenterOfField;
   } else if (fabs(adjustedHeading - 270) < 5 && currentPose.x > 0) {
-    prevTime = pros::millis();
-    return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
+    x = true;
+    positive = true;
+    return distanceToCenterOfField;
   }
 
-  return currentPose;
+  return infinityf();
+}
+
+Pose DistanceOdometry::updateOdometry(Pose currentPose) {
+  if (pros::millis() - prevTime < 2000) {
+    return {infinityf(), infinityf(), infinityf()};
+  }
+
+  float p = validReading(currentPose);
+
+  if (p == infinityf()) {
+    if (prevReading == infinityf()) {
+      return {infinityf(), infinityf(), infinityf()};
+    }
+  }
+
+  if (p != infinityf()) {
+    if (p <= prevReading) {
+      prevReading = p;
+      prevPose = currentPose;
+      return {infinityf(), infinityf(), infinityf()};
+    }
+  }
+
+  float reading = prevReading;
+  prevReading = infinityf();
+  prevTime = pros::millis();
+
+  if (x == false && positive == false) {
+    return {currentPose.x, -reading + (currentPose.y - prevPose.y)};
+  } else if (x == true && positive == false) {
+    return {-reading + (currentPose.x - prevPose.x), currentPose.y};
+  } else if (x == false && positive == true) {
+    return {currentPose.x, reading + (currentPose.y - prevPose.y)};
+  } else if (x == true && positive == true) {
+    return {reading + (currentPose.x - prevPose.x), currentPose.y};
+  }
+
+  return {infinityf(), infinityf(), infinityf()};
 }
 
 void DistanceOdometry::setEnabled(bool enabled) { this->enabled = enabled; }

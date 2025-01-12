@@ -2,6 +2,7 @@
 #include "barc/distance.hpp"
 #include "barc/imu.hpp"
 #include "barc/util.hpp"
+#include "log.hpp"
 #include "pros/rtos.h"
 #include "pros/rtos.hpp"
 
@@ -33,7 +34,11 @@ void Odometry::setPose(Pose pose, bool radians) {
 
 void Odometry::updateUsingDistance() {
   for (int i = 0; i < distanceSensors.size(); i++) {
-    setPose(distanceSensors.at(i)->updateOdometry(getPose()), false);
+    Pose p = distanceSensors.at(i)->updateOdometry(getPose());
+    if (p.x != infinityf()) {
+      logMessage(DEBUG, "Setting pose to {%f, %f} (distance %d)\n", p.x, p.y, i);
+      setPose({p.x, p.y, getPose().theta}, false);
+    }
   }
 }
 

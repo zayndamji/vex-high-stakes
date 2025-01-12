@@ -43,12 +43,12 @@ Inertial imu{IMU_PORT, 360.27074483039};
 #define LEFT_DISTANCE_PORT 16
 
 pros::Distance left_distance{LEFT_DISTANCE_PORT};
-DistanceOdometry leftDistanceOdometry{left_distance, 270, 30.6016};
+DistanceOdometry leftDistanceOdometry{left_distance, 270, 24.125, 6.25};
 
 #define RIGHT_DISTANCE_PORT 18
 
 pros::Distance right_distance{RIGHT_DISTANCE_PORT};
-DistanceOdometry rightDistanceOdometry{right_distance, 90, 30.6016};
+DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 
 const bool mirrored = color == BLUE;
 

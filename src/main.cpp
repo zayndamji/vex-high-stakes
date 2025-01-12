@@ -1,4 +1,5 @@
 #include "main.h"
+#include "config.hpp"
 
 Stopwatch overallStopwatch{"general"};
 
@@ -194,6 +195,10 @@ void opcontrol() {
 
   pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
+  // leftDistanceOdometry.setEnabled(true);
+  // rightDistanceOdometry.setEnabled(true);
+  // twoWheelOdometry.setPose({-41, 0, 90}, false);
+
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
@@ -250,6 +255,11 @@ void opcontrol() {
     int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
     chassis.arcade(leftY, leftX);
+
+    // twoWheelOdometry.updateUsingDistance();
+
+    // leftDistanceOdometry.updateOdometry({0, 48, 90});
+    // rightDistanceOdometry.updateOdometry({0, 48, twoWheelOdometry.getPose().theta + 90});
 
     pros::c::task_delay_until(&last, 10);
   }
