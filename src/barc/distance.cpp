@@ -7,7 +7,10 @@
 
 using namespace barc;
 
-DistanceOdometry::DistanceOdometry(pros::Distance &distance) : distance(distance) {
+DistanceOdometry::DistanceOdometry(pros::Distance &distance, float distanceSensorHeadingOffset,
+                                   float distanceFromLadderToCenter)
+    : distance(distance), distanceSensorHeadingOffset(distanceSensorHeadingOffset),
+      distanceFromLadderToCenter(distanceFromLadderToCenter) {
   prevTime = pros::millis();
 }
 
@@ -38,25 +41,26 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
   if (distanceToLadder > 24)
     return currentPose;
 
-  const float distanceFromLadderToCenter = 30.6016;
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
 
-  logMessage(DEBUG, "Distance: {%f, %f, %f}, %f, %f, %f, %f, %f\n", currentPose.x, currentPose.y,
-             heading, angleDiff, distanceSensorReading, angledDistanceToLadder, distanceToLadder,
-             distanceToCenterOfField);
+  float adjustedHeading = fmod(heading + distanceSensorHeadingOffset, 360);
 
-  if ((fabs(heading - 0) < 5 || fabs(360 - heading) < 5) && currentPose.x > 0) {
-    prevTime = pros::millis();
-    return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 90) < 5 && currentPose.y < 0) {
+  logMessage(DEBUG, "Distance: {%f, %f, %f}, %f, %f, %f, %f, %f, %f\n", currentPose.x,
+             currentPose.y, heading, adjustedHeading, angleDiff, distanceSensorReading,
+             angledDistanceToLadder, distanceToLadder, distanceToCenterOfField);
+
+  if ((fabs(adjustedHeading - 0) < 5 || fabs(360 - adjustedHeading) < 5) && currentPose.y < 0) {
     prevTime = pros::millis();
     return Pose{currentPose.x, -distanceToCenterOfField, currentPose.theta};
-  } else if (fabs(heading - 180) < 5 && currentPose.x < 0) {
+  } else if (fabs(adjustedHeading - 90) < 5 && currentPose.x < 0) {
     prevTime = pros::millis();
     return Pose{-distanceToCenterOfField, currentPose.y, currentPose.theta};
-  } else if (fabs(heading - 270) < 5 && currentPose.y > 0) {
+  } else if (fabs(adjustedHeading - 180) < 5 && currentPose.y > 0) {
     prevTime = pros::millis();
     return Pose{currentPose.x, distanceToCenterOfField, currentPose.theta};
+  } else if (fabs(adjustedHeading - 270) < 5 && currentPose.x > 0) {
+    prevTime = pros::millis();
+    return Pose{distanceToCenterOfField, currentPose.y, currentPose.theta};
   }
 
   return currentPose;

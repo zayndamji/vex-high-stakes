@@ -35,4 +35,5 @@ void toggle_odom_lift();
 void toggle_odom_lift(bool enabled);
 
 extern pros::Distance left_distance;
-extern barc::DistanceOdometry distanceOdometry;
+extern barc::DistanceOdometry leftDistanceOdometry;
+extern barc::DistanceOdometry rightDistanceOdometry;

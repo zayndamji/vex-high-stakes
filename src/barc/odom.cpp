@@ -8,8 +8,8 @@
 using namespace barc;
 
 Odometry::Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, Inertial &imu,
-                   DistanceOdometry &distance)
-    : vertical(vertical), horizontal(horizontal), imu(imu), distance(distance) {
+                   const std::initializer_list<DistanceOdometry *> distanceSensors)
+    : vertical(vertical), horizontal(horizontal), imu(imu), distanceSensors(distanceSensors) {
   imu.set_data_rate(5);
 }
 
@@ -31,7 +31,11 @@ void Odometry::setPose(Pose pose, bool radians) {
     odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
 }
 
-void Odometry::updateUsingDistance() { setPose(distance.updateOdometry(getPose()), false); }
+void Odometry::updateUsingDistance() {
+  for (int i = 0; i < distanceSensors.size(); i++) {
+    setPose(distanceSensors.at(i)->updateOdometry(getPose()), false);
+  }
+}
 
 // int j = 0;
 void Odometry::update() {

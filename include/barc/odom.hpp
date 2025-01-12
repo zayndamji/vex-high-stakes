@@ -11,7 +11,7 @@ namespace barc {
 class Odometry {
 public:
   Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, Inertial &imu,
-           DistanceOdometry &distance);
+           const std::initializer_list<DistanceOdometry *> distanceSensors);
   Pose getPose(bool radians = false, bool standardPos = false);
   void setPose(Pose pose, bool radians);
   void updateUsingDistance();
@@ -22,7 +22,7 @@ private:
   TrackingWheel &vertical;
   TrackingWheel &horizontal;
   Inertial &imu;
-  DistanceOdometry &distance;
+  std::vector<DistanceOdometry *> distanceSensors;
 
   float prevVertical = 0;
   float prevHorizontal = 0;

@@ -43,11 +43,17 @@ Inertial imu{IMU_PORT, 360.27074483039};
 #define LEFT_DISTANCE_PORT 16
 
 pros::Distance left_distance{LEFT_DISTANCE_PORT};
-DistanceOdometry distanceOdometry{left_distance};
+DistanceOdometry leftDistanceOdometry{left_distance, 270, 30.6016};
+
+#define RIGHT_DISTANCE_PORT 18
+
+pros::Distance right_distance{RIGHT_DISTANCE_PORT};
+DistanceOdometry rightDistanceOdometry{right_distance, 90, 30.6016};
 
 const bool mirrored = color == BLUE;
 
-Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, distanceOdometry};
+Odometry twoWheelOdometry{
+    verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
 PID lateralPID{9, 0, 44};
 PID curvePID{3, 0, 9};
