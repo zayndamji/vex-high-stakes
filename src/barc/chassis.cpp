@@ -34,7 +34,8 @@ Chassis &Chassis::moveDistance(float distance, Movement movement) {
 
   movement.distance = distance;
 
-  return moveDistance(distance, movement, pose.x, pose.y, pose.theta);
+  return moveDistance(distance, movement, mirrored ? -pose.x : pose.x, pose.y,
+                      mirrored ? 360 - pose.theta : pose.theta);
 }
 
 Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY) {

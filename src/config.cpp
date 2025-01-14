@@ -1,8 +1,8 @@
 #include "main.h"
 
-AllianceColor color = RED;
+AllianceColor color = BLUE;
 AutonType autonType = AWP;
-MatchType matchType = SKILLS;
+MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = false;
 
