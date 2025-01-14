@@ -194,8 +194,6 @@ void opcontrol() {
 
   arm.setTaskEnabled(false);
 
-  pros::Controller controller(pros::E_CONTROLLER_MASTER);
-
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
   // twoWheelOdometry.setPose({-41, 0, 90}, false);

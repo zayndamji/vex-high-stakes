@@ -6,6 +6,8 @@ MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = false;
 
+pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
 #define LEFT_MOTOR_PORT_F -1
 #define LEFT_MOTOR_PORT_M -2
 #define LEFT_MOTOR_PORT_B -3
