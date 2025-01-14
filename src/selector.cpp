@@ -146,6 +146,7 @@ void create_button(std::string button_text, int width, int height, int x, int y)
   button_map.push_back(button);
 }
 
+bool print_to_controller = true;
 int refresh_screen_loop() {
   char text[100];
 
@@ -153,6 +154,9 @@ int refresh_screen_loop() {
     barc::Pose odomPos = twoWheelOdometry.getPose();
 
     sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
+    if (print_to_controller) {
+      controller.print(2, 0, "(%.2lf, %.2lf, %.2lf)  ", odomPos.x, odomPos.y, odomPos.theta);
+    }
     lv_label_set_text(stats_label, text);
 
     pros::delay(200);

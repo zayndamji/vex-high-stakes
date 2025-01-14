@@ -60,6 +60,8 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+  print_to_controller = false;
+
   overallStopwatch.reset();
 
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
@@ -182,8 +184,7 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-  logMessage(DEBUG, "{%f, %f, %f}\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
-             twoWheelOdometry.getPose().theta);
+  print_to_controller = false;
 
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);

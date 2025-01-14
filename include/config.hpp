@@ -10,6 +10,8 @@
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 
+extern pros::Controller controller;
+
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
 extern barc::Inertial imu;

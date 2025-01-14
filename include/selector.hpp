@@ -3,6 +3,7 @@
 #include "liblvgl/lvgl.h"
 #include <vector>
 
+extern bool print_to_controller;
 void lvgl_screen_init();
 void refresh_all_buttons();
 
