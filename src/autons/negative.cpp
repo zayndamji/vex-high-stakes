@@ -136,14 +136,18 @@ void negative_rush() {
 
 void negative_safe() {
   // -7 X, -7 Y, 270 deg
-  // -2.64 X, 0 Y, 315 deg (0 X, -2.64 Y)
+  // -2.64 X, 0 Y, -45 deg (0 X, -2.64 Y)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               24 - 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    twoWheelOdometry.setPose({55, 14.36, 225}, false);
+    // 2.64 X, 0 Y, 45 deg
+    twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
+                              24 - 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
+                             false);
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
@@ -235,14 +239,18 @@ void negative_safe() {
 
 void solo_awp() {
   // -7 X, -7 Y, 270 deg
-  // -2.64 X, 0 Y, 315 deg (0 X, -2.64 Y)
+  // -2.64 X, 0 Y, -45 deg (0 X, -2.64 Y)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               24 - 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    twoWheelOdometry.setPose({55, 14.36, 225}, false);
+    // 2.64 X, 0 Y, 45 deg
+    twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
+                              24 - 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
+                             false);
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
