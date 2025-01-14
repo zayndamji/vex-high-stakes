@@ -62,12 +62,15 @@ void positive_rush() {
 }
 
 void positive_safe() {
-  // -7 X, 7 Y, 270 deg
-  // 2.64 X, -1 Y, 41.5 deg (-1 X, 2.64 Y)
+  // -7 X, -7 Y, 270 deg
+  // 2.64 X, -1 Y, 41.5 deg (1 X, 2.64 Y)
   if (color == RED) {
-    twoWheelOdometry.setPose({-48 - 6, -14.36, 270 + twoWheelOdometry.getPose().theta}, false);
+    twoWheelOdometry.setPose({-48 - 7 + 1, -24 + 7 + 2.64, 270 + twoWheelOdometry.getPose().theta},
+                             false);
   } else {
-    twoWheelOdometry.setPose({48 + 6, -14.36, 270}, false);
+    // -2.64 X, -1 Y, -41.5 deg (-1 X, 2.64 Y)
+    twoWheelOdometry.setPose({48 + 7 - 1, -24 + 7 + 2.64, 90 + twoWheelOdometry.getPose().theta},
+                             false);
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
