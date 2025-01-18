@@ -95,7 +95,7 @@ void Intake::colorSort() {
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
     while (current_color != color && current_color != NONE) {
-      logMessage(DEBUG, "Sensed ring type %d\n", current_color);
+      logMessage(TRACE, "Sensed ring type %d\n", current_color);
       while (direction == FORWARDS && current_color != NONE) {
         motors.move(127);
         current_color = get_current_color();
@@ -103,7 +103,7 @@ void Intake::colorSort() {
         pros::delay(10);
       }
 
-      logMessage(DEBUG, "Ring type %d is above optical sensor\n", current_color);
+      logMessage(TRACE, "Ring type %d is above optical sensor\n", current_color);
       double rotations = motors.get_position();
       while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 &&
              current_color != color) {
@@ -113,7 +113,7 @@ void Intake::colorSort() {
       }
     }
 
-    logMessage(DEBUG, "Stopping intake\n");
+    logMessage(TRACE, "Stopping intake\n");
     int iterator = 0;
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     while (direction == FORWARDS && iterator < 25) {
@@ -123,7 +123,7 @@ void Intake::colorSort() {
     }
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-    logMessage(DEBUG, "Pausing color sort\n");
+    logMessage(TRACE, "Pausing color sort\n");
     iterator = 0;
     while (direction == FORWARDS && iterator < 5) {
       motors.move(127);
@@ -131,6 +131,6 @@ void Intake::colorSort() {
       iterator++;
     }
 
-    logMessage(DEBUG, "Back to normal\n");
+    logMessage(TRACE, "Back to normal\n");
   }
 }
