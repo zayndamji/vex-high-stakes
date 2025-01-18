@@ -24,7 +24,7 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
                              pros::MotorGears::blue,
                              pros::MotorUnits::degrees};
 
-#define VERTICAL_PORT 12
+#define VERTICAL_PORT -12
 #define VERTICAL_WHEEL_DIAMETER 1.99
 #define VERTICAL_DISTANCE -0.875
 
