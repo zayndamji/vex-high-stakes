@@ -151,16 +151,21 @@ void negative_safe() {
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
-  pros::delay(400);
-  chassis.moveDistance(6, {.exitRange = 1}).waitUntilDone();
+  pros::delay(200);
+  chassis.moveDistance(6.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(300);
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-9, {.forwards = false, .voltMax = 50, .exitRange = 1});
+  chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1, .turnClamping = false})
+      .waitUntilDone();
+  chassis
+      .moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .waitUntilDone();
+  chassis.moveDistance(-9,
+                       {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
   chassis.waitUntilDistance(5);
   toggle_clamp();
   chassis.waitUntilDone();
@@ -168,16 +173,15 @@ void negative_safe() {
   // intake ring 2
   chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(21, {.exitRange = 3}).waitUntilDone();
-  chassis.move(0);
+  chassis.moveDistance(24, {.exitRange = 3}).waitUntilDone();
   chassis.turnToPoint(-9, 51, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(12, {.exitRange = 3}).waitUntilDone();
-  pros::delay(400);
+  chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-24, 48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(15, {.exitRange = 3}).waitUntilDone();
+  chassis.moveDistance(-9, {.forwards = false, .exitRange = 3, .driveClamping = false})
+      .waitUntilDone();
+  chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveDistance(15, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
 
   if (withAllianceStake) {
     // drive towards alliance stake & intake stack
