@@ -276,12 +276,12 @@ void solo_awp() {
   // intake ring 2
   chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(22, {.exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-11, 51, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(12, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(23, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-10, 51, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-9, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(15, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
@@ -293,13 +293,13 @@ void solo_awp() {
   chassis.turnToPoint(-48, 0, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(14, {.voltMin = 40, .exitRange = 2, .driveClamping = false}).waitUntilDone();
   chassis.moveDistance(8, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-
-  // clamp onto other goal
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1});
-  chassis.waitUntilDistance(20);
+  chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false});
+  chassis.waitUntilDistance(7);
   intake.setDirection(STOPPED);
   chassis.waitUntilDone();
+
+  // clamp onto other goal
+  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis
       .moveDistance(-16, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
@@ -312,7 +312,7 @@ void solo_awp() {
 
   // intake ring
   chassis.turnToPoint(-25, -48, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
-  chassis.moveDistance(23, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(22, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
   // touch ladder
   chassis.turnToPoint(-25, -10, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
