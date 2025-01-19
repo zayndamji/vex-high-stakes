@@ -1,5 +1,6 @@
 #include "main.h"
 #include "pros/motors.h"
+#include "pros/rtos.hpp"
 
 void positive_rush() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
@@ -8,24 +9,47 @@ void positive_rush() {
     twoWheelOdometry.setPose({-48 - 7 + 2.2, -24 - 7 + 0.7, 90 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 0.7 X, 2.2 Y, -14 deg
-    twoWheelOdometry.setPose({48 + 7 - 2.2, -24 - 7 + 0.7, 270 + twoWheelOdometry.getPose().theta},
+    // -4.0 X, 2.7 Y, -20 deg
+    twoWheelOdometry.setPose({48 + 7 - 2.7, -24 - 7 - 4.0, 270 + twoWheelOdometry.getPose().theta},
                              false);
   }
 
-  chassis.moveDistance(38, {.exitRange = 1, .angularCorrection = false});
-  chassis.waitUntilDistance(32);
-  toggle_doinker();
-  chassis.waitUntilDone();
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  toggle_doinker();
-  pros::delay(100);
+  if (color == RED) {
+    chassis.moveDistance(38, {.exitRange = 1, .angularCorrection = false});
+    chassis.waitUntilDistance(32);
+    toggle_doinker();
+    chassis.waitUntilDone();
 
-  chassis.turnToHeading(203, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-18, {.forwards = false, .voltMax = 40, .exitRange = 1});
-  chassis.waitUntilDistance(14);
-  toggle_clamp();
-  chassis.waitUntilDone();
+    chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+    toggle_doinker();
+    pros::delay(100);
+
+    chassis.turnToHeading(203, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(-18, {.forwards = false, .voltMax = 40, .exitRange = 1});
+    chassis.waitUntilDistance(14);
+    toggle_clamp();
+    chassis.waitUntilDone();
+  } else {
+    chassis.moveDistance(34, {.exitRange = 1, .angularCorrection = false});
+    chassis.waitUntilDistance(11);
+    intake.setDirection(FORWARDS);
+    chassis.waitUntilDistance(28);
+    toggle_doinker();
+    chassis.waitUntilDone();
+
+    chassis.moveDistance(-11, {.forwards = false, .exitRange = 1});
+    chassis.waitUntilDistance(4);
+    intake.setDirection(STOPPED);
+    chassis.waitUntilDone();
+    toggle_doinker();
+    pros::delay(100);
+
+    chassis.turnToHeading(203, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(-20, {.forwards = false, .voltMax = 40, .exitRange = 1});
+    chassis.waitUntilDistance(16);
+    toggle_clamp();
+    chassis.waitUntilDone();
+  }
 
   intake.setDirection(FORWARDS);
   chassis.moveDistance(33, {.exitRange = 1}).waitUntilDone();
@@ -59,7 +83,10 @@ void positive_rush() {
 
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 3}).waitUntilDone();
   chassis.turnToPoint(-16, -56, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-16, -56, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-16, -56, {.exitRange = 1});
+  chassis.waitUntilDistance(10);
+  intake.setDirection(STOPPED);
+  chassis.waitUntilDone();
 }
 
 void positive_safe() {
