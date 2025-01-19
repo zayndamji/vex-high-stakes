@@ -38,7 +38,7 @@ void positive_rush() {
     chassis.waitUntilDone();
 
     chassis.moveDistance(-11, {.forwards = false, .exitRange = 1});
-    chassis.waitUntilDistance(4);
+    chassis.waitUntilDistance(2);
     intake.setDirection(STOPPED);
     chassis.waitUntilDone();
     toggle_doinker();
