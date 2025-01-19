@@ -3,12 +3,12 @@
 
 void positive_rush() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
-  // -0.7 X, 2.2 Y, 15 deg (-2.2 X, 0.7 Y, 105 deg)
+  // -0.7 X, 2.2 Y, 14 deg (-2.2 X, 0.7 Y, 105 deg)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 + 2.2, -24 - 7 + 0.7, 90 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 0.7 X, 2.2 Y, -15 deg
+    // 0.7 X, 2.2 Y, -14 deg
     twoWheelOdometry.setPose({48 + 7 - 2.2, -24 - 7 + 0.7, 270 + twoWheelOdometry.getPose().theta},
                              false);
   }
