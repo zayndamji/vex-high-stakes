@@ -2,6 +2,8 @@
 
 using namespace barc;
 
+Stopwatch::Stopwatch() { Stopwatch{""}; }
+
 Stopwatch::Stopwatch(std::string name) {
   this->name = name;
   reset();
