@@ -8,6 +8,7 @@
 #include "config.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
+#include "stopwatch.h"
 #include "timer.hpp"
 #include <algorithm>
 #include <cmath>
@@ -134,6 +135,10 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
 }
 
 void Chassis::runMovement(Movement movement) {
+  int id = rand() % 200 + 1;
+  Stopwatch movementWatch{"movement"};
+  logMessage(DEBUG, "Movement %d running (id %d).\n", movement.type, id);
+
   if (color == BLUE) {
     movement.x = -movement.x;
     movement.theta = 360 - movement.theta;
@@ -152,6 +157,7 @@ void Chassis::runMovement(Movement movement) {
   }
 
   chassis.move(0);
+  logMessage(DEBUG, "Movement id %d time: %.3lf seconds.\n", id, (movementWatch.get() / 1000.0));
 }
 
 void Chassis::run() {
