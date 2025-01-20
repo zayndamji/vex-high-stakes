@@ -3,7 +3,7 @@
 
 AllianceColor color = barc::RED;
 AutonType autonType = POSITIVE;
-MatchType matchType = SKILLS;
+MatchType matchType = ELIMS;
 RiskLevel riskLevel = RUSH;
 bool withAllianceStake = true;
 
@@ -51,7 +51,7 @@ pros::Distance front_distance{FRONT_DISTANCE_PORT};
 pros::Distance left_distance{LEFT_DISTANCE_PORT};
 DistanceOdometry leftDistanceOdometry{left_distance, 270, 24.125, 6.25};
 
-#define RIGHT_DISTANCE_PORT 14
+#define RIGHT_DISTANCE_PORT 15
 
 pros::Distance right_distance{RIGHT_DISTANCE_PORT};
 DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
