@@ -182,10 +182,12 @@ void skills() {
       .moveDistance(-12,
                     {.forwards = false, .exitRange = 3, .driveClamping = false, .timeout = 1000})
       .waitUntilDone();
+  intake.setDirection(STOPPED);
 
   // go to other side
   chassis.moveToPoint(-1, 40, {.voltMin = 127, .exitRange = 4, .driveClamping = false})
       .waitUntilDone();
+  intake.setDirection(FORWARDS);
   arm.setState(LOADING);
   chassis.moveToPoint(24, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
@@ -254,8 +256,8 @@ void skills() {
   intake.setDirection(FORWARDS);
   chassis.waitUntilDone();
 
-  chassis.turnToPoint(24, -24, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
+  chassis.turnToPoint(24, -24, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   chassis.moveToPoint(24, -24, {.voltMin = 127, .exitRange = 5, .driveClamping = false})
       .waitUntilDistance(18);
   intake.setDirection(FORWARDS);
@@ -270,7 +272,16 @@ void skills() {
   chassis.move(-50);
   pros::delay(500);
 
-  chassis.move(127);
-  pros::delay(500);
+  chassis.moveDistance(30, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.turnToPoint(56, 42, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(56, 42, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  intake.setDirection(REVERSE);
+
+  chassis.turnToPoint(60, 60, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
+  chassis.move(60);
+  pros::delay(800);
   chassis.move(0);
+
+  chassis.moveDistance(-16, {.forwards = false, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
 }
