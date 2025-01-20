@@ -56,8 +56,6 @@ DistanceOdometry leftDistanceOdometry{left_distance, 270, 24.125, 6.25};
 pros::Distance right_distance{RIGHT_DISTANCE_PORT};
 DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 
-const bool mirrored = color == BLUE;
-
 Odometry twoWheelOdometry{
     verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
@@ -84,7 +82,7 @@ const float slew = 10;
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
     twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
-    lateralSmallExit, angularLargeExit, angularSmallExit, slew,          mirrored};
+    lateralSmallExit, angularLargeExit, angularSmallExit, slew};
 
 #define INTAKE_PORT_1 -8
 #define INTAKE_PORT_2 18
@@ -95,7 +93,7 @@ pros::MotorGroup intakeMotors{
     {INTAKE_PORT_1, INTAKE_PORT_2}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Optical intakeOptical{INTAKE_OPTICAL_PORT};
 pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
-Intake intake{intakeMotors, intakeOptical, intakePiston, color};
+Intake intake{intakeMotors, intakeOptical, intakePiston};
 
 bool intake_piston_enabled = false;
 

@@ -12,8 +12,7 @@ enum IntakeDirection { STOPPED = 0, FORWARDS, REVERSE };
 
 class Intake {
 public:
-  Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston,
-         AllianceColor color);
+  Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston);
 
   void setDirection(IntakeDirection direction);
   void move();
@@ -30,7 +29,6 @@ private:
   pros::MotorGroup &motors;
   pros::Optical &optical;
   pros::adi::Pneumatics &piston;
-  AllianceColor color;
 
   IntakeDirection direction = STOPPED;
 

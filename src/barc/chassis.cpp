@@ -1,4 +1,5 @@
 #include "barc/chassis.hpp"
+#include "autons.h"
 #include "barc/exitCondition.hpp"
 #include "barc/log.hpp"
 #include "barc/odom.hpp"
@@ -17,12 +18,12 @@ Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, fl
                  float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
                  PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
                  ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
-                 ExitCondition &angularSmallExit, float slew, bool mirrored)
+                 ExitCondition &angularSmallExit, float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
       wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
       curvePID(curvePID), angularPID(angularPID), lateralLargeExit(lateralLargeExit),
       lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
-      angularSmallExit(angularSmallExit), slew(slew), mirrored(mirrored){};
+      angularSmallExit(angularSmallExit), slew(slew){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
@@ -34,8 +35,8 @@ Chassis &Chassis::moveDistance(float distance, Movement movement) {
 
   movement.distance = distance;
 
-  return moveDistance(distance, movement, mirrored ? -pose.x : pose.x, pose.y,
-                      mirrored ? 360 - pose.theta : pose.theta);
+  return moveDistance(distance, movement, color == BLUE ? -pose.x : pose.x, pose.y,
+                      color == BLUE ? 360 - pose.theta : pose.theta);
 }
 
 Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY) {
@@ -133,7 +134,7 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e brakeMode) {
 }
 
 void Chassis::runMovement(Movement movement) {
-  if (mirrored) {
+  if (color == BLUE) {
     movement.x = -movement.x;
     movement.theta = 360 - movement.theta;
   }

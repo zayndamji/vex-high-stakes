@@ -1,11 +1,11 @@
 #include "barc/intake.hpp"
+#include "autons.h"
 #include "barc/log.hpp"
 
 using namespace barc;
 
-Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston,
-               AllianceColor color)
-    : motors(motors), optical(optical), piston(piston), color(color) {
+Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston)
+    : motors(motors), optical(optical), piston(piston) {
   motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
   optical.set_led_pwm(100);
   optical.set_integration_time(10);
