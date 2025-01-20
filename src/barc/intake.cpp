@@ -1,6 +1,7 @@
 #include "barc/intake.hpp"
 #include "autons.h"
 #include "barc/log.hpp"
+#include "pros/motors.h"
 
 using namespace barc;
 
@@ -88,15 +89,15 @@ void Intake::colorSort() {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       motors.move(-127);
     } else {
-      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      motors.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
       motors.move(0);
     }
   } else {
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
-    while (current_color != color && current_color != NONE) {
+    while (current_color != color && current_color != NONE && colorSortEnabled) {
       logMessage(TRACE, "Sensed ring type %d\n", current_color);
-      while (direction == FORWARDS && current_color != NONE) {
+      while (direction == FORWARDS && current_color != NONE && colorSortEnabled) {
         motors.move(127);
         current_color = get_current_color();
         logMessage(TRACE, "%d, %d\n", current_color);
@@ -106,7 +107,7 @@ void Intake::colorSort() {
       logMessage(TRACE, "Ring type %d is above optical sensor\n", current_color);
       double rotations = motors.get_position();
       while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 &&
-             current_color != color) {
+             current_color != color && colorSortEnabled) {
         motors.move(127);
         current_color = get_current_color();
         pros::delay(10);
@@ -116,7 +117,7 @@ void Intake::colorSort() {
     logMessage(TRACE, "Stopping intake\n");
     int iterator = 0;
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    while (direction == FORWARDS && iterator < 25) {
+    while (direction == FORWARDS && iterator < 25 && colorSortEnabled) {
       motors.move(0);
       pros::delay(10);
       iterator++;
@@ -125,7 +126,7 @@ void Intake::colorSort() {
 
     logMessage(TRACE, "Pausing color sort\n");
     iterator = 0;
-    while (direction == FORWARDS && iterator < 5) {
+    while (direction == FORWARDS && iterator < 5 && colorSortEnabled) {
       motors.move(127);
       pros::delay(10);
       iterator++;

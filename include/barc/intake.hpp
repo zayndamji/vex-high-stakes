@@ -32,9 +32,9 @@ private:
 
   IntakeDirection direction = STOPPED;
 
-  bool colorSortEnabled = false;
+  volatile bool colorSortEnabled = false;
 
-  bool taskEnabled = false;
+  volatile bool taskEnabled = false;
   pros::Task *intakeTask = nullptr;
 };
 
