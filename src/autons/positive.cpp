@@ -58,23 +58,24 @@ void positive_rush() {
   chassis.turnToPoint(-30, -48, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveDistance(4, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-19, {.forwards = false, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.waitUntilDistance(14);
   intake.setDirection(REVERSE);
   chassis.waitUntilDone();
+  intake.setDirection(REVERSE);
   toggle_clamp();
 
-  chassis.turnToPoint(-28, -45, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-28, -45, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-28, -47.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-28, -47.5, {.exitRange = 1}).waitUntilDone();
 
-  chassis.turnToHeading(267, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-12, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-8, {.forwards = false, .voltMax = 40, .exitRange = 1});
-  chassis.waitUntilDistance(5);
+  chassis.turnToHeading(270, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-12, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(9);
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToPoint(-36, -53, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-36, -53, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-36, -55, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, -55, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
   chassis.moveToPoint(-59, -53, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(215, {.exitRange = 1}).waitUntilDone();
