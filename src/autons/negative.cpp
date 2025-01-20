@@ -136,14 +136,14 @@ void negative_rush() {
 
 void negative_safe() {
   // -7 X, -7 Y, 270 deg
-  // -2.64 X, 0 Y, -45 deg (0 X, -2.64 Y)
+  // -1.7 X, -1 Y, -45 deg (1 X, -1.7 Y)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               24 - 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 2.64 X, 0 Y, 45 deg
+    // 1.7 X, -1 Y, -45 deg (-1 X, -1.7 Y)
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -152,17 +152,17 @@ void negative_safe() {
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
-  chassis.moveDistance(6.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(7.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(300);
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .driveClamping = false})
+  chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
   chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1, .turnClamping = false})
       .waitUntilDone();
   chassis
-      .moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-20, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
   chassis.moveDistance(-9,
                        {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
@@ -173,25 +173,27 @@ void negative_safe() {
   // intake ring 2
   chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(24, {.exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-9, 51, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(23, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-10, 51, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-9, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-18, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-  chassis.moveDistance(15, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(22, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  intake.setDirection(STOPPED);
 
   if (withAllianceStake) {
     // drive towards alliance stake & intake stack
     chassis.turnToPoint(-48, 24, {.exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
     chassis.moveToPoint(-48, 24, {.exitRange = 2}).waitUntilDone();
     chassis.turnToPoint(-48, 0, {.exitRange = 1}).waitUntilDone();
-    chassis.moveDistance(14, {.voltMin = 40, .exitRange = 2}).waitUntilDone();
-    chassis.moveDistance(8, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
+    chassis.moveDistance(12, {.voltMin = 30, .exitRange = 2}).waitUntilDone();
+    chassis.moveDistance(10, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
     pros::delay(200);
-    chassis.moveDistance(8, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
+    chassis.moveDistance(8, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
 
     if (matchType == QUALS) {
       // touch ladder
@@ -217,6 +219,7 @@ void negative_safe() {
     }
   } else {
     if (matchType == QUALS) {
+      intake.setDirection(FORWARDS);
       pros::delay(600);
 
       // touch ladder
@@ -243,14 +246,14 @@ void negative_safe() {
 
 void solo_awp() {
   // -7 X, -7 Y, 270 deg
-  // -2.64 X, 0 Y, -45 deg (0 X, -2.64 Y)
+  // -1.7 X, -1 Y, -45 deg (1 X, -1.7 Y)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               24 - 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 2.64 X, 0 Y, 45 deg
+    // 1.7 X, -1 Y, -45 deg (-1 X, -1.7 Y)
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -259,17 +262,17 @@ void solo_awp() {
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
-  chassis.moveDistance(6.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(7.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(300);
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .driveClamping = false})
+  chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
   chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1, .turnClamping = false})
       .waitUntilDone();
   chassis
-      .moveDistance(-17, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-20, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
   chassis.moveDistance(-9,
                        {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
@@ -285,28 +288,34 @@ void solo_awp() {
   chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-9, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-18, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-  chassis.moveDistance(15, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(22, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  intake.setDirection(STOPPED);
 
   // drive towards alliance stake & intake stack
   chassis.turnToPoint(-49, 24, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  intake.setDirection(FORWARDS);
   chassis.moveToPoint(-49, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   toggle_clamp();
+  intake.setColorSortEnabled(false);
+  intake.setDirection(FORWARDS);
   chassis.turnToPoint(-48, 0, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
-  chassis.moveDistance(14, {.voltMin = 40, .exitRange = 2, .driveClamping = false}).waitUntilDone();
-  chassis.moveDistance(8, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false});
-  chassis.waitUntilDistance(7);
+  chassis.moveDistance(12, {.voltMin = 30, .exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(10, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.waitUntilDone();
+  intake.setColorSortEnabled(true);
 
   // clamp onto other goal
+  intake.setDirection(STOPPED);
   chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  intake.setDirection(STOPPED);
   chassis
       .moveDistance(-16, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
+  intake.setDirection(STOPPED);
   chassis.moveDistance(-11, {.forwards = false, .voltMax = 50, .exitRange = 1});
   chassis.waitUntilDistance(8);
   toggle_clamp();
