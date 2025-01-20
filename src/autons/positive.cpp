@@ -94,29 +94,36 @@ void positive_rush() {
 
 void positive_safe() {
   // -7 X, -7 Y, 270 deg
-  // 2.64 X, -1 Y, 41.5 deg (1 X, 2.64 Y)
+  // 1.7 X, -1 Y, -42 deg (1 X, 1.7 Y)
   if (color == RED) {
-    twoWheelOdometry.setPose({-48 - 7 + 1, -24 + 7 + 2.64, 270 + twoWheelOdometry.getPose().theta},
+    twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
+                              -24 + 7 + twoWheelOdometry.getPose().x,
+                              270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // -2.64 X, -1 Y, -41.5 deg (-1 X, 2.64 Y)
-    twoWheelOdometry.setPose({48 + 7 - 1, -24 + 7 + 2.64, 90 + twoWheelOdometry.getPose().theta},
+    // -1.7 X, -1 Y, -42 deg (-1 X, 1.7 Y)
+    twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
+                              -24 + 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
                              false);
   }
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
-  pros::delay(500);
-  chassis.moveDistance(7, {.exitRange = 1}).waitUntilDone();
+  pros::delay(200);
+  chassis.moveDistance(7.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
-  pros::delay(600);
+  pros::delay(300);
 
-  chassis.moveDistance(-7, {.forwards = false, .exitRange = 1, .driveClamping = false})
+  chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, -21, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-20, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-14, {.forwards = false, .voltMax = 40, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.turnToPoint(-24, -22, {.forwards = false}).waitUntilDone();
+  chassis
+      .moveDistance(-18, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .waitUntilDone();
+  chassis.moveDistance(-14,
+                       {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
+  chassis.waitUntilDistance(11);
   toggle_clamp();
   chassis.waitUntilDone();
 
@@ -124,7 +131,7 @@ void positive_safe() {
   chassis.turnToPoint(-24, -46, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.moveToPoint(-24, -46, {.exitRange = 2}).waitUntilDone();
-  pros::delay(400);
+  pros::delay(700);
 
   // drop goal M2
   toggle_clamp();
@@ -139,19 +146,13 @@ void positive_safe() {
       .waitUntilDistance(6.5);
   toggle_clamp();
   chassis.waitUntilDone();
-  pros::delay(400);
+  pros::delay(300);
+  chassis.moveDistance(5, {.exitRange = 2}).waitUntilDone();
 
-  if (color == RED) {
-    chassis.turnToPoint(-30, -53, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-    chassis.moveToPoint(-30, -53, {.voltMin = 127, .exitRange = 3, .driveClamping = false})
-        .waitUntilDone();
-    chassis.moveToPoint(-56, -53, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
-  } else {
-    chassis.turnToPoint(-30, -55, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-    chassis.moveToPoint(-30, -55, {.voltMin = 127, .exitRange = 3, .driveClamping = false})
-        .waitUntilDone();
-    chassis.moveToPoint(-59, -56, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
-  }
+  chassis.turnToPoint(-30, -56, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-30, -56, {.voltMin = 60, .exitRange = 3, .driveClamping = false})
+      .waitUntilDone();
+  chassis.moveToPoint(-56, -54, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   chassis.turnToHeading(215, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   intake.setDirection(REVERSE);
@@ -164,7 +165,7 @@ void positive_safe() {
 
   chassis.moveDistance(-24, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
-  pros::delay(600);
+  pros::delay(1000);
   chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
