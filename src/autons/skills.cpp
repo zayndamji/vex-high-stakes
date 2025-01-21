@@ -17,7 +17,7 @@ void skills() {
   pros::delay(400);
 
   // move towards mobile goal 4
-  chassis.moveToPoint(-49, 0, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-50, 0, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
   chassis.turnToHeading(0, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
 
   // clamp onto mobile goal 4
@@ -321,17 +321,22 @@ void skills() {
   chassis.moveToPoint(57, 15, {.forwards = false, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
 
-  chassis.turnToPoint(59, 60, {.forwards = false, .exitRange = 2, .turnClamping = false})
-      .waitUntilDone();
-  chassis.moveDistance(-6, {.voltMax = 40, .exitRange = 3, .driveClamping = false}).waitUntilDone();
-  toggle_clamp();
+  // chassis.turnToPoint(59, 60, {.forwards = false, .exitRange = 2, .turnClamping = false})
+  //     .waitUntilDone();
+  // chassis
+  //     .moveDistance(-6, {.forwards = false, .voltMax = 40, .exitRange = 3, .driveClamping =
+  //     false}) .waitUntilDone();
+  // toggle_clamp();
 
-  chassis.turnToPoint(64, 60, {.forwards = false, .exitRange = 2, .turnClamping = false})
+  chassis.turnToPoint(62, 60, {.forwards = false, .exitRange = 2, .turnClamping = false})
       .waitUntilDone();
+  chassis
+      .moveToPoint(62, 60,
+                   {.forwards = false, .exitRange = 2, .driveClamping = false, .timeout = 1500})
+      .waitUntilDone();
+  chassis.turnToHeading(225, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.move(-127);
-  pros::delay(600);
-  toggle_clamp();
-  pros::delay(400);
+  pros::delay(500);
   chassis.move(0);
 
   chassis.moveDistance(4, {.voltMin = 127, .exitRange = 1, .driveClamping = false}).waitUntilDone();
