@@ -5,10 +5,13 @@
 #include "barc/distance.hpp"
 #include "barc/imu.hpp"
 #include "barc/intake.hpp"
+#include "barc/stopwatch.h"
 #include "pros/adi.hpp"
 #include "pros/distance.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
+
+extern barc::Stopwatch overallStopwatch;
 
 extern pros::Controller controller;
 

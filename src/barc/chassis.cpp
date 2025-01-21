@@ -158,6 +158,8 @@ void Chassis::runMovement(Movement movement) {
 
   chassis.move(0);
   logMessage(DEBUG, "Movement id %d time: %.3lf seconds.\n", id, (movementWatch.get() / 1000.0));
+  logMessage(DEBUG, "Movement id %d overall time: %.3lf seconds.\n", id,
+             (overallStopwatch.get() / 1000.0));
 }
 
 void Chassis::run() {
