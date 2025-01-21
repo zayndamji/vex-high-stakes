@@ -13,6 +13,8 @@ async function goToApplication(name) {
 }
 
 async function run() {
+  await sleep(500);
+
   let fullLog = new Date(Date.now()).toLocaleString() + '\n';
   let log = fullLog;
 
