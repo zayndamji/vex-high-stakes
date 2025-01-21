@@ -12,6 +12,8 @@ Intake::Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneu
   optical.set_integration_time(10);
 }
 
+void Intake::setMaxRPM(std::int32_t maxRPM) { this->maxRPM = maxRPM; }
+
 void Intake::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
 bool Intake::getTaskEnabled() { return taskEnabled; }
@@ -40,11 +42,11 @@ void Intake::setDirection(IntakeDirection direction) { this->direction = directi
 void Intake::move() {
   switch (direction) {
   case FORWARDS:
-    motors.move_velocity(550);
+    motors.move_velocity(maxRPM);
     // motors.move(127);
     break;
   case REVERSE:
-    motors.move_velocity(-550);
+    motors.move_velocity(-maxRPM);
     // motors.move(-127);
     break;
   case STOPPED:
@@ -87,11 +89,11 @@ void Intake::colorSort() {
     if (direction == FORWARDS) {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       // motors.move(127);
-      motors.move_velocity(550);
+      motors.move_velocity(maxRPM);
     } else if (direction == REVERSE) {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       // motors.move(-127);
-      motors.move_velocity(-550);
+      motors.move_velocity(-maxRPM);
     } else {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
       motors.move(0);
@@ -102,7 +104,7 @@ void Intake::colorSort() {
     while (current_color != color && current_color != NONE && colorSortEnabled) {
       logMessage(TRACE, "Sensed ring type %d\n", current_color);
       while (direction == FORWARDS && current_color != NONE && colorSortEnabled) {
-        motors.move_velocity(550);
+        motors.move_velocity(maxRPM);
         current_color = get_current_color();
         logMessage(TRACE, "%d, %d\n", current_color);
         pros::delay(10);
@@ -112,7 +114,7 @@ void Intake::colorSort() {
       double rotations = motors.get_position();
       while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 &&
              current_color != color && colorSortEnabled) {
-        motors.move_velocity(550);
+        motors.move_velocity(maxRPM);
         current_color = get_current_color();
         pros::delay(10);
       }
@@ -131,7 +133,7 @@ void Intake::colorSort() {
     logMessage(TRACE, "Pausing color sort\n");
     iterator = 0;
     while (direction == FORWARDS && iterator < 5 && colorSortEnabled) {
-      motors.move_velocity(550);
+      motors.move_velocity(maxRPM);
       pros::delay(10);
       iterator++;
     }

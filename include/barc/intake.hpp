@@ -14,6 +14,8 @@ class Intake {
 public:
   Intake(pros::MotorGroup &motors, pros::Optical &optical, pros::adi::Pneumatics &piston);
 
+  void setMaxRPM(std::int32_t maxRPM);
+
   void setDirection(IntakeDirection direction);
   void move();
 
@@ -30,6 +32,7 @@ private:
   pros::Optical &optical;
   pros::adi::Pneumatics &piston;
 
+  std::int32_t maxRPM = 550;
   IntakeDirection direction = STOPPED;
 
   volatile bool colorSortEnabled = false;
