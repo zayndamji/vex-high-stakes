@@ -51,7 +51,7 @@ async function run() {
     await sleep(20);
   }
 
-  await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
+  // await type(Key.R, [Key.LeftShift, Key.LeftSuper]);
 
   await goToApplication("Camo Studio");
 
