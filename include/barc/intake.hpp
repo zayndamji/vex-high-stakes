@@ -18,6 +18,7 @@ public:
 
   void setDirection(IntakeDirection direction);
   void move();
+  void moveUsingVoltage();
 
   void setColorSortEnabled(bool colorSortEnabled);
   void colorSort();

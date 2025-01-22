@@ -223,7 +223,7 @@ void opcontrol() {
       intake.setDirection(STOPPED);
     }
 
-    intake.move();
+    intake.moveUsingVoltage();
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       arm.setEnabled(true);

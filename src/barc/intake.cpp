@@ -39,6 +39,20 @@ void Intake::run() {
 
 void Intake::setDirection(IntakeDirection direction) { this->direction = direction; }
 
+void Intake::moveUsingVoltage() {
+  switch (direction) {
+  case FORWARDS:
+    motors.move(127);
+    break;
+  case REVERSE:
+    motors.move(-127);
+    break;
+  case STOPPED:
+    motors.move(0);
+    break;
+  }
+}
+
 void Intake::move() {
   switch (direction) {
   case FORWARDS:
