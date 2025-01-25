@@ -1,3 +1,4 @@
+#include "barc/arm.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/util.hpp"
@@ -40,8 +41,8 @@ void skills() {
   chassis.moveToPoint(20, -45, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
   // intake second ring on other side
-  chassis.moveToPoint(44.5, -46, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-  intake.setMaxRPM(600);
+  chassis.moveToPoint(43.5, -46, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  // intake.setMaxRPM(600);
   arm.setState(LOADING);
 
   // move back to neutral stake
@@ -49,19 +50,20 @@ void skills() {
   chassis.turnToPoint(1.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(1.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
-  leftDistanceOdometry.setEnabled(false);
   arm.setState(IDLE_UP);
 
   // score on neutral stake
   chassis.turnToHeading(180, {.voltMax = 70}).waitUntilDone();
+  leftDistanceOdometry.setEnabled(false);
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-  while (front_distance.get_distance() > 200) {
-    int diff = abs(front_distance.get_distance() - 200);
+  while (front_distance.get_distance() > 195) {
+    int diff = abs(front_distance.get_distance() - 195);
 
     if (diff > 40) {
       chassis.move(60);
     } else {
+      intake.setMaxRPM(150);
       chassis.move(10);
     }
 
@@ -69,8 +71,9 @@ void skills() {
 
     pros::delay(10);
   }
-  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
   intake.setDirection(STOPPED);
+  intake.setMaxRPM(550);
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   arm.setState(SCORING_NEUTRAL);
   for (int i = 0; i < 2; i++) {
@@ -82,9 +85,9 @@ void skills() {
   chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .angularCorrection = false})
       .waitUntilDone();
   arm.setState(LOADING);
-  pros::delay(200);
+  pros::delay(300);
   intake.setDirection(FORWARDS);
-  pros::delay(500);
+  pros::delay(450);
 
   arm.setState(IDLE_UP);
   chassis.moveDistance(10, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -146,7 +149,7 @@ void skills() {
 
   // intake second ring on other side
   chassis.moveToPoint(44.5, 46, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-  intake.setMaxRPM(600);
+  // intake.setMaxRPM(600);
   arm.setState(LOADING);
 
   // move back to neutral stake
@@ -166,6 +169,7 @@ void skills() {
     if (diff > 40) {
       chassis.move(60);
     } else {
+      intake.setMaxRPM(150);
       chassis.move(10);
     }
 
@@ -175,6 +179,7 @@ void skills() {
   }
 
   intake.setDirection(STOPPED);
+  intake.setMaxRPM(550);
   arm.setState(SCORING_NEUTRAL);
   for (int i = 0; i < 2; i++) {
     chassis.move(-40, 40);
@@ -185,9 +190,9 @@ void skills() {
   chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .angularCorrection = false})
       .waitUntilDone();
   arm.setState(LOADING);
-  pros::delay(200);
+  pros::delay(300);
   intake.setDirection(FORWARDS);
-  pros::delay(500);
+  pros::delay(400);
 
   arm.setState(IDLE_UP);
   chassis.moveDistance(10, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -218,7 +223,7 @@ void skills() {
   chassis.moveDistance(15, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   chassis.turnToHeading(115, {.exitRange = 4, .turnClamping = false}).waitUntilDone();
-  chassis.move(-70);
+  chassis.move(-90);
   pros::delay(300);
   toggle_clamp();
   pros::delay(200);
@@ -245,8 +250,8 @@ void skills() {
       .waitUntilDone();
   printf("disastasnce: %d\n", front_distance.get_distance());
 
-  while (front_distance.get_distance() > 340) {
-    int diff = abs(front_distance.get_distance() - 340);
+  while (front_distance.get_distance() > 350) {
+    int diff = abs(front_distance.get_distance() - 350);
 
     if (diff > 60) {
       chassis.move(60);
@@ -328,19 +333,34 @@ void skills() {
   //     false}) .waitUntilDone();
   // toggle_clamp();
 
-  chassis.turnToPoint(62, 60, {.forwards = false, .exitRange = 2, .turnClamping = false})
+  chassis.turnToPoint(62, 57, {.forwards = false, .exitRange = 2, .turnClamping = false})
       .waitUntilDone();
   chassis
-      .moveToPoint(62, 60,
-                   {.forwards = false, .exitRange = 2, .driveClamping = false, .timeout = 1500})
+      .moveToPoint(62, 57,
+                   {.forwards = false, .exitRange = 1, .driveClamping = false, .timeout = 1500})
       .waitUntilDone();
-  chassis.turnToHeading(225, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.turnToHeading(225, {.exitRange = 1, .turnClamping = false, .timeout = 400})
+      .waitUntilDone();
   chassis.move(-127);
   pros::delay(500);
   chassis.move(0);
 
-  chassis.moveDistance(4, {.voltMin = 127, .exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(7, {.voltMax = 40, .voltMin = 40, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.moveToPoint(30, 30, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-  chassis.turnToHeading(45, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(33, 33, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  intake.setDirection(STOPPED);
+  arm.setState(IDLE_UP);
+  chassis.turnToHeading(45, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(STOPPED);
+  pros::delay(100);
+
+  chassis.move(-127);
+  pros::delay(450);
+  chassis.move(-50);
+  pros::delay(250);
+  arm.setState(IDLE_DOWN);
+  chassis.move(127);
+  pros::delay(200);
+  chassis.move(0);
 }
