@@ -143,8 +143,8 @@ void positive_safe() {
   // clamp onto goal M3 and score ring 9
   chassis.turnToHeading(275, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-9, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(6.5);
+  chassis.moveDistance(-10.5, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
+      .waitUntilDistance(8);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(300);
@@ -153,25 +153,24 @@ void positive_safe() {
   chassis.turnToPoint(-30, -56, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveToPoint(-30, -56, {.voltMin = 60, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
-  chassis.moveToPoint(-56, -54, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-55, -52, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   chassis.turnToHeading(215, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   intake.setDirection(REVERSE);
   chassis.move(50);
-  pros::delay(300);
+  pros::delay(400);
   chassis.move(0);
   pros::delay(100);
   intake.setDirection(FORWARDS);
-  pros::delay(300);
+  pros::delay(400);
 
-  chassis.moveDistance(-24, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-6, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
-  pros::delay(1000);
   chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
+  chassis.moveDistance(45, {.exitRange = 4, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.moveDistance(30, {.exitRange = 4, .driveClamping = false}).waitUntilDone();
   chassis.move(50);
   pros::delay(500);
   chassis.move(0);
