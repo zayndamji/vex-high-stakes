@@ -4,7 +4,7 @@
 
 void positive_rush() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
-  // -0.7 X, 2.2 Y, 14 deg (-2.2 X, 0.7 Y, 105 deg)
+  // -0.7 X, 2.2 Y, 13.75 deg
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 + 2.2, -24 - 7 + 0.7, 90 + twoWheelOdometry.getPose().theta},
                              false);
@@ -15,12 +15,12 @@ void positive_rush() {
   }
 
   if (color == RED) {
-    chassis.moveDistance(38, {.exitRange = 1, .angularCorrection = false});
-    chassis.waitUntilDistance(32);
+    chassis.moveDistance(35.5, {.exitRange = 1, .angularCorrection = false});
+    chassis.waitUntilDistance(31);
     toggle_doinker();
     chassis.waitUntilDone();
 
-    chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .timeout = 15000})
+    chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .timeout = 15000})
         .waitUntilDone();
     toggle_doinker();
     pros::delay(100);
@@ -54,11 +54,10 @@ void positive_rush() {
   }
 
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(33, {.exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-30, -48, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(4, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-19, {.forwards = false, .exitRange = 1});
-  chassis.waitUntilDistance(14);
+  chassis.moveToPoint(-23.5, -50, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-30, -43, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-16, {.forwards = false, .exitRange = 1});
+  chassis.waitUntilDistance(11);
   intake.setDirection(REVERSE);
   chassis.waitUntilDone();
   intake.setDirection(REVERSE);
@@ -76,7 +75,7 @@ void positive_rush() {
 
   chassis.turnToPoint(-36, -55, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-36, -55, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
-  chassis.moveToPoint(-59, -53, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-58, -52, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(215, {.exitRange = 1}).waitUntilDone();
   pros::delay(400);
