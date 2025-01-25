@@ -4,7 +4,7 @@
 // #define SKILLS_ON
 
 AllianceColor color = barc::BLUE;
-AutonType autonType = POSITIVE;
+AutonType autonType = AWP;
 MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = false;

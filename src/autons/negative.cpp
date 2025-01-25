@@ -143,7 +143,7 @@ void negative_safe() {
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 1.7 X, -1 Y, -45 deg (-1 X, -1.7 Y)
+    // 1.7 X, -1 Y, 42.5 deg (-1 X, -1.7 Y)
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -253,7 +253,7 @@ void solo_awp() {
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 1.7 X, -1 Y, -45 deg (-1 X, -1.7 Y)
+    // 1.7 X, -1 Y, 42.5 deg (-1 X, -1.7 Y)
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -313,11 +313,11 @@ void solo_awp() {
   chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
   chassis
-      .moveDistance(-16, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-14, {.forwards = false, .voltMin = 40, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.moveDistance(-11, {.forwards = false, .voltMax = 50, .exitRange = 1});
-  chassis.waitUntilDistance(8);
+  chassis.moveDistance(-13, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
   arm.setState(IDLE_DOWN);
@@ -326,9 +326,14 @@ void solo_awp() {
   // intake ring
   chassis.turnToPoint(-25, -48, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(22, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  intake.setDirection(STOPPED);
 
   // touch ladder
-  chassis.turnToPoint(-25, -10, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-25, -14, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-  chassis.moveToPoint(-25, -10, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-25, -14, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.move(40);
+  pros::delay(300);
+  chassis.move(0);
 }
