@@ -80,6 +80,7 @@ void autonomous() {
 
   intake.setTaskEnabled(true);
   intake.setColorSortEnabled(true);
+  intake.setMaxRPM(600);
 
   arm.setTaskEnabled(true);
   arm.setEnabled(true);
@@ -159,6 +160,7 @@ void autonomous() {
   // return;
 
   if (matchType == SKILLS) {
+    intake.setMaxRPM(550);
     skills();
   } else if (autonType == AWP) {
     solo_awp();
