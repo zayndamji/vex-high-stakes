@@ -85,7 +85,6 @@ void positive_rush_red() {
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
-    arm.setState(SCORING_NEUTRAL);
     chassis.move(30);
     pros::delay(300);
     arm.setState(SCORING_NEUTRAL);
@@ -104,17 +103,22 @@ void positive_rush_blue() {
     arm.setState(SCORING_NEUTRAL);
   }
 
-  chassis.moveDistance(34, {.exitRange = 1, .angularCorrection = false});
+  chassis.moveDistance(35, {.exitRange = 1, .angularCorrection = false});
   chassis.waitUntilDistance(11);
   intake.setDirection(FORWARDS);
-  chassis.waitUntilDistance(28);
+  chassis.waitUntilDistance(29);
   toggle_doinker();
   chassis.waitUntilDone();
 
-  chassis.moveDistance(-11, {.forwards = false, .exitRange = 1});
-  chassis.waitUntilDistance(2);
-  intake.setDirection(STOPPED);
-  chassis.waitUntilDone();
+  if (!withAllianceStake) {
+    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1});
+    chassis.waitUntilDistance(2);
+    intake.setDirection(STOPPED);
+    chassis.waitUntilDone();
+  } else {
+    intake.setDirection(STOPPED);
+    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  }
   toggle_doinker();
   pros::delay(100);
 
@@ -145,8 +149,8 @@ void positive_rush_blue() {
     toggle_clamp();
     chassis.waitUntilDone();
   } else {
-    chassis.turnToPoint(-28, -46, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-28, -46, {.exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-28, -44, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-28, -44, {.exitRange = 1}).waitUntilDone();
 
     chassis.turnToHeading(270, {.forwards = false, .exitRange = 1}).waitUntilDone();
     chassis.moveDistance(-7, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
@@ -179,11 +183,10 @@ void positive_rush_blue() {
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
+    chassis.move(25);
+    pros::delay(400);
     arm.setState(SCORING_NEUTRAL);
-    chassis.move(30);
-    pros::delay(300);
-    arm.setState(SCORING_NEUTRAL);
-    pros::delay(200);
+    pros::delay(100);
     chassis.move(0);
   }
 }
