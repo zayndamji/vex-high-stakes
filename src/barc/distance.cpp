@@ -32,7 +32,7 @@ float DistanceOdometry::validReading(Pose currentPose) {
   angleDiff = fabs(angleDiff);
 
   // check that angle isn't larger than 5 deg from straight right angle
-  if (angleDiff > 5)
+  if (angleDiff > 7)
     return infinityf();
 
   float distanceSensorReading = distance.get_distance();
@@ -40,8 +40,8 @@ float DistanceOdometry::validReading(Pose currentPose) {
   float distanceToLadder =
       (distanceBetweenCenterAndSensor + angledDistanceToLadder) * cosf(degToRad(angleDiff));
 
-  // check that distance to ladder isn't more than 24 inches
-  if (distanceToLadder > 24)
+  // check that distance to ladder isn't more than 30 inches
+  if (distanceToLadder > 30)
     return infinityf();
 
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
