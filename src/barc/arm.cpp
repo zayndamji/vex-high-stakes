@@ -1,12 +1,13 @@
 #include "barc/arm.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
+#include "pros/motors.h"
 
 using namespace barc;
 
 float armPosition[] = {
     2,   // IDLE_DOWN
-    31,  // LOADING
+    30,  // LOADING
     156, // SCORING_NEUTRAL
     204, // SCORING_ALLIANCE
     100, // IDLE_UP
@@ -97,6 +98,7 @@ void Arm::moveArm() {
   if (std::abs(diff) > exitRange) {
     motors.move(speed);
   } else {
+    motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     motors.move(0);
   }
 }
