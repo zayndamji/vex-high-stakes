@@ -42,7 +42,7 @@ private:
 
   ArmState state;
 
-  bool enabled;
+  bool enabled = true;
 
   bool taskEnabled = false;
   pros::Task *armTask = nullptr;

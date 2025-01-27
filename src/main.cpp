@@ -203,6 +203,7 @@ void opcontrol() {
   intake.setColorSortEnabled(false);
 
   arm.setTaskEnabled(false);
+  arm.setEnabled(true);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
