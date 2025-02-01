@@ -143,7 +143,7 @@ void negative_safe() {
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 1.7 X, -1 Y, 42.5 deg (-1 X, -1.7 Y)
+    // 1.7 X, -1 Y, 41.6 deg
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -253,7 +253,7 @@ void solo_awp() {
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 1.7 X, -1 Y, 42.5 deg (-1 X, -1.7 Y)
+    // 1.7 X, -1 Y, 41.6 deg
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -320,11 +320,11 @@ void solo_awp() {
   chassis.waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
-  arm.setState(IDLE_DOWN);
   intake.setDirection(FORWARDS);
 
   // intake ring
   chassis.turnToPoint(-25, -48, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
+  arm.setState(IDLE_DOWN);
   chassis.moveDistance(22, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
 
