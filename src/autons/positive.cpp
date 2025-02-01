@@ -216,7 +216,7 @@ void positive_safe() {
   chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, -22, {.forwards = false}).waitUntilDone();
+  chassis.turnToPoint(-24, -23, {.forwards = false}).waitUntilDone();
   chassis
       .moveDistance(-18, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
@@ -236,13 +236,13 @@ void positive_safe() {
   toggle_clamp();
   chassis.moveDistance(-6, {.forwards = false, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
-  chassis.moveDistance(3, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(3.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // clamp onto goal M3 and score ring 9
-  chassis.turnToHeading(275, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(273, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-10.5, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(8);
+  chassis.moveDistance(-11.5, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
+      .waitUntilDistance(9);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(300);
