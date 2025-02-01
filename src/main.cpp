@@ -1,4 +1,5 @@
 #include "main.h"
+#include "barc/arm.hpp"
 #include "barc/intake.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
@@ -241,10 +242,9 @@ void opcontrol() {
       arm.setState(arm.prevState());
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
       arm.setEnabled(true);
-      arm.setState(SCORING_NEUTRAL);
-      toggle_odom_lift(true);
+      arm.setState(ABOVE_LOADING);
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
