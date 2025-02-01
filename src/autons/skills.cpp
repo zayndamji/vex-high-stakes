@@ -47,8 +47,8 @@ void skills() {
 
   // move back to neutral stake
   leftDistanceOdometry.setEnabled(true);
-  chassis.turnToPoint(1.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(1.5, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(2, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(2, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
   arm.setState(IDLE_UP);
 
@@ -365,7 +365,7 @@ void skills() {
   chassis.move(-127);
   pros::delay(450);
   chassis.move(-50);
-  pros::delay(400);
+  pros::delay(250);
   arm.setState(IDLE_DOWN);
   chassis.move(127);
   pros::delay(200);
