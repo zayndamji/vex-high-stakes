@@ -39,28 +39,22 @@ void Intake::run() {
 
 void Intake::setDirection(IntakeDirection direction) { this->direction = direction; }
 
-void Intake::moveUsingVoltage() {
-  switch (direction) {
-  case FORWARDS:
-    motors.move(127);
-    break;
-  case REVERSE:
-    motors.move(-127);
-    break;
-  case STOPPED:
-    motors.move(0);
-    break;
-  }
-}
-
 void Intake::move() {
   switch (direction) {
   case FORWARDS:
-    motors.move_velocity(maxRPM);
+    if (usingVelocity) {
+      motors.move_velocity(maxRPM);
+    } else {
+      motors.move(127);
+    }
     // motors.move(127);
     break;
   case REVERSE:
-    motors.move_velocity(-maxRPM);
+    if (usingVelocity) {
+      motors.move_velocity(-maxRPM);
+    } else {
+      motors.move(-127);
+    }
     // motors.move(-127);
     break;
   case STOPPED:
@@ -69,9 +63,15 @@ void Intake::move() {
   }
 }
 
+bool Intake::getColorSortEnabled() { return colorSortEnabled; }
+
 void Intake::setColorSortEnabled(bool colorSortEnabled) {
   this->colorSortEnabled = colorSortEnabled;
 }
+
+bool Intake::getUsingVelocity() { return usingVelocity; }
+
+void Intake::setUsingVelocity(bool usingVelocity) { this->usingVelocity = usingVelocity; }
 
 AllianceColor Intake::get_current_color() {
   double hue = optical.get_hue();
@@ -103,11 +103,19 @@ void Intake::colorSort() {
     if (direction == FORWARDS) {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       // motors.move(127);
-      motors.move_velocity(maxRPM);
+      if (usingVelocity) {
+        motors.move_velocity(maxRPM);
+      } else {
+        motors.move(127);
+      }
     } else if (direction == REVERSE) {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       // motors.move(-127);
-      motors.move_velocity(-maxRPM);
+      if (usingVelocity) {
+        motors.move_velocity(-maxRPM);
+      } else {
+        motors.move(-127);
+      }
     } else {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
       motors.move(0);
@@ -118,7 +126,11 @@ void Intake::colorSort() {
     while (current_color != color && current_color != NONE && colorSortEnabled) {
       logMessage(TRACE, "Sensed ring type %d\n", current_color);
       while (direction == FORWARDS && current_color != NONE && colorSortEnabled) {
-        motors.move_velocity(maxRPM);
+        if (usingVelocity) {
+          motors.move_velocity(maxRPM);
+        } else {
+          motors.move(127);
+        }
         current_color = get_current_color();
         logMessage(TRACE, "%d, %d\n", current_color);
         pros::delay(10);
@@ -128,7 +140,11 @@ void Intake::colorSort() {
       double rotations = motors.get_position();
       while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 &&
              current_color != color && colorSortEnabled) {
-        motors.move_velocity(maxRPM);
+        if (usingVelocity) {
+          motors.move_velocity(maxRPM);
+        } else {
+          motors.move(127);
+        }
         current_color = get_current_color();
         pros::delay(10);
       }
@@ -147,7 +163,11 @@ void Intake::colorSort() {
     logMessage(TRACE, "Pausing color sort\n");
     iterator = 0;
     while (direction == FORWARDS && iterator < 5 && colorSortEnabled) {
-      motors.move_velocity(maxRPM);
+      if (usingVelocity) {
+        motors.move_velocity(maxRPM);
+      } else {
+        motors.move(127);
+      }
       pros::delay(10);
       iterator++;
     }

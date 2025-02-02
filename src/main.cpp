@@ -1,8 +1,10 @@
 #include "main.h"
 #include "barc/arm.hpp"
 #include "barc/intake.hpp"
+#include "barc/log.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
+#include "pros/misc.h"
 
 Stopwatch overallStopwatch{"general"};
 
@@ -82,6 +84,7 @@ void autonomous() {
 
   intake.setTaskEnabled(true);
   intake.setColorSortEnabled(true);
+  intake.setUsingVelocity(true);
   intake.setMaxRPM(600);
 
   arm.setTaskEnabled(true);
@@ -200,8 +203,9 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setTaskEnabled(false);
-  intake.setColorSortEnabled(false);
+  intake.setTaskEnabled(true);
+  intake.setColorSortEnabled(true);
+  intake.setUsingVelocity(false);
 
   arm.setTaskEnabled(false);
   arm.setEnabled(true);
@@ -222,6 +226,13 @@ void opcontrol() {
       toggle_doinker();
     }
 
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+      bool newState = !intake.getColorSortEnabled();
+      intake.setTaskEnabled(newState);
+      intake.setColorSortEnabled(newState);
+      controller.rumble(".");
+    }
+
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(FORWARDS);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
@@ -230,7 +241,9 @@ void opcontrol() {
       intake.setDirection(STOPPED);
     }
 
-    intake.moveUsingVoltage();
+    if (!intake.getColorSortEnabled()) {
+      intake.move();
+    }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       arm.setEnabled(true);

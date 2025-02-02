@@ -17,9 +17,11 @@ public:
   void setMaxRPM(std::int32_t maxRPM);
 
   void setDirection(IntakeDirection direction);
+  bool getUsingVelocity();
+  void setUsingVelocity(bool usingVelocity);
   void move();
-  void moveUsingVoltage();
 
+  bool getColorSortEnabled();
   void setColorSortEnabled(bool colorSortEnabled);
   void colorSort();
   AllianceColor get_current_color();
@@ -37,6 +39,7 @@ private:
   IntakeDirection direction = STOPPED;
 
   volatile bool colorSortEnabled = false;
+  volatile bool usingVelocity = true;
 
   volatile bool taskEnabled = false;
   pros::Task *intakeTask = nullptr;
