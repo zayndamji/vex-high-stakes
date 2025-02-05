@@ -312,7 +312,16 @@ void skills() {
   chassis.turnToPoint(48, -56, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   chassis.moveToPoint(48, -56, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
+  //   // new code
+  //   toggle_doinker();
+  //   chassis.turnToHeading(110, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  //   chassis.move(127);
+  //   pros::delay(300);
+  //   chassis.turnToHeading(0, {.voltMin = 127, .exitRange = 10, .turnClamping = false})
+  //       .waitUntilDone();
+
   chassis.turnToHeading(295, {.exitRange = 4, .turnClamping = false}).waitUntilDone();
+  //   toggle_doinker(); // new code
   toggle_clamp();
   pros::delay(200);
   chassis.move(-127);
@@ -345,6 +354,7 @@ void skills() {
       .moveToPoint(62, 57,
                    {.forwards = false, .exitRange = 1, .driveClamping = false, .timeout = 1500})
       .waitUntilDone();
+
   chassis.turnToHeading(225, {.exitRange = 1, .turnClamping = false, .timeout = 400})
       .waitUntilDone();
   toggle_clamp();
