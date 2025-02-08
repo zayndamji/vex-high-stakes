@@ -1,11 +1,11 @@
 #include "barc/intake.hpp"
 #include "main.h"
 
-#define SKILLS_ON
+// #define SKILLS_ON
 
 AllianceColor color = barc::RED;
-AutonType autonType = AWP;
-MatchType matchType = SKILLS;
+AutonType autonType = NEGATIVE;
+MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = true;
 
