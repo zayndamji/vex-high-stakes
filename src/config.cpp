@@ -3,10 +3,10 @@
 
 // #define SKILLS_ON
 
-AllianceColor color = barc::RED;
+AllianceColor color = barc::BLUE;
 AutonType autonType = POSITIVE;
-MatchType matchType = QUALS;
-RiskLevel riskLevel = SAFE;
+MatchType matchType = ELIMS;
+RiskLevel riskLevel = RUSH;
 bool withAllianceStake = true;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);

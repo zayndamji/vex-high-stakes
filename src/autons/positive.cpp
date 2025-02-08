@@ -86,12 +86,9 @@ void positive_rush_red() {
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
     arm.setState(SCORING_NEUTRAL);
-    chassis.moveDistance(5, {.voltMax = 30, .exitRange = 1}).waitUntilDone();
-    // chassis.move(30);
-    // pros::delay(300);
-    // arm.setState(SCORING_NEUTRAL);
-    // pros::delay(200);
-    // chassis.move(0);
+    chassis.move(30);
+    pros::delay(500);
+    chassis.move(0);
   }
 }
 
