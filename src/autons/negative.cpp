@@ -299,23 +299,19 @@ void solo_awp() {
   intake.setDirection(FORWARDS);
   chassis.moveToPoint(-49, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   toggle_clamp();
-  intake.setColorSortEnabled(false);
-  intake.setDirection(FORWARDS);
   chassis.turnToPoint(-48, 0, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
+  intake.setColorSortEnabled(false);
   chassis.moveDistance(12, {.voltMin = 30, .exitRange = 2, .driveClamping = false}).waitUntilDone();
   chassis.moveDistance(10, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
   chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
-  intake.setDirection(STOPPED);
-  intake.setColorSortEnabled(true);
 
   // clamp onto other goal
   intake.setDirection(STOPPED);
+  intake.setColorSortEnabled(true);
   chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(STOPPED);
   chassis
       .moveDistance(-14, {.forwards = false, .voltMin = 40, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
-  intake.setDirection(STOPPED);
   chassis.moveDistance(-13, {.forwards = false, .voltMax = 40, .exitRange = 1});
   chassis.waitUntilDistance(10);
   toggle_clamp();
@@ -329,11 +325,13 @@ void solo_awp() {
   intake.setDirection(STOPPED);
 
   // touch ladder
-  chassis.turnToPoint(-25, -14, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-25, -14, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-  chassis.moveToPoint(-25, -14, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-25, -14, {.voltMin = 100, .exitRange = 3, .driveClamping = false})
+      .waitUntilDone();
   chassis.move(40);
   pros::delay(300);
   chassis.move(0);
+  intake.setDirection(STOPPED);
 }
