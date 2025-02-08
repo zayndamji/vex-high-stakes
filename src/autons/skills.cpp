@@ -47,7 +47,8 @@ void skills() {
 
   // move back to neutral stake
   leftDistanceOdometry.setEnabled(true);
-  chassis.turnToPoint(2, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(2, -40, {.forwards = false, .exitRange = 2, .turnClamping = false})
+      .waitUntilDone();
   chassis.moveToPoint(2, -40, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
   arm.setState(IDLE_UP);
@@ -87,7 +88,9 @@ void skills() {
   arm.setState(LOADING);
   pros::delay(300);
   intake.setDirection(FORWARDS);
+  intake.setMaxRPM(500);
   pros::delay(450);
+  intake.setMaxRPM(550);
 
   arm.setState(IDLE_UP);
   chassis.moveDistance(10, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -192,7 +195,9 @@ void skills() {
   arm.setState(LOADING);
   pros::delay(300);
   intake.setDirection(FORWARDS);
+  intake.setMaxRPM(500);
   pros::delay(400);
+  intake.setMaxRPM(550);
 
   arm.setState(IDLE_UP);
   chassis.moveDistance(10, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -364,18 +369,16 @@ void skills() {
 
   chassis.moveDistance(7, {.voltMax = 40, .voltMin = 40, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
-  intake.setDirection(STOPPED);
   chassis.moveToPoint(33, 33, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
   arm.setState(IDLE_UP);
   chassis.turnToHeading(45, {.exitRange = 1}).waitUntilDone();
-  intake.setDirection(STOPPED);
   pros::delay(100);
 
   chassis.move(-127);
   pros::delay(450);
   chassis.move(-50);
-  pros::delay(250);
+  pros::delay(300);
   arm.setState(IDLE_DOWN);
   chassis.move(127);
   pros::delay(200);
