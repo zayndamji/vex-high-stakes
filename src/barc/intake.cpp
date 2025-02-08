@@ -99,7 +99,18 @@ AllianceColor last_color = NONE;
 void Intake::colorSort() {
   AllianceColor current_color = get_current_color();
 
-  if (current_color == color || current_color == NONE) {
+  if (direction == STOPPED) {
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    motors.move(0);
+  } else if (direction == REVERSE) {
+    motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    // motors.move(-127);
+    if (usingVelocity) {
+      motors.move_velocity(-maxRPM);
+    } else {
+      motors.move(-127);
+    }
+  } else if (current_color == color || current_color == NONE) {
     if (direction == FORWARDS) {
       motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
       // motors.move(127);
@@ -108,17 +119,6 @@ void Intake::colorSort() {
       } else {
         motors.move(127);
       }
-    } else if (direction == REVERSE) {
-      motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-      // motors.move(-127);
-      if (usingVelocity) {
-        motors.move_velocity(-maxRPM);
-      } else {
-        motors.move(-127);
-      }
-    } else {
-      motors.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
-      motors.move(0);
     }
   } else {
     motors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -132,7 +132,7 @@ void Intake::colorSort() {
           motors.move(127);
         }
         current_color = get_current_color();
-        logMessage(TRACE, "%d, %d\n", current_color);
+        // logMessage(TRACE, "%d, %d\n", current_color);
         pros::delay(10);
       }
 
@@ -148,6 +148,8 @@ void Intake::colorSort() {
         current_color = get_current_color();
         pros::delay(10);
       }
+
+      current_color = get_current_color();
     }
 
     logMessage(TRACE, "Stopping intake\n");
