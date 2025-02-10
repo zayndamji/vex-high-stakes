@@ -9,6 +9,7 @@ float armPosition[] = {
     2,   // IDLE_DOWN
     31,  // LOADING
     156, // SCORING_NEUTRAL
+    220, // KNOCKING_OVER
     204, // SCORING_ALLIANCE
     100, // IDLE_UP
     80,  // ABOVE_LOADING
@@ -53,17 +54,31 @@ ArmState Arm::nextState() {
   switch (state) {
   case IDLE_DOWN:
     return LOADING;
-  default:
+  case LOADING:
     return SCORING_NEUTRAL;
+  case SCORING_NEUTRAL:
+    return KNOCKING_OVER;
+  case KNOCKING_OVER:
+    return KNOCKING_OVER;
+  case ABOVE_LOADING:
+    return SCORING_NEUTRAL;
+  default:
+    return KNOCKING_OVER;
   }
 }
 
 ArmState Arm::prevState() {
   switch (state) {
+  case KNOCKING_OVER:
+    return SCORING_NEUTRAL;
+  case SCORING_NEUTRAL:
+    return LOADING;
   case LOADING:
     return IDLE_DOWN;
   case IDLE_DOWN:
     return IDLE_DOWN;
+  case ABOVE_LOADING:
+    return LOADING;
   default:
     return LOADING;
   }
