@@ -40,8 +40,8 @@ float DistanceOdometry::validReading(Pose currentPose) {
   float distanceToLadder =
       (distanceBetweenCenterAndSensor + angledDistanceToLadder) * cosf(degToRad(angleDiff));
 
-  // check that distance to ladder isn't more than 30 inches
-  if (distanceToLadder > 30)
+  // check that distance to ladder isn't more than 36 inches
+  if (distanceToLadder > 36)
     return infinityf();
 
   float distanceToCenterOfField = distanceFromLadderToCenter + distanceToLadder;
