@@ -173,8 +173,8 @@ void negative_safe() {
   // intake ring 2
   chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(23, {.exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-10, 51, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(22, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-11, 51, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
@@ -283,8 +283,8 @@ void solo_awp() {
   // intake ring 2
   chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(23, {.exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-10, 51, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(22, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-11, 51, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
 
   // intake ring 1
