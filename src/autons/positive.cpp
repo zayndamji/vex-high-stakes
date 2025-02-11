@@ -6,7 +6,7 @@
 void positive_rush_red() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
   // -0.7 X, 2.2 Y, 13.7 deg
-  // -0.7 X, 2.2 Y, 13.5 deg (with neutral stake)
+  // -0.7 X, 2.2 Y, 12.5 deg (with neutral stake)
   twoWheelOdometry.setPose({-48 - 7 + 2.2, -24 - 7 + 0.7, 90 + twoWheelOdometry.getPose().theta},
                            false);
 
@@ -14,16 +14,17 @@ void positive_rush_red() {
     arm.setState(SCORING_NEUTRAL);
   }
 
-  chassis.moveDistance(38, {.exitRange = 1, .angularCorrection = false});
-  chassis.waitUntilDistance(31);
+  chassis.moveDistance(37.75, {.exitRange = 1, .angularCorrection = false});
+  chassis.waitUntilDistance(30.5);
   toggle_doinker();
   chassis.waitUntilDone();
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1, .timeout = 15000}).waitUntilDone();
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1, .timeout = 15000}).waitUntilDone();
   toggle_doinker();
   pros::delay(100);
+  chassis.moveDistance(3, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-22, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
   // chassis.turnToHeading(203, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-18, {.forwards = false, .voltMax = 40, .exitRange = 1});
   chassis.waitUntilDistance(14);
@@ -77,11 +78,11 @@ void positive_rush_red() {
   pros::delay(400);
 
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-13, -61, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-12, -61, {.exitRange = 1}).waitUntilDone();
   if (withAllianceStake) {
     arm.setState(IDLE_UP);
   }
-  chassis.moveToPoint(-13, -61, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-12, -61, {.exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
