@@ -150,6 +150,8 @@ void negative_safe() {
                              false);
   }
 
+  // arm.setState(LOWEST_POSITION);
+  // pros::delay(2000);
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
   chassis.moveDistance(7.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
@@ -159,14 +161,14 @@ void negative_safe() {
   chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1, .turnClamping = false})
+  chassis.turnToPoint(-24, 23, {.forwards = false, .exitRange = 1, .turnClamping = false})
       .waitUntilDone();
   chassis
       .moveDistance(-20, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
   chassis.moveDistance(-9,
                        {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
-  chassis.waitUntilDistance(5);
+  chassis.waitUntilDistance(7);
   toggle_clamp();
   chassis.waitUntilDone();
 
