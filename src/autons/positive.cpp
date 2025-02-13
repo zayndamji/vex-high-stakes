@@ -1,9 +1,12 @@
 #include "barc/arm.hpp"
+#include "barc/exitCondition.hpp"
+#include "barc/intake.hpp"
+#include "config.hpp"
 #include "main.h"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
-void positive_rush_red() {
+void positive_rush_red_old() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
   // -0.7 X, 2.2 Y, 13.7 deg
   // -0.7 X, 2.2 Y, 13.5 deg (with neutral stake)
@@ -86,6 +89,86 @@ void positive_rush_red() {
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
     arm.setState(SCORING_NEUTRAL);
+    chassis.move(30);
+    pros::delay(500);
+    chassis.move(0);
+  }
+}
+
+void positive_rush_red() {
+  // -48 - 7 X, -48 - 7 Y, 90 deg
+  // 6.3 X, 2.3 Y, -20 deg
+  twoWheelOdometry.setPose({-48 - 7 + 2.3, -48 - 7 - 6.3, 90 + twoWheelOdometry.getPose().theta},
+                           false);
+
+  if (withAllianceStake) {
+    arm.setState(SCORING_NEUTRAL);
+  }
+
+  chassis.moveDistance(35, {.exitRange = 1, .angularCorrection = false});
+  chassis.waitUntilDistance(11);
+  intake.setDirection(FORWARDS);
+  chassis.waitUntilDistance(29);
+  toggle_doinker();
+  chassis.waitUntilDone();
+
+  if (!withAllianceStake) {
+    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1});
+    chassis.waitUntilDistance(2);
+    intake.setDirection(STOPPED);
+    chassis.waitUntilDone();
+  } else {
+    intake.setDirection(STOPPED);
+    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  }
+  toggle_doinker();
+  pros::delay(100);
+
+  chassis.turnToPoint(-12, -53, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-17, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(15);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  intake.setDirection(FORWARDS);
+  chassis.moveToPoint(-26, -40, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(115, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  toggle_clamp();
+  chassis.moveToPoint(-54, -34, {.forwards = false, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
+  chassis.moveToPoint(-36, -36, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+
+  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-16, {.forwards = false, .voltMax = 50, .exitRange = 1});
+  chassis.waitUntilDistance(14);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+  pros::delay(400);
+
+  chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(REVERSE);
+  chassis.move(50);
+  pros::delay(300);
+  intake.setDirection(REVERSE);
+  pros::delay(600);
+  chassis.move(0);
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(400);
+
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-11, -57, {.exitRange = 1}).waitUntilDone();
+  if (withAllianceStake) {
+    arm.setState(IDLE_UP);
+  }
+  chassis.moveToPoint(-11, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+
+  if (withAllianceStake) {
+    chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
+    arm.setState(TOP_OF_NEUTRAL);
     chassis.move(30);
     pros::delay(500);
     chassis.move(0);
