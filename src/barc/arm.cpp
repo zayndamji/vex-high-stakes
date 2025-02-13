@@ -14,7 +14,8 @@ float armPosition[] = {
     100, // IDLE_UP
     80,  // ABOVE_LOADING
     160, // ABOVE_SCORING_ALLIANCE,
-    260  // LOWEST_POSITION
+    260, // LOWEST_POSITION
+    143  // TOP_OF_NEUTRAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
