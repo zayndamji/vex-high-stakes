@@ -271,66 +271,67 @@ void solo_awp() {
   chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
       .waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1, .turnClamping = false})
+  chassis.turnToPoint(-24, 23, {.forwards = false, .exitRange = 1, .turnClamping = false})
       .waitUntilDone();
   chassis
-      .moveDistance(-20, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-19, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
-  chassis.moveDistance(-9,
+  chassis.moveDistance(-16,
                        {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
-  chassis.waitUntilDistance(5);
+  chassis.waitUntilDistance(13);
   toggle_clamp();
   chassis.waitUntilDone();
 
   // intake ring 2
-  chassis.turnToPoint(-13, 40, {.exitRange = 0.5}).waitUntilDone();
+  chassis.turnToPoint(-11, 40, {.exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveDistance(22, {.exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-11, 51, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(13, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(20, {.exitRange = 1}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-18, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-6, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-  chassis.moveDistance(22, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(20, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
 
   // drive towards alliance stake & intake stack
-  chassis.turnToPoint(-49, 24, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-47.5, 24, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-49, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-47.5, 24, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   toggle_clamp();
   chassis.turnToPoint(-48, 0, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   intake.setColorSortEnabled(false);
-  chassis.moveDistance(12, {.voltMin = 30, .exitRange = 2, .driveClamping = false}).waitUntilDone();
-  chassis.moveDistance(10, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(16, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(8, {.voltMin = 30, .exitRange = 2, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(14, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(18, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
 
   // clamp onto other goal
+  chassis.turnToPoint(-24, -23, {.forwards = false, .exitRange = 1});
+  chassis.waitUntilDistance(60);
   intake.setDirection(STOPPED);
   intake.setColorSortEnabled(true);
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.waitUntilDone();
   chassis
-      .moveDistance(-14, {.forwards = false, .voltMin = 40, .exitRange = 2, .driveClamping = false})
+      .moveDistance(-13, {.forwards = false, .voltMin = 40, .exitRange = 2, .driveClamping = false})
       .waitUntilDone();
-  chassis.moveDistance(-13, {.forwards = false, .voltMax = 40, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.moveDistance(-16, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(13);
   toggle_clamp();
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
 
   // intake ring
   chassis.turnToPoint(-25, -48, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
-  arm.setState(IDLE_DOWN);
   chassis.moveDistance(22, {.exitRange = 2, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
+  arm.setState(IDLE_DOWN);
+  pros::delay(100);
 
   // touch ladder
-  chassis.turnToPoint(-25, -14, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-25, -17, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-  chassis.moveToPoint(-25, -14, {.voltMin = 100, .exitRange = 3, .driveClamping = false})
+  chassis.moveToPoint(-25, -17, {.voltMin = 100, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.move(40);
   pros::delay(300);
