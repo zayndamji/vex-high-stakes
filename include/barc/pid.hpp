@@ -9,9 +9,9 @@ public:
   void reset();
 
 private:
-  const float kP;
-  const float kI;
-  const float kD;
+  float kP;
+  float kI;
+  float kD;
 
   float integral = 0;
   float prevError = 0;
