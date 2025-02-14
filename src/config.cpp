@@ -1,11 +1,9 @@
 #include "barc/intake.hpp"
 #include "main.h"
 
-// #define SKILLS_ON
-
 AllianceColor color = barc::RED;
 AutonType autonType = NEGATIVE;
-MatchType matchType = ELIMS;
+MatchType matchType = SKILLS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = true;
 
@@ -61,11 +59,7 @@ DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 Odometry twoWheelOdometry{
     verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
-#ifdef SKILLS_ON
-PID lateralPID = {12, 0, 44};
-#else
 PID lateralPID = {10.5, 0, 44};
-#endif
 PID curvePID{3, 0, 9};
 PID angularPID{1.7, 0, 8};
 
