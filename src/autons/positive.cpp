@@ -309,7 +309,7 @@ void positive_rush_blue() {
   chassis.waitUntilDone();
 
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-38, -38, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-40, -33, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(100, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   toggle_clamp();
   chassis.moveToPoint(-54, -34, {.forwards = false, .exitRange = 1, .driveClamping = false})
