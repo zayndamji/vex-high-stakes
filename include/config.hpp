@@ -5,6 +5,7 @@
 #include "barc/distance.hpp"
 #include "barc/imu.hpp"
 #include "barc/intake.hpp"
+#include "barc/pid.hpp"
 #include "barc/stopwatch.h"
 #include "pros/adi.hpp"
 #include "pros/distance.hpp"
@@ -42,3 +43,5 @@ void toggle_odom_lift(bool enabled);
 extern barc::DistanceOdometry leftDistanceOdometry;
 extern barc::DistanceOdometry rightDistanceOdometry;
 extern pros::Distance front_distance;
+
+extern barc::PID lateralPID;
