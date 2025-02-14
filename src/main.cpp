@@ -5,6 +5,7 @@
 #include "barc/test.hpp"
 #include "config.hpp"
 #include "pros/misc.h"
+#include "pros/rtos.hpp"
 
 Stopwatch overallStopwatch{"general"};
 
@@ -165,6 +166,19 @@ void autonomous() {
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+
+  // return;
+
+  // arm.setState(barc::SCORING_NEUTRAL);
+  // pros::delay(700);
+  // chassis.move(-90);
+  // while (fabs(imu.get_roll()) < 14) {
+  //   pros::delay(10);
+  // }
+  // arm.setState(barc::IDLE_DOWN);
+  // // chassis.move(127);
+  // // pros::delay(200);
+  // chassis.move(0);
 
   // return;
 
