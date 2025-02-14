@@ -3,7 +3,7 @@
 
 // #define SKILLS_ON
 
-AllianceColor color = barc::RED;
+AllianceColor color = barc::BLUE;
 AutonType autonType = POSITIVE;
 MatchType matchType = ELIMS;
 RiskLevel riskLevel = RUSH;
