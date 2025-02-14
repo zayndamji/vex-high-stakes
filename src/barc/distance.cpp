@@ -85,6 +85,7 @@ Pose DistanceOdometry::updateOdometry(Pose currentPose) {
     if (p <= prevReading) {
       prevReading = p;
       prevPose = currentPose;
+      logMessage(DEBUG, "Valid distance: %lf at theta %lf.\n", prevReading, prevPose.theta);
       return {infinityf(), infinityf(), infinityf()};
     }
   }
