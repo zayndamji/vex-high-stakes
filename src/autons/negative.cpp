@@ -315,7 +315,7 @@ void solo_awp() {
   chassis.moveDistance(20, {.exitRange = 1}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-6, {.forwards = false, .exitRange = 3, .driveClamping = false})
+  chassis.moveDistance(-4, {.forwards = false, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
   chassis.turnToPoint(-24, 48, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveDistance(20, {.exitRange = 3, .driveClamping = false}).waitUntilDone();
