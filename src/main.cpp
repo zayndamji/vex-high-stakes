@@ -171,13 +171,16 @@ void autonomous() {
 
   // arm.setState(barc::SCORING_NEUTRAL);
   // pros::delay(700);
-  // chassis.move(-90);
-  // while (fabs(imu.get_roll()) < 14) {
+  // chassis.move(-127);
+  // pros::delay(400);
+  // chassis.move(-60);
+  // while (fabs(imu.get_roll()) < 16) {
   //   pros::delay(10);
   // }
   // arm.setState(barc::IDLE_DOWN);
-  // // chassis.move(127);
-  // // pros::delay(200);
+  // pros::delay(200);
+  // chassis.move(127);
+  // pros::delay(150);
   // chassis.move(0);
 
   // return;

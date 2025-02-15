@@ -1,4 +1,5 @@
 #include "barc/arm.hpp"
+#include "autons.h"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "pros/motors.h"
@@ -38,7 +39,11 @@ void Arm::setState(ArmState state) {
     intake.setDirection(REVERSE);
     if (!intake.getTaskEnabled())
       intake.move();
+    // if (matchType == SKILLS) {
+    //   pros::delay(80);
+    // } else {
     pros::delay(40);
+    // }
     intake.setDirection(STOPPED);
     if (!intake.getTaskEnabled())
       intake.move();
