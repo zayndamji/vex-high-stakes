@@ -105,21 +105,23 @@ void positive_rush_red() {
     arm.setState(SCORING_NEUTRAL);
   }
 
-  chassis.moveDistance(35, {.exitRange = 1, .angularCorrection = false});
+  chassis.moveDistance(34, {.exitRange = 1, .angularCorrection = false});
   chassis.waitUntilDistance(11);
   intake.setDirection(FORWARDS);
-  chassis.waitUntilDistance(29);
+  chassis.waitUntilDistance(30);
   toggle_doinker();
   chassis.waitUntilDone();
 
   if (!withAllianceStake) {
-    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1});
+    chassis.moveDistance(-11, {.forwards = false, .exitRange = 1});
     chassis.waitUntilDistance(2);
     intake.setDirection(STOPPED);
     chassis.waitUntilDone();
   } else {
+    chassis.moveDistance(-11, {.forwards = false, .exitRange = 1});
+    chassis.waitUntilDistance(2);
     intake.setDirection(STOPPED);
-    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
+    chassis.waitUntilDone();
   }
   toggle_doinker();
   pros::delay(100);
@@ -151,9 +153,7 @@ void positive_rush_red() {
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(REVERSE);
   chassis.move(50);
-  pros::delay(300);
-  intake.setDirection(REVERSE);
-  pros::delay(600);
+  pros::delay(1000);
   chassis.move(0);
   pros::delay(100);
   intake.setDirection(FORWARDS);
