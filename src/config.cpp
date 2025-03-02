@@ -26,14 +26,14 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
                              pros::MotorUnits::degrees};
 
 #define VERTICAL_PORT -12
-#define VERTICAL_WHEEL_DIAMETER 1.99
+#define VERTICAL_WHEEL_DIAMETER 2
 #define VERTICAL_DISTANCE 0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 #define HORIZONTAL_PORT 13
-#define HORIZONTAL_WHEEL_DIAMETER 1.99
+#define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -3.5
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
@@ -41,7 +41,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 11
 
-Inertial imu{IMU_PORT, 358.636363636};
+Inertial imu{IMU_PORT, 357.125};
 
 #define FRONT_DISTANCE_PORT 19
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
