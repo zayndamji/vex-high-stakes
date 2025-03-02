@@ -41,7 +41,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 11
 
-Inertial imu{IMU_PORT, 360.27074483039};
+Inertial imu{IMU_PORT, 358.636363636};
 
 #define FRONT_DISTANCE_PORT 19
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
