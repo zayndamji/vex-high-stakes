@@ -45,3 +45,9 @@ extern barc::DistanceOdometry rightDistanceOdometry;
 extern pros::Distance front_distance;
 
 extern barc::PID lateralPID;
+
+extern pros::Rotation horizontal;
+extern pros::Rotation vertical;
+
+extern barc::TrackingWheel horizontalWheel;
+extern barc::TrackingWheel verticalWheel;
