@@ -8,8 +8,9 @@ using namespace barc;
 
 float armPosition[] = {
     2,   // IDLE_DOWN
-    31,  // LOADING
-    156, // SCORING_NEUTRAL
+    32,  // LOADING
+    34,  // LOADING_FROM_TOP
+    160, // SCORING_NEUTRAL
     220, // KNOCKING_OVER
     204, // SCORING_ALLIANCE
     100, // IDLE_UP
@@ -34,7 +35,8 @@ void Arm::setState(ArmState state) {
              armPosition[this->state]);
 
   // run intake reverse when moving from loading position to any higher position
-  if (this->state == LOADING && armPosition[state] > armPosition[this->state]) {
+  if ((this->state == LOADING || this->state == LOADING_FROM_TOP) &&
+      armPosition[state] > armPosition[this->state]) {
     logMessage(TRACE, "REVERSE\n");
     intake.setDirection(REVERSE);
     if (!intake.getTaskEnabled())
@@ -49,6 +51,14 @@ void Arm::setState(ArmState state) {
       intake.move();
   }
 
+  else if ((state == LOADING || state == LOADING_FROM_TOP) &&
+           armPosition[this->state] > armPosition[state]) {
+    state = LOADING_FROM_TOP;
+  } else if ((state == LOADING || state == LOADING_FROM_TOP) &&
+             armPosition[this->state] < armPosition[state]) {
+    state = LOADING;
+  }
+
   this->state = state;
 
   logMessage(DEBUG, "Set arm state to %d\n", state);
@@ -61,6 +71,8 @@ ArmState Arm::nextState() {
   case IDLE_DOWN:
     return LOADING;
   case LOADING:
+    return SCORING_NEUTRAL;
+  case LOADING_FROM_TOP:
     return SCORING_NEUTRAL;
   case SCORING_NEUTRAL:
     return KNOCKING_OVER;
@@ -80,6 +92,8 @@ ArmState Arm::prevState() {
   case SCORING_NEUTRAL:
     return LOADING;
   case LOADING:
+    return IDLE_DOWN;
+  case LOADING_FROM_TOP:
     return IDLE_DOWN;
   case IDLE_DOWN:
     return IDLE_DOWN;
@@ -105,15 +119,16 @@ void Arm::moveArm() {
 
   double diff = currentPosition - aimedPosition;
 
-  double diffToStartPLoop = 50.0;
-  int maxVoltage = 70;
+  double diffToStartPLoop = 40.0;
+  double maxVoltage = 60;
   if (state != LOADING) {
     diffToStartPLoop = 70.0;
-    maxVoltage = 127;
+    maxVoltage = 100;
   }
   double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
+  speed = std::clamp(speed, -maxVoltage, maxVoltage);
 
-  double exitRange = 0.5;
+  double exitRange = 1.0;
   if (state != LOADING) {
     exitRange = 3.0;
   }

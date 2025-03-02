@@ -9,6 +9,7 @@ namespace barc {
 enum ArmState {
   IDLE_DOWN = 0,
   LOADING,
+  LOADING_FROM_TOP,
   SCORING_NEUTRAL,
   KNOCKING_OVER,
   SCORING_ALLIANCE,
