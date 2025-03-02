@@ -27,14 +27,14 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
 
 #define VERTICAL_PORT -12
 #define VERTICAL_WHEEL_DIAMETER 1.99
-#define VERTICAL_DISTANCE -0.875
+#define VERTICAL_DISTANCE 0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 #define HORIZONTAL_PORT 13
 #define HORIZONTAL_WHEEL_DIAMETER 1.99
-#define HORIZONTAL_DISTANCE -3.25
+#define HORIZONTAL_DISTANCE -3.5
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
@@ -113,7 +113,7 @@ pros::MotorGroup armMotors{
 pros::Rotation armRotation{ARM_ROTATION_PORT};
 Arm arm{armMotors, armRotation, intake};
 
-#define CLAMP_PORT 'F'
+#define CLAMP_PORT 'G'
 
 pros::adi::Pneumatics clamp{CLAMP_PORT, false};
 bool clamp_enabled = false;
@@ -125,7 +125,7 @@ void toggle_clamp(bool enabled) {
   clamp.set_value(enabled);
 }
 
-#define DOINKER_PORT 'G'
+#define DOINKER_PORT 'H'
 
 pros::adi::Pneumatics doinker{DOINKER_PORT, false};
 bool doinker_enabled = false;
