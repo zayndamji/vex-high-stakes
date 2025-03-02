@@ -59,7 +59,7 @@ DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 Odometry twoWheelOdometry{
     verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
-PID lateralPID = {10.5, 0, 44};
+PID lateralPID = {10.5, 0, 47};
 PID curvePID{3, 0, 9};
 PID angularPID{1.7, 0, 8};
 
