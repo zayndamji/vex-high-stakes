@@ -75,7 +75,7 @@ ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
 
 const float trackWidth = 12.125;
-const float wheelDiameter = 2.75;
+const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 15;
 
