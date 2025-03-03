@@ -41,7 +41,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 11
 
-Inertial imu{IMU_PORT, 357.125};
+Inertial imu{IMU_PORT, 356.75};
 
 #define FRONT_DISTANCE_PORT 19
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
@@ -61,20 +61,20 @@ Odometry twoWheelOdometry{
 
 PID lateralPID = {9.5, 0, 50};
 PID curvePID{3, 0, 9};
-PID angularPID{1.5, 0, 10};
+PID angularPID{1.7, 0, 10.5};
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees
     200, // small error range timeout, in milliseconds
 };
 ExitCondition angularLargeExit{
-    10, // large error range, in degrees
+    5,  // large error range, in degrees
     300 // large error range timeout, in milliseconds
 };
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
 
-const float trackWidth = 12.125;
+const float trackWidth = 12.25;
 const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 10;
