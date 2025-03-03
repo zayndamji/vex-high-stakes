@@ -107,19 +107,19 @@ void autonomous() {
   // return;
 
   // testing turn to heading
-  // chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
+  // chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
   // pros::delay(1000);
   // Pose pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
+  // chassis.turnToHeading(225, {.exitRange = 0.5}).waitUntilDone();
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
+  // chassis.turnToHeading(315, {.exitRange = 0.5}).waitUntilDone();
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(0, {.exitRange = 1}).waitUntilDone();
+  // chassis.turnToHeading(0, {.exitRange = 0.5}).waitUntilDone();
   // pros::delay(1000);
   // pose = twoWheelOdometry.getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
