@@ -340,7 +340,7 @@ void Chassis::moveToPointInternal(Movement movement) {
 void Chassis::turnToPointInternal(Movement movement) {
   float targetTheta;
   float deltaX, deltaY, deltaTheta;
-  float motorPower;
+  double motorPower;
   float prevMotorPower = 0;
   float startTheta = odometry.getPose().theta;
   bool settling = false;
@@ -407,10 +407,11 @@ void Chassis::turnToPointInternal(Movement movement) {
     prevMotorPower = motorPower;
 
     if (movement.turnClamping) {
-      if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
-        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
+      if (std::abs(deltaTheta) < (distanceTraveled / 2)) {
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2),
                    deltaTheta * 2);
-        motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
+        motorPower =
+            std::clamp(motorPower, -std::abs(deltaTheta) * 2.0, std::abs(deltaTheta) * 2.0);
         if (motorPower < 0 && motorPower > -10)
           motorPower = -10;
         else if (motorPower > 0 && motorPower < 10)
