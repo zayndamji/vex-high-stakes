@@ -59,9 +59,9 @@ DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 Odometry twoWheelOdometry{
     verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
-PID lateralPID = {10.5, 0, 47};
+PID lateralPID = {9.5, 0, 50};
 PID curvePID{3, 0, 9};
-PID angularPID{1.7, 0, 8};
+PID angularPID{1.5, 0, 10};
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees
@@ -77,7 +77,7 @@ ExitCondition lateralLargeExit{2, 600};
 const float trackWidth = 12.125;
 const float wheelDiameter = 3.25;
 const float rpm = 450;
-const float slew = 15;
+const float slew = 10;
 
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
