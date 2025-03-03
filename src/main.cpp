@@ -83,9 +83,9 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  if (matchType == SKILLS) {
-    lateralPID = {12, 0, 44};
-  }
+  // if (matchType == SKILLS) {
+  //   lateralPID = {12, 0, 44};
+  // }
 
   intake.setTaskEnabled(true);
   intake.setColorSortEnabled(true);
