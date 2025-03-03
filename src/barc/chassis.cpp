@@ -412,10 +412,10 @@ void Chassis::turnToPointInternal(Movement movement) {
                    deltaTheta * 2);
         motorPower =
             std::clamp(motorPower, -std::abs(deltaTheta) * 2.0, std::abs(deltaTheta) * 2.0);
-        if (motorPower < 0 && motorPower > -10)
-          motorPower = -10;
-        else if (motorPower > 0 && motorPower < 10)
-          motorPower = 10;
+        if (motorPower < 0 && motorPower > -5)
+          motorPower = -5;
+        else if (motorPower > 0 && motorPower < 5)
+          motorPower = 5;
       }
     }
 
