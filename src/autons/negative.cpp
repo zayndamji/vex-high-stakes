@@ -291,7 +291,7 @@ void solo_awp() {
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
-  chassis.moveDistance(6.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(6.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(400);
 
@@ -305,26 +305,28 @@ void solo_awp() {
   chassis.waitUntilDone();
 
   // intake ring 2
-  chassis.turnToPoint(-16, 40, {.voltMax = 80, .exitRange = 0.5}).waitUntilDone();
+  chassis.turnToPoint(-15, 40, {.voltMax = 80, .exitRange = 0.5}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-12, 40, {.exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(5, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(14, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-11, 40, {.exitRange = 1}).waitUntilDone();
 
   // intake ring 1
-  chassis.moveDistance(-16, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  intake.setMaxRPM(450);
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  intake.setDirection(STOPPED);
   chassis.turnToPoint(-24, 48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(22, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  intake.setMaxRPM(600);
+  chassis.moveDistance(20, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
 
   // drive towards alliance stake & intake stack
-  chassis.turnToPoint(-47.5, 24, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-47, 24, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-47.5, 24, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-47, 24, {.exitRange = 2}).waitUntilDone();
   toggle_clamp();
   chassis.turnToPoint(-48, 0, {.exitRange = 2}).waitUntilDone();
   intake.setColorSortEnabled(false);
-  intake.setMaxRPM(450);
+  intake.setMaxRPM(500);
   chassis.moveDistance(12, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
   pros::delay(100);
   chassis.moveDistance(20, {.exitRange = 2}).waitUntilDone();
@@ -335,8 +337,8 @@ void solo_awp() {
   intake.setMaxRPM(600);
   chassis.turnToPoint(-24, -24, {.forwards = false, .voltMax = 80, .exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-14, {.forwards = false, .voltMin = 35, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-13, {.forwards = false, .voltMax = 35, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.moveDistance(-11, {.forwards = false, .voltMax = 35, .exitRange = 1});
+  chassis.waitUntilDistance(8);
   toggle_clamp();
   chassis.waitUntilDone();
   intake.setDirection(FORWARDS);
@@ -352,7 +354,7 @@ void solo_awp() {
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   chassis.moveToPoint(-25, -14, {.voltMin = 100, .exitRange = 2}).waitUntilDone();
-  chassis.move(40);
+  chassis.move(30);
   pros::delay(300);
   chassis.move(0);
   intake.setDirection(STOPPED);
