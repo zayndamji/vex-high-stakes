@@ -96,9 +96,9 @@ void positive_rush_red_old() {
 }
 
 void positive_rush_red() {
-  // -48 - 7 X, -48 - 7 Y, 90 deg
-  // 6.3 X, 2.3 Y, -20 deg
-  twoWheelOdometry.setPose({-48 - 7 + 2.3, -48 - 7 - 6.3, 90 + twoWheelOdometry.getPose().theta},
+  // -24 - 24 - 7 X, -48 - 7 Y, 90 deg
+  // 30.3 X, 2.3 Y, -20 deg
+  twoWheelOdometry.setPose({-48 - 7 + 2.3, -24 - 7 - 30.3, 90 + twoWheelOdometry.getPose().theta},
                            false);
 
   if (withAllianceStake) {
@@ -159,12 +159,12 @@ void positive_rush_red() {
   intake.setDirection(FORWARDS);
   pros::delay(400);
 
-  chassis.moveDistance(-10, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-11, -57, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-12, -57, {.exitRange = 1}).waitUntilDone();
   if (withAllianceStake) {
     arm.setState(IDLE_UP);
   }
-  chassis.moveToPoint(-11, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-12, -57, {.voltMax = 100, .exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
@@ -373,34 +373,29 @@ void positive_safe() {
   // pros::delay(2500);
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
-  chassis.moveDistance(7.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(6.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(300);
 
-  chassis.moveDistance(-7.5, {.forwards = false, .exitRange = 1, .driveClamping = false})
-      .waitUntilDone();
+  chassis.moveDistance(-6.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
   arm.setState(ABOVE_LOADING);
   chassis.turnToPoint(-24, -23, {.forwards = false}).waitUntilDone();
-  chassis
-      .moveDistance(-18, {.forwards = false, .voltMin = 50, .exitRange = 2, .driveClamping = false})
-      .waitUntilDone();
-  chassis.moveDistance(-14,
-                       {.forwards = false, .voltMax = 50, .exitRange = 1, .driveClamping = false});
-  chassis.waitUntilDistance(11);
+  chassis.moveDistance(-18, {.forwards = false, .voltMin = 50, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .exitRange = 1});
+  chassis.waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
 
   // turn and intake ring 9
-  chassis.turnToPoint(-24, -46, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -47, {.voltMax = 70, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-24, -46, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
   pros::delay(700);
 
   // drop goal M2
   toggle_clamp();
-  chassis.moveDistance(-6, {.forwards = false, .exitRange = 2, .driveClamping = false})
-      .waitUntilDone();
-  chassis.moveDistance(3.5, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(3.5, {.exitRange = 1}).waitUntilDone();
 
   // clamp onto goal M3 and score ring 9
   chassis.turnToHeading(273, {.exitRange = 1}).waitUntilDone();
@@ -412,14 +407,15 @@ void positive_safe() {
   pros::delay(300);
   chassis.moveDistance(5, {.exitRange = 2}).waitUntilDone();
 
-  chassis.turnToPoint(-30, -56, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
-  chassis.moveToPoint(-30, -56, {.voltMin = 60, .exitRange = 3, .driveClamping = false})
+  chassis.turnToPoint(-36, -57, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-36, -57, {.voltMin = 40, .exitRange = 3, .driveClamping = false})
       .waitUntilDone();
-  chassis.moveToPoint(-57, -52, {.exitRange = 1, .driveClamping = false}).waitUntilDone();
+  chassis.moveToPoint(-56, -52, {.voltMax = 60, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
 
   chassis.turnToHeading(215, {.exitRange = 2, .turnClamping = false}).waitUntilDone();
   intake.setDirection(REVERSE);
-  chassis.move(50);
+  chassis.move(45);
   pros::delay(700);
   chassis.move(0);
   pros::delay(100);
