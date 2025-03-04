@@ -164,7 +164,7 @@ void positive_rush_red() {
   if (withAllianceStake) {
     arm.setState(IDLE_UP);
   }
-  chassis.moveToPoint(-12, -57, {.voltMax = 100, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-12, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
