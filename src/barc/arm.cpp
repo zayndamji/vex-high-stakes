@@ -17,7 +17,7 @@ float armPosition[] = {
     81,  // ABOVE_LOADING
     161, // ABOVE_SCORING_ALLIANCE,
     261, // LOWEST_POSITION
-    144  // TOP_OF_NEUTRAL
+    145  // TOP_OF_NEUTRAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
@@ -122,8 +122,8 @@ void Arm::moveArm() {
   double diffToStartPLoop = 40.0;
   double maxVoltage = 60;
   if (state != LOADING) {
-    diffToStartPLoop = 70.0;
-    maxVoltage = 100;
+    diffToStartPLoop = 80.0;
+    maxVoltage = 90;
   }
   double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
   speed = std::clamp(speed, -maxVoltage, maxVoltage);
