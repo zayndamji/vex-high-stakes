@@ -234,15 +234,27 @@ void negative_safe() {
     }
   } else {
     if (matchType == QUALS) {
-      // touch ladder
-      chassis.turnToPoint(-24, 16, {.forwards = false, .exitRange = 1}).waitUntilDone();
-      pros::delay(400);
-      chassis.moveToPoint(-24, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
-      arm.setState(IDLE_DOWN);
-      chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
-      chassis.move(50);
-      pros::delay(400);
-      chassis.move(0);
+      if (color == RED) {
+        // touch ladder
+        chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+        pros::delay(400);
+        chassis.moveToPoint(-24, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
+        arm.setState(IDLE_DOWN);
+        chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
+        chassis.move(50);
+        pros::delay(400);
+        chassis.move(0);
+      } else {
+        // touch ladder
+        chassis.moveToPoint(-48, 48, {.forwards = false, .exitRange = 1}).waitUntilDone();
+        pros::delay(600);
+        arm.setState(IDLE_DOWN);
+        chassis.moveToPoint(-26, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
+        chassis.turnToHeading(180, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+        chassis.move(50);
+        pros::delay(400);
+        chassis.move(0);
+      }
     } else {
     }
   }
