@@ -7,17 +7,17 @@
 using namespace barc;
 
 float armPosition[] = {
-    2,   // IDLE_DOWN
-    32,  // LOADING
-    34,  // LOADING_FROM_TOP
-    161, // SCORING_NEUTRAL
-    221, // KNOCKING_OVER
-    205, // SCORING_ALLIANCE
-    101, // IDLE_UP
-    81,  // ABOVE_LOADING
-    161, // ABOVE_SCORING_ALLIANCE,
-    261, // LOWEST_POSITION
-    145  // TOP_OF_NEUTRAL
+    2,    // IDLE_DOWN
+    33,   // LOADING
+    34.5, // LOADING_FROM_TOP
+    161,  // SCORING_NEUTRAL
+    221,  // KNOCKING_OVER
+    205,  // SCORING_ALLIANCE
+    101,  // IDLE_UP
+    81,   // ABOVE_LOADING
+    161,  // ABOVE_SCORING_ALLIANCE,
+    261,  // LOWEST_POSITION
+    145   // TOP_OF_NEUTRAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
