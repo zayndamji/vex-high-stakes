@@ -397,12 +397,12 @@ void positive_safe() {
   // clamp onto goal M3 and score ring 9
   chassis.turnToHeading(273, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-9, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(6.5);
+  chassis.moveDistance(-10, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
+      .waitUntilDistance(7.5);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(300);
-  chassis.moveDistance(5, {.exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(6, {.exitRange = 2}).waitUntilDone();
 
   chassis.turnToPoint(-36, -57, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveToPoint(-36, -57, {.voltMin = 40, .exitRange = 3, .driveClamping = false})
