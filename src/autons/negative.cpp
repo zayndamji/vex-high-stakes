@@ -153,11 +153,11 @@ void negative_safe() {
 
   arm.setState(ABOVE_SCORING_ALLIANCE);
   pros::delay(200);
-  chassis.moveDistance(6.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  chassis.moveDistance(7, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   arm.setState(SCORING_ALLIANCE);
   pros::delay(400);
 
-  chassis.moveDistance(-6.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-7, {.forwards = false, .exitRange = 1}).waitUntilDone();
   arm.setState(ABOVE_LOADING);
   chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-18, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
@@ -167,7 +167,7 @@ void negative_safe() {
   chassis.waitUntilDone();
 
   // intake ring 2
-  chassis.turnToHeading(37, {.voltMax = 80, .exitRange = 0.5}).waitUntilDone();
+  chassis.turnToHeading(37, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
   intake.setDirection(FORWARDS);
   chassis
