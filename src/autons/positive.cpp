@@ -157,14 +157,25 @@ void positive_rush_red() {
   intake.setDirection(FORWARDS);
   pros::delay(400);
 
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  // chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  // intake.setDirection(STOPPED);
+  // chassis.turnToPoint(-12, -56, {.exitRange = 1}).waitUntilDone();
+  // intake.setDirection(FORWARDS);
+  // if (withAllianceStake) {
+  //   arm.setState(IDLE_UP);
+  // }
+  // chassis.moveToPoint(-12, -56, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+
+  chassis.moveDistance(-6, {.forwards = false, .exitRange = 1, .driveClamping = false})
+      .waitUntilDone();
+  chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+  arm.setState(IDLE_DOWN);
+  chassis.moveDistance(45, {.exitRange = 4, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.turnToPoint(-12, -56, {.exitRange = 1}).waitUntilDone();
-  intake.setDirection(FORWARDS);
-  if (withAllianceStake) {
-    arm.setState(IDLE_UP);
-  }
-  chassis.moveToPoint(-12, -56, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.move(50);
+  pros::delay(500);
+  chassis.move(0);
 
   if (withAllianceStake) {
     chassis.turnToHeading(140, {.exitRange = 1}).waitUntilDone();
@@ -397,12 +408,12 @@ void positive_safe() {
   // clamp onto goal M3 and score ring 9
   chassis.turnToHeading(273, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(-10, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
-      .waitUntilDistance(7.5);
+  chassis.moveDistance(-11, {.forwards = false, .voltMax = 40, .voltMin = 5, .exitRange = 2})
+      .waitUntilDistance(8.5);
   toggle_clamp();
   chassis.waitUntilDone();
   pros::delay(300);
-  chassis.moveDistance(6, {.exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(7, {.exitRange = 2}).waitUntilDone();
 
   chassis.turnToPoint(-36, -57, {.exitRange = 1, .turnClamping = false}).waitUntilDone();
   chassis.moveToPoint(-36, -57, {.voltMin = 40, .exitRange = 3, .driveClamping = false})
