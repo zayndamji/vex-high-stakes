@@ -3,9 +3,9 @@
 
 AllianceColor color = barc::RED;
 AutonType autonType = NEGATIVE;
-MatchType matchType = SKILLS;
+MatchType matchType = ELIMS;
 RiskLevel riskLevel = SAFE;
-bool withAllianceStake = false;
+bool withAllianceStake = true;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
