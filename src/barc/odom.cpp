@@ -95,7 +95,7 @@ void Odometry::update() {
   odomPose.y += localX * sin(avgHeading);
   odomPose.theta = heading;
 
-  updateUsingDistance();
+  // updateUsingDistance();
   // distance.updateOdometry(getPose());
 
   // if (j == 100) {
