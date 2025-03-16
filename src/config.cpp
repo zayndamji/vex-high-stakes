@@ -3,7 +3,7 @@
 
 AllianceColor color = barc::RED;
 AutonType autonType = NEGATIVE;
-MatchType matchType = ELIMS;
+MatchType matchType = SKILLS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = true;
 
@@ -59,25 +59,25 @@ DistanceOdometry rightDistanceOdometry{right_distance, 90, 24.125, 6.25};
 Odometry twoWheelOdometry{
     verticalWheel, horizontalWheel, imu, {&leftDistanceOdometry, &rightDistanceOdometry}};
 
-PID lateralPID = {9.5, 0, 50};
+PID lateralPID = {10.5, 0, 44};
 PID curvePID{3, 0, 9};
-PID angularPID{1.7, 0, 10.5};
+PID angularPID{1.7, 0, 8};
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees
     200, // small error range timeout, in milliseconds
 };
 ExitCondition angularLargeExit{
-    5,  // large error range, in degrees
+    10, // large error range, in degrees
     300 // large error range timeout, in milliseconds
 };
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
 
-const float trackWidth = 12.25;
-const float wheelDiameter = 3.25;
+const float trackWidth = 12.375;
+const float wheelDiameter = 2.75;
 const float rpm = 450;
-const float slew = 10;
+const float slew = 15;
 
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
@@ -113,7 +113,7 @@ pros::MotorGroup armMotors{
 pros::Rotation armRotation{ARM_ROTATION_PORT};
 Arm arm{armMotors, armRotation, intake};
 
-#define CLAMP_PORT 'G'
+#define CLAMP_PORT 'F'
 
 pros::adi::Pneumatics clamp{CLAMP_PORT, false};
 bool clamp_enabled = false;
@@ -125,7 +125,7 @@ void toggle_clamp(bool enabled) {
   clamp.set_value(enabled);
 }
 
-#define DOINKER_PORT 'H'
+#define DOINKER_PORT 'G'
 
 pros::adi::Pneumatics doinker{DOINKER_PORT, false};
 bool doinker_enabled = false;
