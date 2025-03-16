@@ -95,6 +95,20 @@ void autonomous() {
   arm.setTaskEnabled(true);
   arm.setEnabled(true);
 
+  // testing drive around field
+  // chassis.moveToPoint(0, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.turnToPoint(96, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.moveToPoint(96, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.turnToPoint(96, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.moveToPoint(96, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.turnToPoint(0, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.moveToPoint(0, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // chassis.turnToHeading(0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
+  // pros::delay(1000);
+  // printf("%lf, %lf, %lf\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
+  //        twoWheelOdometry.getPose().theta);
+  // return;
+
   // testing basic movement
   // for (int i = 0; i < 3; i++) {
   //   chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
