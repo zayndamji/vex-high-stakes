@@ -7,17 +7,17 @@
 using namespace barc;
 
 float armPosition[] = {
-    2,    // IDLE_DOWN
-    34,   // LOADING
-    36.5, // LOADING_FROM_TOP
-    161,  // SCORING_NEUTRAL
-    230,  // KNOCKING_OVER
-    215,  // SCORING_ALLIANCE
-    101,  // IDLE_UP
-    81,   // ABOVE_LOADING
-    161,  // ABOVE_SCORING_ALLIANCE,
-    261,  // LOWEST_POSITION
-    145   // TOP_OF_NEUTRAL
+    2,   // IDLE_DOWN
+    31,  // LOADING
+    31,  // LOADING_FROM_TOP
+    156, // SCORING_NEUTRAL
+    220, // KNOCKING_OVER
+    204, // SCORING_ALLIANCE
+    100, // IDLE_UP
+    80,  // ABOVE_LOADING
+    160, // ABOVE_SCORING_ALLIANCE,
+    260, // LOWEST_POSITION
+    143  // TOP_OF_NEUTRAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
@@ -119,16 +119,15 @@ void Arm::moveArm() {
 
   double diff = currentPosition - aimedPosition;
 
-  double diffToStartPLoop = 40.0;
-  double maxVoltage = 60;
+  double diffToStartPLoop = 50.0;
+  int maxVoltage = 70;
   if (state != LOADING) {
-    diffToStartPLoop = 80.0;
-    maxVoltage = 90;
+    diffToStartPLoop = 70.0;
+    maxVoltage = 127;
   }
   double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
-  speed = std::clamp(speed, -maxVoltage, maxVoltage);
 
-  double exitRange = 1.0;
+  double exitRange = 0.5;
   if (state != LOADING) {
     exitRange = 3.0;
   }
