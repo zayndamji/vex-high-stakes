@@ -137,6 +137,137 @@ void negative_rush() {
 
 void negative_safe() {
   // -7 X, -7 Y, 270 deg
+  // -2.7 X, 5.7 Y, -58 deg
+  if (color == RED) {
+    twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
+                              24 - 7 + twoWheelOdometry.getPose().x,
+                              270 + twoWheelOdometry.getPose().theta},
+                             false);
+  } else {
+    // 1.7 X, -1 Y, 41.6 deg
+    twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
+                              24 - 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
+                             false);
+  }
+
+  arm.setState(SCORING_ALLIANCE);
+  chassis.moveDistance(2, {.exitRange = 1});
+  pros::delay(500);
+  chassis.waitUntilDone();
+
+  chassis.moveToPoint(-35, 24, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
+  arm.setState(ABOVE_LOADING);
+  chassis.moveToPoint(-19, 24.5, {.forwards = false, .voltMax = 70, .exitRange = 1});
+  chassis.waitUntilDistance(10);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  chassis.turnToPoint(-6, 46, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis.moveToPoint(-10.5, 40, {.voltMin = 70, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-9, 56.5, {.exitRange = 1}).waitUntilDone();
+
+  chassis.moveToPoint(-18, 32, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-55.5, 55.5, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
+
+  intake.setDirection(REVERSE);
+  chassis.move(50);
+  pros::delay(400);
+  chassis.move(0);
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  intake.setDirection(REVERSE);
+  chassis.move(50);
+  pros::delay(400);
+  chassis.move(0);
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  intake.setDirection(REVERSE);
+  chassis.move(50);
+  pros::delay(400);
+  chassis.move(0);
+  pros::delay(100);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  chassis.turnToPoint(-50, 24, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50, 24, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(180, {.exitRange = 1}).waitUntilDone();
+
+  return;
+
+  if (withAllianceStake) {
+    chassis.moveToPoint(-51, 30, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+    chassis.turnToHeading(180, {.voltMax = 70, .exitRange = 1}).waitUntilDone();
+    chassis
+        .moveDistance(11, {.voltMin = 30, .exitRange = 2}, twoWheelOdometry.getPose().x,
+                      twoWheelOdometry.getPose().y, 180)
+        .waitUntilDone();
+    chassis.moveDistance(7, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
+    pros::delay(400);
+    chassis.moveDistance(14, {.voltMax = 60, .exitRange = 2}).waitUntilDone();
+    if (matchType == QUALS) {
+      chassis.moveToPoint(-48, 2, {.forwards = false, .exitRange = 2}).waitUntilDone();
+      chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
+      chassis.move(60);
+      pros::delay(500);
+      chassis.move(0);
+    } else {
+      // move back from alliance stake
+      // chassis.moveToPoint(-48, 12, {.exitRange = 2}).waitUntilDone();
+      // pros::delay(1000);
+      // arm.setState(IDLE_DOWN);
+
+      // drive to other sides
+      // chassis.turnToPoint(-56, -56, {.exitRange = 1}).waitUntilDone();
+      // chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+      // chassis.moveToPoint(-56, -56, {.exitRange = 2});
+      // chassis.waitUntilDistance(20);
+      // intake.setDirection(STOPPED);
+      // arm.setState(IDLE_DOWN);
+      // chassis.waitUntilDone();
+    }
+  } else {
+    if (matchType == QUALS) {
+      if (color == RED) {
+        // touch ladder
+        chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+        pros::delay(400);
+        chassis.moveToPoint(-24, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
+        arm.setState(IDLE_DOWN);
+        chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
+        chassis.move(50);
+        pros::delay(400);
+        chassis.move(0);
+      } else {
+        // touch ladder
+        chassis.moveToPoint(-48, 48, {.forwards = false, .exitRange = 1}).waitUntilDone();
+        pros::delay(600);
+        arm.setState(IDLE_DOWN);
+        chassis.moveToPoint(-26, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
+        chassis.turnToHeading(180, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+        chassis.move(50);
+        pros::delay(400);
+        chassis.move(0);
+      }
+    } else {
+    }
+  }
+}
+
+void negative_safe_old() {
+  // -7 X, -7 Y, 270 deg
   // -1.7 X, -1 Y, -45 deg (1 X, -1.7 Y)
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
@@ -261,7 +392,7 @@ void negative_safe() {
   }
 }
 
-void negative_safe_old() {
+void negative_safe_older() {
   // -7 X, -7 Y, 270 deg
   // -1.7 X, -1 Y, -45 deg (1 X, -1.7 Y)
   if (color == RED) {
