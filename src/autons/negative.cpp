@@ -156,21 +156,22 @@ void negative_safe() {
   pros::delay(500);
   chassis.waitUntilDone();
 
-  chassis.moveToPoint(-35, 24, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37, 23, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
   arm.setState(ABOVE_LOADING);
-  chassis.moveToPoint(-19, 24.5, {.forwards = false, .voltMax = 70, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.moveToPoint(-22, 24, {.forwards = false, .voltMax = 70, .exitRange = 1});
+  chassis.waitUntilDistance(9);
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToPoint(-6, 46, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(28, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-10.5, 40, {.voltMin = 70, .exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(-9, 56.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10, 43, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-9, 54, {.exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-9, 54, {.exitRange = 1}).waitUntilDone();
 
-  chassis.moveToPoint(-18, 32, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, 48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-55.5, 55.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-16, 36, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-56.5, 56.5, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
 
   intake.setDirection(REVERSE);
@@ -180,7 +181,7 @@ void negative_safe() {
   pros::delay(100);
   intake.setDirection(FORWARDS);
   pros::delay(600);
-  chassis.moveDistance(-5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
   intake.setDirection(REVERSE);
   chassis.move(50);
@@ -197,12 +198,19 @@ void negative_safe() {
   chassis.move(0);
   pros::delay(100);
   intake.setDirection(FORWARDS);
-  pros::delay(600);
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  pros::delay(450);
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
 
-  chassis.turnToPoint(-50, 24, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50, 24, {.exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(180, {.exitRange = 1}).waitUntilDone();
+  if (withAllianceStake) {
+    chassis.turnToPoint(-52, 18, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-52, 18, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-48, 2, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    pros::delay(200);
+    chassis.moveToPoint(-48, -12, {.exitRange = 1}).waitUntilDone();
+    pros::delay(600);
+    intake.setDirection(STOPPED);
+  } else {
+  }
 
   return;
 
