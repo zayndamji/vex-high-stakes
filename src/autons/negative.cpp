@@ -144,7 +144,7 @@ void negative_safe() {
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 1.7 X, -1 Y, 41.6 deg
+    // 2.7 X, 5.7 Y, 58 deg
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
