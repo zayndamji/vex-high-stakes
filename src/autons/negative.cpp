@@ -137,14 +137,14 @@ void negative_rush() {
 
 void negative_safe() {
   // -7 X, -7 Y, 270 deg
-  // -2.7 X, 5.7 Y, -58 deg
+  // -2.7 X, 5.7 Y, -58.5 deg
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               24 - 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // 2.7 X, 5.7 Y, 58 deg
+    // 2.7 X, 5.7 Y, 58.5 deg
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               24 - 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
