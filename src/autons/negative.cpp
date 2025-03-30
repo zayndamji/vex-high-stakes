@@ -175,31 +175,13 @@ void negative_safe() {
   chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
 
   intake.setDirection(REVERSE);
-  chassis.move(50);
-  pros::delay(400);
-  chassis.move(0);
-  pros::delay(100);
+  chassis.move(30);
+  pros::delay(800);
   intake.setDirection(FORWARDS);
   pros::delay(600);
-  chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
-  intake.setDirection(REVERSE);
-  chassis.move(50);
-  pros::delay(400);
-  chassis.move(0);
-  pros::delay(100);
-  intake.setDirection(FORWARDS);
-  pros::delay(600);
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
-
-  intake.setDirection(REVERSE);
-  chassis.move(50);
-  pros::delay(400);
-  chassis.move(0);
-  pros::delay(100);
-  intake.setDirection(FORWARDS);
-  pros::delay(450);
-  chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
+  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToPoint(-52, 18, {.exitRange = 1}).waitUntilDone();
