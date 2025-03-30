@@ -8,13 +8,13 @@ using namespace barc;
 
 float armPosition[] = {
     2,   // IDLE_DOWN
-    31,  // LOADING
-    31,  // LOADING_FROM_TOP
+    28,  // LOADING
+    28,  // LOADING_FROM_TOP
     156, // SCORING_NEUTRAL
     220, // KNOCKING_OVER
     204, // SCORING_ALLIANCE
     100, // IDLE_UP
-    80,  // ABOVE_LOADING
+    115, // ABOVE_LOADING
     160, // ABOVE_SCORING_ALLIANCE,
     260, // LOWEST_POSITION
     143  // TOP_OF_NEUTRAL
