@@ -262,6 +262,10 @@ void opcontrol() {
       toggle_doinker();
     }
 
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+      toggle_yoinker();
+    }
+
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
       bool newState = !intake.getColorSortEnabled();
       intake.setTaskEnabled(newState);
@@ -299,9 +303,9 @@ void opcontrol() {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       arm.setEnabled(false);
       arm.move(127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      arm.setEnabled(false);
-      arm.move(-127);
+      // } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      //   arm.setEnabled(false);
+      //   arm.move(-127);
     } else {
       if (!arm.isEnabled()) {
         arm.move(0);

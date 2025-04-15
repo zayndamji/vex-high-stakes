@@ -148,3 +148,15 @@ void toggle_odom_lift(bool enabled) {
   odom_lift_enabled = enabled;
   odom_lift.set_value(enabled);
 }
+
+#define YOINKER_PORT 'H'
+
+pros::adi::Pneumatics yoinker{YOINKER_PORT, false};
+bool yoinker_enabled = false;
+
+void toggle_yoinker() { toggle_yoinker(!yoinker_enabled); }
+
+void toggle_yoinker(bool enabled) {
+  yoinker_enabled = enabled;
+  yoinker.set_value(enabled);
+}
