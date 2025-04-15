@@ -293,7 +293,7 @@ void opcontrol() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
       arm.setEnabled(true);
-      arm.setState(ABOVE_LOADING);
+      arm.setState(barc::ABOVE_LOADING);
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
