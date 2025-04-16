@@ -7,6 +7,21 @@
 #include "pros/rtos.hpp"
 
 void positive_rush_red() {
+  // -24 - 24 - 7 X, -24 + 1 Y, 270 deg
+  twoWheelOdometry.setPose({-48 - 7, -24 + 1, 270 + twoWheelOdometry.getPose().theta}, false);
+  arm.setState(TOP_OF_NEUTRAL);
+
+  chassis.moveToPoint(-32, -24, {.forwards = false, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-22, -24, {.forwards = false, .voltMax = 40, .exitRange = 1});
+  chassis.waitUntilDistance(7);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  chassis.turnToPoint(5, -5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
+}
+
+void positive_rush_red_no_middle() {
   // -24 - 24 - 7 X, -48 - 7 Y, 90 deg
   // 30.3 X, 2.3 Y, -20 deg
   twoWheelOdometry.setPose({-48 - 7 + 2.3, -24 - 7 - 30.3, 90 + twoWheelOdometry.getPose().theta},
