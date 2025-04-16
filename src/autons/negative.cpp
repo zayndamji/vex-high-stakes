@@ -1,3 +1,4 @@
+#include "barc/exitCondition.hpp"
 #include "barc/intake.hpp"
 #include "config.hpp"
 #include "main.h"
@@ -165,14 +166,16 @@ void negative_safe() {
 
   chassis.turnToHeading(28, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-10, 43, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(-9, 54, {.exitRange = 4}).waitUntilDone();
-  chassis.moveToPoint(-9, 54, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-11, 43, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-10, 54, {.exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-10, 54, {.exitRange = 1}).waitUntilDone();
 
   chassis.moveToPoint(-16, 36, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
+  toggle_yoinker();
   chassis.moveToPoint(-56.5, 56.5, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
+  pros::delay(200);
 
   intake.setDirection(REVERSE);
   chassis.move(30);
@@ -184,14 +187,33 @@ void negative_safe() {
   chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
-    chassis.turnToPoint(-52, 18, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-52, 18, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-49, 18, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-49, 18, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-48, 2, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-    pros::delay(200);
-    chassis.moveToPoint(-48, -12, {.exitRange = 1}).waitUntilDone();
-    pros::delay(600);
-    intake.setDirection(STOPPED);
+    pros::delay(500);
+
+    if (matchType == QUALS) {
+      chassis.moveToPoint(-48, -13, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-24, 28, {.forwards = false, .exitRange = 1}).waitUntilDone();
+      chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-24, 0, {.voltMax = 40, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+    } else {
+      chassis.moveToPoint(-48, -10, {.voltMin = 40, .exitRange = 1}).waitUntilDone();
+      if (color == RED) {
+        toggle_doinker();
+        chassis.moveToPoint(-64, -48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
+        chassis.move(50);
+        pros::delay(300);
+        chassis.turnToHeading(70, {.voltMin = 127, .exitRange = 5}).waitUntilDone();
+      }
+    }
   } else {
+    if (matchType == QUALS) {
+      chassis.turnToPoint(-24, 26, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-24, 26, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+      chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-24, 0, {.voltMax = 40, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+    }
   }
 
   return;
