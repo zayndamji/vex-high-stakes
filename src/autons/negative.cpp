@@ -215,67 +215,6 @@ void negative_safe() {
       chassis.moveToPoint(-24, 0, {.voltMax = 40, .exitRange = 1, .timeout = 1000}).waitUntilDone();
     }
   }
-
-  return;
-
-  if (withAllianceStake) {
-    chassis.moveToPoint(-51, 30, {.forwards = false, .exitRange = 1}).waitUntilDone();
-
-    chassis.turnToHeading(180, {.voltMax = 70, .exitRange = 1}).waitUntilDone();
-    chassis
-        .moveDistance(11, {.voltMin = 30, .exitRange = 2}, twoWheelOdometry.getPose().x,
-                      twoWheelOdometry.getPose().y, 180)
-        .waitUntilDone();
-    chassis.moveDistance(7, {.voltMax = 30, .exitRange = 2}).waitUntilDone();
-    pros::delay(400);
-    chassis.moveDistance(14, {.voltMax = 60, .exitRange = 2}).waitUntilDone();
-    if (matchType == QUALS) {
-      chassis.moveToPoint(-48, 2, {.forwards = false, .exitRange = 2}).waitUntilDone();
-      chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
-      chassis.move(60);
-      pros::delay(500);
-      chassis.move(0);
-    } else {
-      // move back from alliance stake
-      // chassis.moveToPoint(-48, 12, {.exitRange = 2}).waitUntilDone();
-      // pros::delay(1000);
-      // arm.setState(IDLE_DOWN);
-
-      // drive to other sides
-      // chassis.turnToPoint(-56, -56, {.exitRange = 1}).waitUntilDone();
-      // chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-      // chassis.moveToPoint(-56, -56, {.exitRange = 2});
-      // chassis.waitUntilDistance(20);
-      // intake.setDirection(STOPPED);
-      // arm.setState(IDLE_DOWN);
-      // chassis.waitUntilDone();
-    }
-  } else {
-    if (matchType == QUALS) {
-      if (color == RED) {
-        // touch ladder
-        chassis.turnToPoint(-24, 24, {.forwards = false, .exitRange = 1}).waitUntilDone();
-        pros::delay(400);
-        chassis.moveToPoint(-24, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
-        arm.setState(IDLE_DOWN);
-        chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
-        chassis.move(50);
-        pros::delay(400);
-        chassis.move(0);
-      } else {
-        // touch ladder
-        chassis.moveToPoint(-48, 48, {.forwards = false, .exitRange = 1}).waitUntilDone();
-        pros::delay(600);
-        arm.setState(IDLE_DOWN);
-        chassis.moveToPoint(-26, 24, {.forwards = false, .exitRange = 2}).waitUntilDone();
-        chassis.turnToHeading(180, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-        chassis.move(50);
-        pros::delay(400);
-        chassis.move(0);
-      }
-    } else {
-    }
-  }
 }
 
 void solo_awp() {
