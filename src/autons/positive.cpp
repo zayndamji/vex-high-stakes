@@ -6,22 +6,68 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
-void positive_rush_red_with_middle() {
-  // -24 - 24 - 7 X, -24 + 1 Y, 270 deg
-  twoWheelOdometry.setPose({-48 - 7, -24 + 1, 270 + twoWheelOdometry.getPose().theta}, false);
-  arm.setState(TOP_OF_NEUTRAL);
+void positive_rush_red() {
+  // -24 - 24 - 7 X, -24 + 2 Y, 270 deg
+  twoWheelOdometry.setPose({-48 - 7, -24 + 2, 270 + twoWheelOdometry.getPose().theta}, false);
+  arm.setState(IDLE_DOWN);
 
-  chassis.moveToPoint(-32, -24, {.forwards = false, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-22, -24, {.forwards = false, .voltMax = 40, .exitRange = 1});
-  chassis.waitUntilDistance(7);
+  chassis.moveToPoint(-34, -22, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, -22, {.forwards = false, .voltMax = 60, .exitRange = 1});
+  chassis.waitUntilDistance(8);
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToPoint(5, -5, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-4, 0, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(13, {.exitRange = 1}).waitUntilDone();
+  toggle_doinker();
+  pros::delay(300);
+
+  chassis.moveDistance(-21, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  toggle_doinker();
+  pros::delay(100);
+  chassis.turnToHeading(48, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
+
+  chassis.turnToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+
+  chassis.turnToPoint(-47.5, -52, {.exitRange = 1}).waitUntilDone();
+  toggle_yoinker();
+  chassis.moveToPoint(-47.5, -52, {.exitRange = 1}).waitUntilDone();
+
+  chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
+  pros::delay(200);
+  chassis.moveDistance(9, {.exitRange = 1}).waitUntilDone();
+  arm.setState(LOADING);
+
+  intake.setDirection(REVERSE);
+  chassis.move(30);
+  pros::delay(500);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  pros::delay(400);
+  arm.setState(IDLE_UP);
+  pros::delay(50);
+  intake.setDirection(FORWARDS);
+
+  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-11, -59, {.exitRange = 1}).waitUntilDone();
+  toggle_yoinker();
+  chassis.moveToPoint(-11, -59, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+
+  if (withAllianceStake) {
+    chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
+    arm.setState(TOP_OF_NEUTRAL);
+    chassis.move(30);
+    pros::delay(500);
+    chassis.move(0);
+  }
 }
 
-void positive_rush_red() {
+void positive_rush_red_no_middle() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
   // -3.8 X, 2.4 Y, -20.5 deg
   if (color == RED) {
