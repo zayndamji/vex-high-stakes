@@ -54,3 +54,5 @@ extern pros::Rotation vertical;
 
 extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
+
+extern pros::MotorGroup intakeMotors;
