@@ -8,16 +8,16 @@ using namespace barc;
 
 float armPosition[] = {
     2,   // IDLE_DOWN
-    28,  // LOADING
-    28,  // LOADING_FROM_TOP
-    156, // SCORING_NEUTRAL
-    220, // KNOCKING_OVER
-    204, // SCORING_ALLIANCE
-    100, // IDLE_UP
-    115, // ABOVE_LOADING
-    160, // ABOVE_SCORING_ALLIANCE,
-    260, // LOWEST_POSITION
-    143  // TOP_OF_NEUTRAL
+    25,  // LOADING
+    24,  // LOADING_FROM_TOP
+    153, // SCORING_NEUTRAL
+    217, // KNOCKING_OVER
+    201, // SCORING_ALLIANCE
+    97,  // IDLE_UP
+    112, // ABOVE_LOADING
+    157, // ABOVE_SCORING_ALLIANCE,
+    257, // LOWEST_POSITION
+    140  // TOP_OF_NEUTRAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)
