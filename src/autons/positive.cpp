@@ -32,9 +32,9 @@ void positive_rush_red() {
   chassis.turnToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(-47.5, -52, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-48, -52, {.exitRange = 1}).waitUntilDone();
   toggle_yoinker();
-  chassis.moveToPoint(-47.5, -52, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, -52, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
   pros::delay(200);
@@ -48,8 +48,10 @@ void positive_rush_red() {
   pros::delay(600);
   chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
   pros::delay(400);
+  intake.setDirection(STOPPED);
+  pros::delay(100);
   arm.setState(IDLE_UP);
-  pros::delay(50);
+  pros::delay(100);
   intake.setDirection(FORWARDS);
 
   chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
