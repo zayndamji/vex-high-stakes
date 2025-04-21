@@ -2,6 +2,7 @@
 #include "autons.h"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
+#include "config.hpp"
 #include "pros/motors.h"
 
 using namespace barc;
@@ -57,6 +58,12 @@ void Arm::setState(ArmState state) {
   } else if ((state == LOADING || state == LOADING_FROM_TOP) &&
              armPosition[this->state] < armPosition[state]) {
     state = LOADING;
+  }
+
+  if (state == LOADING_FROM_TOP || state == LOADING || state == IDLE_DOWN) {
+    if (yoinker_enabled) {
+      toggle_yoinker();
+    }
   }
 
   this->state = state;
