@@ -33,7 +33,7 @@ void positive_rush_red() {
   chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToPoint(-48, -52, {.exitRange = 1}).waitUntilDone();
-  toggle_yoinker();
+  // toggle_yoinker();
   chassis.moveToPoint(-48, -52, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
@@ -57,7 +57,7 @@ void positive_rush_red() {
   chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-8, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(-11, -59, {.exitRange = 1}).waitUntilDone();
-  toggle_yoinker();
+  // toggle_yoinker();
   chassis.moveToPoint(-11, -59, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
