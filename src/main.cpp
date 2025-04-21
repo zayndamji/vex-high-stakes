@@ -263,6 +263,10 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      if (!yoinker_enabled) {
+        arm.setState(barc::SCORING_NEUTRAL);
+      }
+
       toggle_yoinker();
     }
 

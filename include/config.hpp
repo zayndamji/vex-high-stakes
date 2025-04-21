@@ -40,6 +40,7 @@ void toggle_doinker(bool enabled);
 void toggle_odom_lift();
 void toggle_odom_lift(bool enabled);
 
+extern bool yoinker_enabled;
 void toggle_yoinker();
 void toggle_yoinker(bool enabled);
 
