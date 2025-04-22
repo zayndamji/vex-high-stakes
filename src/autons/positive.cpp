@@ -6,7 +6,7 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
-void positive_rush_red() {
+void positive_safe_elims() {
   // -24 - 24 - 7 X, -24 + 2 Y, 270 deg
   twoWheelOdometry.setPose({-48 - 7, -24 + 2, 270 + twoWheelOdometry.getPose().theta}, false);
   arm.setState(IDLE_DOWN);
@@ -69,7 +69,7 @@ void positive_rush_red() {
   }
 }
 
-void positive_rush_red_no_middle() {
+void positive_rush_red() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
   // -3.8 X, 2.4 Y, -20.5 deg
   if (color == RED) {
