@@ -207,10 +207,12 @@ void autonomous() {
     solo_awp();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
     negative_rush();
-  } else if (autonType == POSITIVE && riskLevel == RUSH && color == RED) {
-    positive_rush_red();
-  } else if (autonType == POSITIVE && riskLevel == RUSH && color == BLUE) {
-    positive_rush_blue();
+  } else if (autonType == POSITIVE && riskLevel == RUSH) {
+    positive_rush();
+    // } else if (autonType == POSITIVE && riskLevel == RUSH && color == RED) {
+    //   positive_rush_red();
+    // } else if (autonType == POSITIVE && riskLevel == RUSH && color == BLUE) {
+    //   positive_rush_blue();
   } else if (autonType == NEGATIVE && riskLevel == SAFE) {
     negative_safe();
   } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == QUALS) {

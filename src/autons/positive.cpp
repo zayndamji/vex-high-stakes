@@ -69,6 +69,10 @@ void positive_safe_elims() {
   }
 }
 
+void positive_rush() {
+  //
+}
+
 void positive_rush_red() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
   // -3.8 X, 2.4 Y, -20.5 deg
