@@ -35,6 +35,7 @@ void Arm::setState(ArmState state) {
   logMessage(TRACE, "%d, %d, %f, %f\n", this->state, state, armPosition[state],
              armPosition[this->state]);
 
+  /*
   // run intake reverse when moving from loading position to any higher position
   if ((this->state == LOADING || this->state == LOADING_FROM_TOP) &&
       armPosition[state] > armPosition[this->state]) {
@@ -42,18 +43,15 @@ void Arm::setState(ArmState state) {
     intake.setDirection(REVERSE);
     if (!intake.getTaskEnabled())
       intake.move();
-    // if (matchType == SKILLS) {
-    //   pros::delay(80);
-    // } else {
     pros::delay(40);
-    // }
     intake.setDirection(STOPPED);
     if (!intake.getTaskEnabled())
       intake.move();
   }
+  */
 
-  else if ((state == LOADING || state == LOADING_FROM_TOP) &&
-           armPosition[this->state] > armPosition[state]) {
+  if ((state == LOADING || state == LOADING_FROM_TOP) &&
+      armPosition[this->state] > armPosition[state]) {
     state = LOADING_FROM_TOP;
   } else if ((state == LOADING || state == LOADING_FROM_TOP) &&
              armPosition[this->state] < armPosition[state]) {
