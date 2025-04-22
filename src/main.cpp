@@ -216,7 +216,7 @@ void autonomous() {
   } else if (autonType == NEGATIVE && riskLevel == SAFE) {
     negative_safe();
   } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == QUALS) {
-    positive_safe();
+    positive_safe_quals();
   } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS) {
     positive_safe_elims();
   }
