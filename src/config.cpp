@@ -3,7 +3,7 @@
 
 AllianceColor color = barc::RED;
 AutonType autonType = POSITIVE;
-MatchType matchType = QUALS;
+MatchType matchType = ELIMS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = true;
 
