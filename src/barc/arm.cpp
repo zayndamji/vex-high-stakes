@@ -18,7 +18,9 @@ float armPosition[] = {
     112, // ABOVE_LOADING
     157, // ABOVE_SCORING_ALLIANCE,
     257, // LOWEST_POSITION
-    140  // TOP_OF_NEUTRAL
+    140, // TOP_OF_NEUTRAL
+    165, // ABOVE_GOAL
+    210, // SCORING_GOAL
 };
 
 Arm::Arm(pros::MotorGroup &motors, pros::Rotation &rotation, barc::Intake &intake)

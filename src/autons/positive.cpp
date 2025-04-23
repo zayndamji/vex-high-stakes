@@ -132,7 +132,34 @@ void positive_safe_elims_old() {
 }
 
 void positive_rush() {
-  //
+  // -48 - 7 X, -24 - 7 Y, 90 deg
+  // -3.0 X, 3.0 Y, 20.5 deg
+  if (color == RED) {
+    twoWheelOdometry.setPose({-48 - 7 + twoWheelOdometry.getPose().y,
+                              -24 - 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
+                             false);
+  }
+  // else {
+  //   // 3.8 X, 2.4 Y, 20.5 deg
+  //   twoWheelOdometry.setPose({-48 - 7 + 2.4, -24 - 7 - 3.8, 270 +
+  //   twoWheelOdometry.getPose().theta},
+  //                            false);
+  // }
+
+  arm.setState(ABOVE_GOAL);
+  toggle_yoinker();
+
+  chassis.moveDistance(37, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  arm.setState(LOWEST_POSITION);
+  pros::delay(500);
+  toggle_yoinker();
+  pros::delay(500);
+
+  chassis.moveDistance(-30, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  toggle_yoinker();
+  arm.setState(IDLE_DOWN);
+  pros::delay(1000);
 }
 
 void positive_rush_red() {
