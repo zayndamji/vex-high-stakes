@@ -271,9 +271,12 @@ void solo_awp() {
   chassis.moveDistance(16, {.exitRange = 2}).waitUntilDone();
 
   // clamp onto other goal
+  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1});
+  pros::delay(200);
   intake.setDirection(STOPPED);
   intake.setColorSortEnabled(true);
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.waitUntilDone();
+
   chassis.moveDistance(-14, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
   chassis.moveDistance(-13, {.forwards = false, .voltMax = 40, .exitRange = 1});
   chassis.waitUntilDistance(10);
@@ -291,7 +294,7 @@ void solo_awp() {
   chassis.turnToPoint(-25, -14, {.exitRange = 1}).waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-  chassis.moveToPoint(-25, -14, {.voltMin = 100, .exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-25, -14, {.voltMin = 127, .exitRange = 3}).waitUntilDone();
   chassis.move(40);
   pros::delay(300);
   chassis.move(0);
