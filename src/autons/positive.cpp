@@ -359,14 +359,14 @@ void positive_rush_blue() {
 
 void positive_safe_quals() {
   // -7 X, -7 Y, 270 deg
-  // 2.5 X, 5.5 Y, 55 deg
+  // 2.5 X, 5.5 Y, 54.5 deg
   if (color == RED) {
     twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
                               -24 + 7 + twoWheelOdometry.getPose().x,
                               270 + twoWheelOdometry.getPose().theta},
                              false);
   } else {
-    // -2.5 X, 5.5 Y, -55 deg
+    // -2.5 X, 5.5 Y, -53.3 deg
     twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
                               -24 + 7 - twoWheelOdometry.getPose().x,
                               90 + twoWheelOdometry.getPose().theta},
@@ -385,36 +385,62 @@ void positive_safe_quals() {
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToHeading(27, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(13.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  if (color == RED) {
+    chassis.turnToHeading(27, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(13.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+  } else {
+    chassis.turnToHeading(55, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(12.25, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    chassis.turnToHeading(70, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  }
   toggle_doinker();
   pros::delay(300);
 
   chassis.moveDistance(-21, {.forwards = false, .exitRange = 1}).waitUntilDone();
   toggle_doinker();
   pros::delay(100);
-  chassis.turnToHeading(45, {.exitRange = 1}).waitUntilDone();
-  intake.setDirection(FORWARDS);
-  chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
+
+  if (color == RED) {
+    chassis.turnToHeading(45, {.exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
+    chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.turnToHeading(50, {.exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
+    chassis.moveDistance(14, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  }
 
   chassis.turnToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
-  // toggle_yoinker();
-  chassis.moveToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    chassis.turnToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.turnToPoint(-46, -51, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, -51, {.exitRange = 1}).waitUntilDone();
+  }
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
   pros::delay(200);
   chassis.moveDistance(8, {.exitRange = 1}).waitUntilDone();
 
-  intake.setDirection(REVERSE);
-  chassis.move(60);
-  pros::delay(800);
-  intake.setDirection(FORWARDS);
-  pros::delay(600);
-  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    intake.setDirection(REVERSE);
+    chassis.move(60);
+    pros::delay(800);
+    intake.setDirection(FORWARDS);
+    pros::delay(600);
+    chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  } else {
+    intake.setDirection(REVERSE);
+    chassis.move(60);
+    pros::delay(700);
+    intake.setDirection(FORWARDS);
+    pros::delay(500);
+  }
 
   chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
