@@ -22,7 +22,7 @@ void positive_safe_elims() {
                              false);
   }
 
-  chassis.moveDistance(40, {.voltMax = 80, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(39.5, {.exitRange = 2}).waitUntilDone();
   if (color == RED) {
     chassis.turnToHeading(40, {.exitRange = 2}).waitUntilDone();
     toggle_doinker();
@@ -38,8 +38,8 @@ void positive_safe_elims() {
   }
   chassis.turnToHeading(40, {.exitRange = 1, .timeout = 400}).waitUntilDone();
 
-  chassis.moveToPoint(-24, -24, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
-  chassis.waitUntilDistance(8.5);
+  chassis.moveToPoint(-25, -25, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
+  chassis.waitUntilDistance(9);
   toggle_clamp();
   chassis.waitUntilDone();
   // chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
@@ -100,6 +100,8 @@ void positive_safe_elims() {
     pros::delay(300);
     chassis.move(0);
   }
+
+  pros::delay(1000);
 }
 
 void positive_safe_elims_old() {
