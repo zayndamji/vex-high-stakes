@@ -207,7 +207,9 @@ void autonomous() {
     solo_awp();
   } else if (autonType == NEGATIVE && riskLevel == RUSH) {
     negative_rush();
-  } else if (autonType == POSITIVE && riskLevel == RUSH) {
+  } else if (autonType == POSITIVE && riskLevel == RUSH && matchType == QUALS) {
+    positive_quals_2_goal();
+  } else if (autonType == POSITIVE && riskLevel == RUSH && matchType == ELIMS) {
     positive_rush();
     // } else if (autonType == POSITIVE && riskLevel == RUSH && color == RED) {
     //   positive_rush_red();

@@ -2,9 +2,9 @@
 #include "main.h"
 
 AllianceColor color = barc::BLUE;
-AutonType autonType = AWP;
+AutonType autonType = POSITIVE;
 MatchType matchType = QUALS;
-RiskLevel riskLevel = SAFE;
+RiskLevel riskLevel = RUSH;
 bool withAllianceStake = true;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
