@@ -1,3 +1,4 @@
+#include "barc/arm.hpp"
 #include "barc/exitCondition.hpp"
 #include "barc/intake.hpp"
 #include "config.hpp"
@@ -218,6 +219,99 @@ void negative_safe() {
 }
 
 void solo_awp() {
+  // -7 X, -7 Y, 270 deg
+  // -2.7 X, 5.7 Y, -58 deg
+  if (color == RED) {
+    twoWheelOdometry.setPose({-48 - 7 - twoWheelOdometry.getPose().y,
+                              24 - 7 + twoWheelOdometry.getPose().x,
+                              270 + twoWheelOdometry.getPose().theta},
+                             false);
+  } else {
+    // 2.7 X, 5.7 Y, 58 deg
+    twoWheelOdometry.setPose({48 + 7 + twoWheelOdometry.getPose().y,
+                              24 - 7 - twoWheelOdometry.getPose().x,
+                              90 + twoWheelOdometry.getPose().theta},
+                             false);
+  }
+
+  arm.setState(SCORING_ALLIANCE);
+  chassis.moveDistance(2, {.exitRange = 1});
+  pros::delay(500);
+  chassis.waitUntilDone();
+
+  chassis.moveToPoint(-37, 23, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
+  arm.setState(barc::IDLE_DOWN);
+  chassis.moveToPoint(-22, 24, {.forwards = false, .voltMax = 70, .exitRange = 1});
+  chassis.waitUntilDistance(9);
+  toggle_clamp();
+  chassis.waitUntilDone();
+
+  chassis.turnToPoint(-24, 45, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(barc::FORWARDS);
+  chassis.moveToPoint(-24, 45, {.voltMin = 50, .exitRange = 2}).waitUntilDone();
+
+  chassis.moveToPoint(-54.5, 56.5, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
+
+  intake.setDirection(REVERSE);
+  chassis.move(35);
+  pros::delay(600);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  // drive towards alliance stake & intake stack
+  chassis.turnToPoint(-49, 24, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis
+      .moveToPoint(-49, 24,
+                   {
+                       .exitRange = 2,
+                   })
+      .waitUntilDone();
+  toggle_clamp();
+  chassis.turnToPoint(-48, 0, {.exitRange = 2}).waitUntilDone();
+  intake.setColorSortEnabled(false);
+  chassis.moveDistance(12, {.voltMin = 50, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(10, {.voltMax = 50, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(16, {.exitRange = 2}).waitUntilDone();
+  intake.setDirection(STOPPED);
+
+  // clamp onto other goal
+  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1});
+  intake.setColorSortEnabled(true);
+  chassis.waitUntilDone();
+
+  chassis.moveDistance(-14, {.forwards = false, .voltMin = 60, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-11.5, {.forwards = false, .voltMax = 60, .exitRange = 1});
+  chassis.waitUntilDistance(9);
+  toggle_clamp();
+  chassis.waitUntilDone();
+  intake.setDirection(FORWARDS);
+
+  // intake ring
+  chassis.turnToPoint(-25, -48, {.exitRange = 2}).waitUntilDone();
+  // arm.setState(IDLE_DOWN);
+  chassis.moveDistance(20, {.exitRange = 2}).waitUntilDone();
+
+  // touch ladder
+  chassis.turnToPoint(-25, -14, {.exitRange = 1});
+  pros::delay(100);
+  intake.setDirection(STOPPED);
+  chassis.waitUntilDone();
+  intake.setDirection(FORWARDS);
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+  chassis.moveToPoint(-25, -14, {.voltMin = 127, .exitRange = 3}).waitUntilDone();
+  chassis.move(50);
+  pros::delay(300);
+  chassis.move(0);
+  intake.setDirection(STOPPED);
+}
+
+void solo_awp_old() {
   // -7 X, -7 Y, 270 deg
   // -2.7 X, 5.7 Y, -58 deg
   if (color == RED) {
