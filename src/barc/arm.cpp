@@ -78,15 +78,15 @@ ArmState Arm::nextState() {
   case IDLE_DOWN:
     return LOADING;
   case LOADING:
-    return SCORING_NEUTRAL;
+    return ABOVE_LOADING;
   case LOADING_FROM_TOP:
+    return ABOVE_LOADING;
+  case ABOVE_LOADING:
     return SCORING_NEUTRAL;
   case SCORING_NEUTRAL:
     return KNOCKING_OVER;
   case KNOCKING_OVER:
     return KNOCKING_OVER;
-  case ABOVE_LOADING:
-    return SCORING_NEUTRAL;
   default:
     return KNOCKING_OVER;
   }
@@ -97,7 +97,7 @@ ArmState Arm::prevState() {
   case KNOCKING_OVER:
     return SCORING_NEUTRAL;
   case SCORING_NEUTRAL:
-    return LOADING;
+    return ABOVE_LOADING;
   case LOADING:
     return IDLE_DOWN;
   case LOADING_FROM_TOP:
