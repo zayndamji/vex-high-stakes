@@ -258,6 +258,7 @@ void opcontrol() {
 
   // trackDistanceDriverControl(chassis, twoWheelOdometry, controller);
 
+  // int c = 0;
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
@@ -335,6 +336,20 @@ void opcontrol() {
 
     // leftDistanceOdometry.updateOdometry({0, 48, 90});
     // rightDistanceOdometry.updateOdometry({0, 48, twoWheelOdometry.getPose().theta + 90});
+
+    // printf("%lf, %d, %lf\n", intakeMotors.get_efficiency(), intakeMotors.get_current_draw(),
+    //        intakeMotors.get_power());
+
+    // if (intakeMotors.get_current_draw() > 2500) {
+    //   c++;
+    //   if (c >= 5) {
+    //     intake.setMaxRPM(0);
+    //     intake.setUsingVelocity(true);
+    //     printf("Ring, %d\n", c);
+    //   }
+    // } else {
+    //   c = 0;
+    // }
 
     pros::c::task_delay_until(&last, 10);
   }

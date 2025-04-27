@@ -26,6 +26,8 @@ public:
   void colorSort();
   AllianceColor get_current_color();
 
+  // void check_two_rings();
+
   void setTaskEnabled(bool taskEnabled);
   bool getTaskEnabled();
   void run();

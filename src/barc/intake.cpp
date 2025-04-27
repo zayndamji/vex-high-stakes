@@ -25,6 +25,7 @@ void Intake::run() {
       while (true) {
         if (taskEnabled) {
           if (colorSortEnabled) {
+            // check_two_rings();
             colorSort();
           } else {
             move();
@@ -94,6 +95,34 @@ AllianceColor Intake::get_current_color() {
 
   return current_color;
 }
+
+// bool two_rings_sensed = false;
+// int two_rings_sensed_count = 0;
+// int ms_with_two_rings = 0;
+// void Intake::check_two_rings() {
+//   if (motors.get_current_draw() > 2500) {
+//     two_rings_sensed_count++;
+//     if (two_rings_sensed_count >= 5) {
+//       two_rings_sensed = true;
+//       setUsingVelocity(true);
+//       setMaxRPM(0);
+//       logMessage(DEBUG, "Ring, %d\n", two_rings_sensed_count);
+//     }
+//   } else {
+//     two_rings_sensed_count = 0;
+//   }
+
+//   if (two_rings_sensed && ms_with_two_rings >= 300) {
+//     two_rings_sensed = false;
+//     two_rings_sensed_count = 0;
+//     ms_with_two_rings = 0;
+//     logMessage(DEBUG, "No more second ring\n", two_rings_sensed_count);
+//   }
+
+//   if (two_rings_sensed && direction == FORWARDS) {
+//     ms_with_two_rings += 10;
+//   }
+// }
 
 AllianceColor last_color = NONE;
 void Intake::colorSort() {
