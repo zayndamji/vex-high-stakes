@@ -34,12 +34,12 @@ void positive_safe_elims() {
   }
 
   if (color == RED) {
-    chassis.turnToHeading(345, {.voltMin = 30, .exitRange = 2, .timeout = 400}).waitUntilDone();
+    chassis.turnToHeading(340, {.voltMin = 30, .exitRange = 2, .timeout = 400}).waitUntilDone();
   }
   chassis.turnToHeading(40, {.exitRange = 1, .timeout = 400}).waitUntilDone();
 
-  chassis.moveToPoint(-25, -25, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
-  chassis.waitUntilDistance(9);
+  chassis.moveToPoint(-23, -26, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
+  chassis.waitUntilDistance(10);
   toggle_clamp();
   chassis.waitUntilDone();
   // chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
@@ -79,13 +79,13 @@ void positive_safe_elims() {
   chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(-24, -50, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -50, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
   arm.setState(LOADING);
 
   if (color == RED) {
-    chassis.turnToPoint(-18, -57, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-18, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-16, -57, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-16, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-16, -57, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-16, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
@@ -93,7 +93,7 @@ void positive_safe_elims() {
   intake.setDirection(STOPPED);
 
   if (withAllianceStake) {
-    chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(133, {.exitRange = 1}).waitUntilDone();
     chassis.move(35);
     pros::delay(400);
     arm.setState(TOP_OF_NEUTRAL);
