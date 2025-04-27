@@ -173,12 +173,12 @@ void negative_safe() {
   chassis.moveToPoint(-16, 36, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
   // toggle_yoinker();
-  chassis.moveToPoint(-56.5, 56.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-54.5, 56.5, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
   pros::delay(200);
 
   intake.setDirection(REVERSE);
-  chassis.move(30);
+  chassis.move(35);
   pros::delay(800);
   intake.setDirection(FORWARDS);
   pros::delay(600);
