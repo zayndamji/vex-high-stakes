@@ -3,7 +3,7 @@
 
 AllianceColor color = barc::RED;
 AutonType autonType = POSITIVE;
-MatchType matchType = ELIMS;
+MatchType matchType = SKILLS;
 RiskLevel riskLevel = RUSH;
 bool withAllianceStake = true;
 
@@ -41,9 +41,9 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 11
 
-Inertial imu{IMU_PORT, 360.1};
+Inertial imu{IMU_PORT, 356.6};
 
-#define FRONT_DISTANCE_PORT 19
+#define FRONT_DISTANCE_PORT 14
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
 
 #define LEFT_DISTANCE_PORT 16
