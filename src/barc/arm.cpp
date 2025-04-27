@@ -93,6 +93,15 @@ ArmState Arm::nextState() {
 }
 
 ArmState Arm::prevState() {
+  if (!enabled) {
+    double currentPosition = rotation.get_position() / 100.0;
+    if (currentPosition > armPosition[SCORING_NEUTRAL]) {
+      return SCORING_NEUTRAL;
+    } else {
+      return LOADING;
+    }
+  }
+
   switch (state) {
   case KNOCKING_OVER:
     return SCORING_NEUTRAL;

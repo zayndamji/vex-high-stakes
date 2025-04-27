@@ -302,8 +302,9 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+      ArmState newState = arm.prevState();
       arm.setEnabled(true);
-      arm.setState(arm.prevState());
+      arm.setState(newState);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
