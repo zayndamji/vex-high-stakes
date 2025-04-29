@@ -219,8 +219,10 @@ void autonomous() {
     negative_safe();
   } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == QUALS) {
     positive_safe_quals();
-  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS) {
-    positive_safe_elims();
+  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS && color == RED) {
+    positive_safe_elims_red();
+  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS && color == BLUE) {
+    positive_safe_elims_blue();
   }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));

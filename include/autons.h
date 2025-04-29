@@ -19,4 +19,5 @@ void positive_rush_red();
 void positive_rush_blue();
 void negative_safe();
 void positive_safe_quals();
-void positive_safe_elims();
+void positive_safe_elims_red();
+void positive_safe_elims_blue();

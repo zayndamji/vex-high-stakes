@@ -6,7 +6,7 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
-void positive_safe_elims() {
+void positive_safe_elims_red() {
   // -24 - 24 - 7 X, -24 + 7 Y, 90 deg
   if (color == RED) {
     // -5.5 X, 1.0 Y, 0 deg
@@ -99,6 +99,78 @@ void positive_safe_elims() {
     arm.setState(TOP_OF_NEUTRAL);
     pros::delay(300);
     chassis.move(0);
+  }
+
+  pros::delay(1000);
+}
+
+void positive_safe_elims_blue() {
+  // -24 - 24 - 7 X, -24 + 7 Y, 90 deg
+  // 5.5 X, 1.0 Y, 0 deg
+  twoWheelOdometry.setPose({48 + 7 - twoWheelOdometry.getPose().y,
+                            -24 + 7 + twoWheelOdometry.getPose().x,
+                            270 + twoWheelOdometry.getPose().theta},
+                           false);
+
+  chassis.moveDistance(35, {.voltMin = 40, .exitRange = 2, .angularCorrection = false})
+      .waitUntilDone();
+  chassis.moveDistance(4, {.voltMax = 40, .exitRange = 1, .angularCorrection = false})
+      .waitUntilDone();
+  chassis.turnToHeading(67, {.exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(10, {.exitRange = 1});
+  pros::delay(250);
+  toggle_doinker();
+  chassis.waitUntilDone();
+
+  chassis.turnToHeading(45, {.exitRange = 1, .timeout = 400}).waitUntilDone();
+  chassis.moveToPoint(-23, -26, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
+  chassis.waitUntilDistance(10);
+  toggle_clamp();
+  chassis.waitUntilDone();
+  // chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  chassis.turnToHeading(315, {.voltMin = 80, .exitRange = 3}).waitUntilDone();
+  chassis.turnToHeading(244, {.exitRange = 1}).waitUntilDone();
+  intake.setDirection(barc::FORWARDS);
+  toggle_doinker();
+  pros::delay(200);
+  chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+
+  chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(11.5, {.exitRange = 1}).waitUntilDone();
+  pros::delay(200);
+
+  intake.setDirection(REVERSE);
+  chassis.move(30);
+  pros::delay(600);
+  intake.setDirection(FORWARDS);
+  pros::delay(600);
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
+
+  chassis.turnToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
+  arm.setState(LOADING);
+
+  chassis.turnToPoint(-16, -57, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-16, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  intake.setDirection(STOPPED);
+
+  if (withAllianceStake && intake.last_detected_color == BLUE) {
+    chassis.turnToHeading(133, {.exitRange = 1}).waitUntilDone();
+    chassis.move(35);
+    pros::delay(400);
+    arm.setState(TOP_OF_NEUTRAL);
+    pros::delay(300);
+    chassis.move(0);
+  }
+
+  if (intake.last_detected_color == RED) {
+    arm.setState(LOADING);
+    intake.setDirection(REVERSE);
   }
 
   pros::delay(1000);
