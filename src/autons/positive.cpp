@@ -289,7 +289,7 @@ void positive_rush_red() {
 
 void positive_rush_blue() {
   // -48 - 7 X, -24 - 7 Y, 90 deg
-  // -3.8 X, 2.4 Y, -20.5 deg
+  // -3.8 X, 2.4 Y, -21.5 deg
   twoWheelOdometry.setPose({48 + 7 - 2.4, -24 - 7 - 3.8, 270 + twoWheelOdometry.getPose().theta},
                            false);
 
@@ -335,25 +335,23 @@ void positive_rush_blue() {
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
-  pros::delay(400);
-
+  chassis.turnToPoint(-49, -48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-49, -48, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(13, {.exitRange = 1, .timeout = 500}).waitUntilDone();
+
   intake.setDirection(REVERSE);
-  chassis.move(50);
-  pros::delay(900);
-  chassis.move(0);
-  pros::delay(100);
+  chassis.move(40);
+  pros::delay(700);
   intake.setDirection(FORWARDS);
   pros::delay(400);
 
   chassis.moveDistance(-9, {.forwards = false, .exitRange = 3}).waitUntilDone();
-  chassis.turnToPoint(-12.5, -62, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-13.5, -62, {.exitRange = 1}).waitUntilDone();
   if (withAllianceStake) {
     arm.setState(IDLE_UP);
   }
-  chassis.moveToPoint(-12.5, -62, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-13.5, -62, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToHeading(135, {.exitRange = 1}).waitUntilDone();
