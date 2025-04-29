@@ -93,6 +93,10 @@ AllianceColor Intake::get_current_color() {
   // logMessage(TRACE, "%lf, %lf, %d, %d\n", hue, saturation, current_color,
   // optical.get_proximity());
 
+  if (current_color == RED || current_color == BLUE) {
+    last_detected_color = current_color;
+  }
+
   return current_color;
 }
 
@@ -124,7 +128,6 @@ AllianceColor Intake::get_current_color() {
 //   }
 // }
 
-AllianceColor last_color = NONE;
 void Intake::colorSort() {
   AllianceColor current_color = get_current_color();
 

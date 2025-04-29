@@ -32,6 +32,8 @@ public:
   bool getTaskEnabled();
   void run();
 
+  AllianceColor last_detected_color = NONE;
+
 private:
   pros::MotorGroup &motors;
   pros::Optical &optical;
