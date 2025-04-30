@@ -117,14 +117,14 @@ void positive_safe_elims_blue() {
   chassis.moveDistance(4, {.voltMax = 40, .exitRange = 1, .angularCorrection = false})
       .waitUntilDone();
   chassis.turnToHeading(67, {.exitRange = 2}).waitUntilDone();
-  chassis.moveDistance(10, {.exitRange = 1});
+  chassis.moveDistance(8, {.exitRange = 1});
   pros::delay(250);
   toggle_doinker();
   chassis.waitUntilDone();
 
   chassis.turnToHeading(45, {.exitRange = 1, .timeout = 400}).waitUntilDone();
   chassis.moveToPoint(-23, -26, {.forwards = false, .voltMax = 60, .voltMin = 30, .exitRange = 1});
-  chassis.waitUntilDistance(10);
+  chassis.waitUntilDistance(13);
   toggle_clamp();
   chassis.waitUntilDone();
   // chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
@@ -134,15 +134,15 @@ void positive_safe_elims_blue() {
   intake.setDirection(barc::FORWARDS);
   toggle_doinker();
   pros::delay(200);
-  chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-46.5, -48, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46.5, -48, {.exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(11.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
   pros::delay(200);
 
   intake.setDirection(REVERSE);
-  chassis.move(30);
+  chassis.move(35);
   pros::delay(600);
   intake.setDirection(FORWARDS);
   pros::delay(600);
@@ -153,10 +153,11 @@ void positive_safe_elims_blue() {
 
   chassis.turnToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
+  toggle_clamp();
   arm.setState(LOADING);
 
-  chassis.turnToPoint(-16, -57, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-16, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-14, -57, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-14, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
 
   if (withAllianceStake && intake.last_detected_color == BLUE) {
@@ -174,6 +175,7 @@ void positive_safe_elims_blue() {
   }
 
   pros::delay(1000);
+  intake.setDirection(STOPPED);
 }
 
 void positive_safe_elims_old() {
