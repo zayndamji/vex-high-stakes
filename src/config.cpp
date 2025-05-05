@@ -1,11 +1,11 @@
 #include "barc/intake.hpp"
 #include "main.h"
 
-AllianceColor color = barc::BLUE;
-AutonType autonType = POSITIVE;
-MatchType matchType = SKILLS;
+AllianceColor color = barc::RED;
+AutonType autonType = NEGATIVE;
+MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
-bool withAllianceStake = true;
+bool withAllianceStake = false;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
