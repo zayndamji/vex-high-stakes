@@ -469,8 +469,8 @@ void positive_safe_quals() {
     chassis.moveDistance(12.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   } else {
     chassis.turnToHeading(55, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-    chassis.moveDistance(12.25, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
-    chassis.turnToHeading(70, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(10.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    chassis.turnToHeading(83, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   }
   toggle_doinker();
   pros::delay(300);
@@ -484,7 +484,7 @@ void positive_safe_quals() {
     intake.setDirection(FORWARDS);
     chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToHeading(50, {.exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(58, {.exitRange = 1}).waitUntilDone();
     intake.setDirection(FORWARDS);
     chassis.moveDistance(14, {.exitRange = 1}).waitUntilDone();
     chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
@@ -497,17 +497,20 @@ void positive_safe_quals() {
     chassis.turnToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-46, -51, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-46, -51, {.exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-50.5, -51, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-50.5, -51, {.exitRange = 1}).waitUntilDone();
   }
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
-  pros::delay(200);
-  chassis.moveDistance(8, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    chassis.moveDistance(8, {.exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  }
 
   if (color == RED) {
     intake.setDirection(REVERSE);
-    chassis.move(40);
+    chassis.move(45);
     pros::delay(800);
     intake.setDirection(FORWARDS);
     pros::delay(600);
@@ -519,17 +522,20 @@ void positive_safe_quals() {
     pros::delay(700);
     intake.setDirection(FORWARDS);
     pros::delay(500);
+    chassis.moveDistance(-16, {.forwards = false, .exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
   }
 
   chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  pros::delay(300);
+  intake.setDirection(STOPPED);
   chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
   chassis.moveDistance(43, {.exitRange = 4, .driveClamping = false}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.move(30);
-  pros::delay(700);
+  chassis.move(40);
+  pros::delay(500);
   chassis.move(0);
 }
 
@@ -575,12 +581,16 @@ void positive_quals_2_goal() {
   } else {
     chassis.moveDistance(-11, {.forwards = false, .exitRange = 1}).waitUntilDone();
     toggle_clamp();
-    chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(14, {.exitRange = 1}).waitUntilDone();
   }
 
   // clamp onto goal M3 and score ring 9
   chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(5, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    chassis.moveDistance(5, {.exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveDistance(7.5, {.exitRange = 1}).waitUntilDone();
+  }
   toggle_doinker();
   pros::delay(200);
   chassis.moveDistance(-11, {.forwards = false, .exitRange = 1}).waitUntilDone();
@@ -605,8 +615,8 @@ void positive_quals_2_goal() {
     chassis.turnToPoint(-51, -48, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-51, -48, {.exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-48, -48, {.exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-47, -48, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-47, -48, {.exitRange = 1}).waitUntilDone();
   }
 
   chassis.turnToHeading(225, {.exitRange = 2}).waitUntilDone();
@@ -622,8 +632,8 @@ void positive_quals_2_goal() {
   intake.setDirection(FORWARDS);
   pros::delay(500);
 
-  // chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  // chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
 
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
