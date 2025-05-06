@@ -242,6 +242,9 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+  autonomous();
+  pros::delay(100000);
+
   print_to_controller = false;
 
   chassis.setMovementsEnabled(false);
