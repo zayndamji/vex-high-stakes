@@ -1,10 +1,10 @@
 #include "barc/intake.hpp"
 #include "main.h"
 
-AllianceColor color = barc::BLUE;
-AutonType autonType = NEGATIVE;
-MatchType matchType = QUALS;
-RiskLevel riskLevel = SAFE;
+AllianceColor color = barc::RED;
+AutonType autonType = POSITIVE;
+MatchType matchType = SKILLS;
+RiskLevel riskLevel = RUSH;
 bool withAllianceStake = false;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -41,7 +41,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 11
 
-Inertial imu{IMU_PORT, 356.6};
+Inertial imu{IMU_PORT, 360.27074483039};
 
 #define FRONT_DISTANCE_PORT 14
 pros::Distance front_distance{FRONT_DISTANCE_PORT};
