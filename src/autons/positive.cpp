@@ -617,9 +617,13 @@ void positive_quals_2_goal() {
 
   intake.setDirection(REVERSE);
   chassis.move(40);
-  pros::delay(800);
-  intake.setDirection(FORWARDS);
   pros::delay(600);
+  intake.setDirection(FORWARDS);
+  pros::delay(500);
+
+  // chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  // chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
   // chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
@@ -631,6 +635,6 @@ void positive_quals_2_goal() {
   chassis.moveDistance(45, {.voltMin = 80, .exitRange = 4}).waitUntilDone();
   intake.setDirection(STOPPED);
   chassis.move(40);
-  pros::delay(500);
+  pros::delay(400);
   chassis.move(0);
 }
