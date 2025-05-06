@@ -2,7 +2,7 @@
 #include "main.h"
 
 AllianceColor color = barc::BLUE;
-AutonType autonType = AWP;
+AutonType autonType = POSITIVE;
 MatchType matchType = QUALS;
 RiskLevel riskLevel = SAFE;
 bool withAllianceStake = false;

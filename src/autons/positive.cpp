@@ -643,8 +643,10 @@ void positive_quals_2_goal() {
   chassis.turnToPoint(-24, 0, {.exitRange = 3}).waitUntilDone();
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
-  chassis.moveDistance(45, {.voltMin = 80, .exitRange = 4}).waitUntilDone();
+  chassis.moveDistance(45, {.voltMin = 80, .exitRange = 4});
+  chassis.waitUntilDistance(10);
   intake.setDirection(STOPPED);
+  chassis.waitUntilDone();
   chassis.move(40);
   pros::delay(400);
   chassis.move(0);
