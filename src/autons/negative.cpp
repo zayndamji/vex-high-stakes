@@ -165,11 +165,19 @@ void negative_safe() {
   toggle_clamp();
   chassis.waitUntilDone();
 
-  chassis.turnToHeading(28, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(FORWARDS);
-  chassis.moveToPoint(-11, 43, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToPoint(-10, 54, {.exitRange = 4}).waitUntilDone();
-  chassis.moveToPoint(-10, 54, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    chassis.turnToHeading(28, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
+    chassis.moveToPoint(-11, 43, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-10, 54, {.exitRange = 4}).waitUntilDone();
+    chassis.moveToPoint(-10, 54, {.exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.turnToHeading(26, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
+    chassis.moveToPoint(-10, 43, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-9, 54, {.exitRange = 4}).waitUntilDone();
+    chassis.moveToPoint(-9, 54, {.exitRange = 1}).waitUntilDone();
+  }
 
   chassis.moveToPoint(-16, 36, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
