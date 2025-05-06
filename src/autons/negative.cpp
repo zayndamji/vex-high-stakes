@@ -229,7 +229,7 @@ void negative_safe() {
   }
 }
 
-void solo_awp() {
+void solo_awp_with_corner() {
   // -7 X, -7 Y, 270 deg
   // -2.7 X, 5.7 Y, -58 deg
   if (color == RED) {
@@ -322,7 +322,7 @@ void solo_awp() {
   intake.setDirection(STOPPED);
 }
 
-void solo_awp_old() {
+void solo_awp() {
   // -7 X, -7 Y, 270 deg
   // -2.7 X, 5.7 Y, -58 deg
   if (color == RED) {
