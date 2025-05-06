@@ -174,7 +174,7 @@ void negative_safe() {
   chassis.moveToPoint(-16, 36, {.forwards = false, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 48, {.voltMin = 50, .exitRange = 1}).waitUntilDone();
   // toggle_yoinker();
-  chassis.moveToPoint(-54.5, 56.5, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-55.5, 56.5, {.exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
   pros::delay(200);
 
@@ -183,9 +183,9 @@ void negative_safe() {
   pros::delay(800);
   intake.setDirection(FORWARDS);
   pros::delay(600);
-  chassis.moveDistance(-14, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-15, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
-  chassis.moveDistance(10, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToPoint(-49, 18, {.exitRange = 1}).waitUntilDone();
@@ -210,8 +210,11 @@ void negative_safe() {
     }
   } else {
     if (matchType == QUALS) {
+      chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
       chassis.turnToPoint(-24, 26, {.exitRange = 1}).waitUntilDone();
       chassis.moveToPoint(-24, 26, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+      arm.setState(IDLE_DOWN);
+      intake.setDirection(STOPPED);
       chassis.turnToPoint(-24, 0, {.exitRange = 1}).waitUntilDone();
       chassis.moveToPoint(-24, 0, {.voltMax = 40, .exitRange = 1, .timeout = 1000}).waitUntilDone();
     }
