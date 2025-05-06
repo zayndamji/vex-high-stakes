@@ -112,12 +112,12 @@ void skills() {
   //   leftDistanceOdometry.setEnabled(false);
 
   // intake and score ring 14
-  chassis.turnToPoint(-30, 23, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-30, 23, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-30, 22, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-30, 22, {.exitRange = 3}).waitUntilDone();
 
   // go to ring on other side
-  chassis.moveToPoint(-1, 41, {.voltMin = 127, .exitRange = 8}).waitUntilDone();
-  chassis.moveToPoint(20, 46.5, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-1, 37.5, {.voltMin = 127, .exitRange = 8}).waitUntilDone();
+  chassis.moveToPoint(20, 44.5, {.exitRange = 2}).waitUntilDone();
   arm.setState(LOADING);
   intake.setMaxRPM(450);
   intake.setUsingVelocity(false);
@@ -157,16 +157,16 @@ void skills() {
   }
 
   // move back
-  chassis.moveToPoint(0, 44.5, {.forwards = false, .exitRange = 2, .angularCorrection = false})
+  chassis.moveToPoint(0, 44, {.forwards = false, .exitRange = 2, .angularCorrection = false})
       .waitUntilDone();
   arm.setState(IDLE_DOWN);
-  chassis.turnToPoint(-46, 44, {.exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-46, 43.5, {.exitRange = 1}).waitUntilDone();
   intake.setMaxRPM(550);
   intake.setDirection(FORWARDS);
 
-  chassis.moveToPoint(-46, 44, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-46, 43.5, {.exitRange = 2}).waitUntilDone();
   pros::delay(200);
-  chassis.moveToPoint(-56, 44, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-56, 43.5, {.voltMax = 40, .exitRange = 2}).waitUntilDone();
   chassis.turnToHeading(45, {.exitRange = 1}).waitUntilDone();
   chassis.moveDistance(15, {.exitRange = 1}).waitUntilDone();
 
@@ -180,16 +180,16 @@ void skills() {
   pros::delay(200);
 
   // go to other side
-  chassis.moveToPoint(-1, 40, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(-1, 38, {.exitRange = 2}).waitUntilDone();
   intake.setDirection(FORWARDS);
   intake.setMaxRPM(450);
   intake.setUsingVelocity(false);
   arm.setState(LOADING);
-  chassis.turnToPoint(24, 24, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(24, 24, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(24, 22, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(24, 22, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(48.5, -0.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(48.5, -0.5, {.forwards = false, .voltMax = 50, .exitRange = 1})
+  chassis.turnToPoint(48.5, -2.5, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(48.5, -2.5, {.forwards = false, .voltMax = 50, .exitRange = 1})
       .waitUntilDistance(10);
   intake.setDirection(STOPPED);
   chassis.waitUntilDone();
@@ -240,36 +240,36 @@ void skills() {
 
   chassis.moveDistance(-12, {.forwards = false, .exitRange = 2}).waitUntilDone();
   arm.setState(IDLE_DOWN);
-  chassis.turnToPoint(48, 44, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(48, 42, {.exitRange = 2}).waitUntilDone();
   intake.setDirection(FORWARDS);
-  chassis.moveToPoint(48, 44, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(48, 42, {.exitRange = 2}).waitUntilDone();
   chassis.moveDistance(-10, {.forwards = false, .exitRange = 2}).waitUntilDone();
 
-  chassis.turnToPoint(60, 48, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(60, 48, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(34, 30, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(60, 46, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(60, 46, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(34, 28, {.forwards = false, .exitRange = 2}).waitUntilDone();
   pros::delay(100);
 
   chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
   pros::delay(100);
   intake.setDirection(STOPPED);
-  chassis.moveToPoint(1.5, -0.5, {.exitRange = 2});
+  chassis.moveToPoint(2.5, -2.5, {.exitRange = 2});
   chassis.waitUntilDistance(26);
   intake.setDirection(FORWARDS);
   chassis.waitUntilDone();
   pros::delay(800);
   intake.setDirection(STOPPED);
 
-  chassis.turnToPoint(23, -23, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(23, -23, {.voltMin = 127, .exitRange = 5}).waitUntilDone();
+  chassis.turnToPoint(23, -25, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(23, -25, {.voltMin = 127, .exitRange = 5}).waitUntilDone();
   intake.setDirection(FORWARDS);
   pros::delay(200);
   chassis.moveToPoint(45, -45, {.exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(30, -53, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(30, -55, {.forwards = false, .exitRange = 2}).waitUntilDone();
 
-  chassis.turnToPoint(45, -60, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(45, -62, {.exitRange = 2}).waitUntilDone();
   toggle_doinker();
-  chassis.moveToPoint(45, -60, {.exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(45, -62, {.exitRange = 2}).waitUntilDone();
   chassis.move(60, -60);
   pros::delay(200);
 
@@ -291,9 +291,9 @@ void skills() {
   chassis.moveDistance(14, {.exitRange = 2}).waitUntilDone();
   intake.setDirection(FORWARDS);
   intake.setColorSortEnabled(false);
-  chassis.moveToPoint(58, -3, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(58, -5, {.exitRange = 1}).waitUntilDone();
 
-  chassis.turnToPoint(66, 60, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(66, 58, {.forwards = false, .exitRange = 2}).waitUntilDone();
   intake.setDirection(STOPPED);
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 45, .exitRange = 2}).waitUntilDone();
   chassis.moveDistance(-16, {.forwards = false, .voltMax = 45, .exitRange = 2})
@@ -319,10 +319,10 @@ void skills() {
   pros::delay(200);
 
   chassis.moveDistance(7, {.voltMax = 40, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(30, 24, {.voltMax = 90, .exitRange = 2}).waitUntilDone();
+  chassis.moveToPoint(30, 22, {.voltMax = 90, .exitRange = 2}).waitUntilDone();
   pros::delay(100);
   intake.setDirection(REVERSE);
-  arm.setState(SCORING_NEUTRAL);
+  arm.setState(KNOCKING_OVER);
   chassis.turnToHeading(45, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
