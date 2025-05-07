@@ -376,11 +376,18 @@ void solo_awp() {
   chassis.moveDistance(16, {.exitRange = 2}).waitUntilDone();
 
   // clamp onto other goal
-  chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1});
-  pros::delay(200);
-  intake.setDirection(STOPPED);
-  intake.setColorSortEnabled(true);
-  chassis.waitUntilDone();
+  if (color == RED) {
+    pros::delay(200);
+    intake.setDirection(STOPPED);
+    intake.setColorSortEnabled(true);
+    chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.turnToPoint(-24, -24, {.forwards = false, .exitRange = 1});
+    pros::delay(200);
+    intake.setDirection(STOPPED);
+    intake.setColorSortEnabled(true);
+    chassis.waitUntilDone();
+  }
 
   chassis.moveDistance(-14, {.forwards = false, .voltMin = 40, .exitRange = 2}).waitUntilDone();
   chassis.moveDistance(-13, {.forwards = false, .voltMax = 40, .exitRange = 1});
