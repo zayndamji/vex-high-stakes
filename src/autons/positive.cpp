@@ -452,10 +452,12 @@ void positive_safe_quals() {
                              false);
   }
 
-  arm.setState(SCORING_ALLIANCE);
-  chassis.moveDistance(2, {.exitRange = 1});
-  pros::delay(500);
-  chassis.waitUntilDone();
+  if (withAllianceStake) {
+    arm.setState(SCORING_ALLIANCE);
+    chassis.moveDistance(2, {.exitRange = 1});
+    pros::delay(500);
+    chassis.waitUntilDone();
+  }
 
   chassis.moveToPoint(-37, -22, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
   arm.setState(IDLE_DOWN);
@@ -465,8 +467,8 @@ void positive_safe_quals() {
   chassis.waitUntilDone();
 
   if (color == RED) {
-    chassis.turnToHeading(36, {.exitRange = 1}).waitUntilDone();
-    chassis.moveDistance(12.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    chassis.turnToHeading(32.5, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(13.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
   } else {
     chassis.turnToHeading(55, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
     chassis.moveDistance(10.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -490,8 +492,17 @@ void positive_safe_quals() {
     chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
   }
 
-  chassis.turnToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+  if (color == RED) {
+    chassis.turnToPoint(-24, -47, {.exitRange = 1});
+    pros::delay(400);
+    intake.setDirection(STOPPED);
+    chassis.waitUntilDone();
+    chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+    intake.setDirection(FORWARDS);
+  } else {
+    chassis.turnToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-24, -47, {.exitRange = 1}).waitUntilDone();
+  }
 
   if (color == RED) {
     chassis.turnToPoint(-49, -51, {.exitRange = 1}).waitUntilDone();
@@ -510,7 +521,7 @@ void positive_safe_quals() {
 
   if (color == RED) {
     intake.setDirection(REVERSE);
-    chassis.move(45);
+    chassis.move(40);
     pros::delay(800);
     intake.setDirection(FORWARDS);
     pros::delay(600);
@@ -528,7 +539,7 @@ void positive_safe_quals() {
 
   chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
-  chassis.turnToPoint(-24, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
+  chassis.turnToPoint(-22.5, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
   intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
@@ -555,10 +566,12 @@ void positive_quals_2_goal() {
                              false);
   }
 
-  arm.setState(SCORING_ALLIANCE);
-  chassis.moveDistance(2, {.exitRange = 1});
-  pros::delay(500);
-  chassis.waitUntilDone();
+  if (withAllianceStake) {
+    arm.setState(SCORING_ALLIANCE);
+    chassis.moveDistance(2, {.exitRange = 1});
+    pros::delay(500);
+    chassis.waitUntilDone();
+  }
 
   chassis.moveToPoint(-37, -23, {.forwards = false, .voltMin = 90, .exitRange = 1}).waitUntilDone();
   arm.setState(ABOVE_LOADING);
