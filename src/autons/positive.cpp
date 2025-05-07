@@ -467,8 +467,13 @@ void positive_safe_quals() {
   chassis.waitUntilDone();
 
   if (color == RED) {
-    chassis.turnToHeading(32.5, {.exitRange = 1}).waitUntilDone();
-    chassis.moveDistance(13.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    if (withAllianceStake) {
+      chassis.turnToHeading(32.5, {.exitRange = 1}).waitUntilDone();
+      chassis.moveDistance(13.25, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    } else {
+      chassis.turnToHeading(35, {.exitRange = 1}).waitUntilDone();
+      chassis.moveDistance(13.25, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
+    }
   } else {
     chassis.turnToHeading(55, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
     chassis.moveDistance(10.5, {.exitRange = 1, .angularCorrection = false}).waitUntilDone();
@@ -538,9 +543,9 @@ void positive_safe_quals() {
   }
 
   chassis.moveDistance(-6, {.forwards = false, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(STOPPED);
+  // intake.setDirection(STOPPED);
   chassis.turnToPoint(-22.5, 0, {.exitRange = 3, .turnClamping = false}).waitUntilDone();
-  intake.setDirection(FORWARDS);
+  // intake.setDirection(FORWARDS);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   arm.setState(IDLE_DOWN);
   chassis.moveDistance(43, {.exitRange = 4, .driveClamping = false}).waitUntilDone();
