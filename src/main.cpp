@@ -33,7 +33,7 @@ void initialize() {
 
   lvgl_screen_init();
 
-  currentLevel = barc::DEBUG;
+  currentLevel = barc::NOTHING;
 }
 
 /**
