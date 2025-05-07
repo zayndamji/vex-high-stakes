@@ -159,7 +159,7 @@ int refresh_screen_loop() {
     }
     lv_label_set_text(stats_label, text);
 
-    pros::delay(200);
+    pros::delay(300);
   }
 
   return 0;
