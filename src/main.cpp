@@ -16,6 +16,8 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+  logMessage(barc::INFO, "Initialize\n");
+
   logMessage(INFO, "Program start.\n");
 
   imu.reset();
@@ -41,7 +43,7 @@ void initialize() {
  * the VEX Competition Switch, following either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
  */
-void disabled() {}
+void disabled() { logMessage(barc::INFO, "Disabled\n"); }
 
 /**
  * Runs after initialize(), and before autonomous when connected to the Field
@@ -52,7 +54,7 @@ void disabled() {}
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {}
+void competition_initialize() { logMessage(barc::INFO, "Competition initialize\n"); }
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -66,6 +68,8 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+  logMessage(barc::INFO, "Autonomous\n");
+
   print_to_controller = false;
 
   overallStopwatch.reset();
@@ -242,6 +246,8 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+  logMessage(barc::INFO, "Driver control\n");
+
   // autonomous();
   // pros::delay(100000);
 
@@ -320,9 +326,9 @@ void opcontrol() {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       arm.setEnabled(false);
       arm.move(127);
-      // } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      //   arm.setEnabled(false);
-      //   arm.move(-127);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+      arm.setEnabled(false);
+      arm.move(-127);
     } else {
       if (!arm.isEnabled()) {
         arm.move(0);
