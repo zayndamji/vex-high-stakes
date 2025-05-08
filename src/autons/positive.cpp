@@ -23,7 +23,7 @@ void positive_safe_elims_red() {
   }
 
   chassis.moveDistance(39.5, {.exitRange = 2}).waitUntilDone();
-  chassis.turnToHeading(40, {.exitRange = 2}).waitUntilDone();
+  chassis.turnToHeading(36.5, {.exitRange = 2}).waitUntilDone();
   toggle_doinker();
   chassis.moveDistance(3, {.exitRange = 1}).waitUntilDone();
 
@@ -60,19 +60,23 @@ void positive_safe_elims_red() {
   chassis.moveDistance(-10, {.forwards = false, .exitRange = 1}).waitUntilDone();
 
   chassis.turnToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-23, -50, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-23, -50, {.exitRange = 1});
+  chassis.waitUntilDistance(6);
+  // toggle_clamp();
   arm.setState(LOADING);
+  chassis.waitUntilDone();
 
-  chassis.turnToPoint(-16, -57, {.exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-16, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-15, -57, {.exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-15, -57, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
   intake.setDirection(STOPPED);
 
   if (withAllianceStake && intake.last_detected_color == RED) {
-    chassis.turnToHeading(133, {.exitRange = 1}).waitUntilDone();
-    chassis.move(35);
-    pros::delay(400);
+    chassis.turnToHeading(130, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(8.5, {.voltMax = 50, .exitRange = 1, .timeout = 500}).waitUntilDone();
+    // chassis.move(35);
+    // pros::delay(400);
     arm.setState(TOP_OF_NEUTRAL);
-    pros::delay(300);
+    // pros::delay(300);
     chassis.move(0);
   }
 

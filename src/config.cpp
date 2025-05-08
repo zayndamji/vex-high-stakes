@@ -1,7 +1,7 @@
 #include "barc/intake.hpp"
 #include "main.h"
 
-AllianceColor color = barc::BLUE;
+AllianceColor color = barc::RED;
 AutonType autonType = POSITIVE;
 MatchType matchType = ELIMS;
 RiskLevel riskLevel = SAFE;
