@@ -191,9 +191,8 @@ void negative_safe() {
   pros::delay(800);
   intake.setDirection(FORWARDS);
   pros::delay(600);
-  chassis.moveDistance(-15, {.forwards = false, .exitRange = 1}).waitUntilDone();
-
-  chassis.moveDistance(11, {.exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-16, {.forwards = false, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(12, {.exitRange = 1}).waitUntilDone();
 
   if (withAllianceStake) {
     chassis.turnToPoint(-49, 18, {.exitRange = 1}).waitUntilDone();
