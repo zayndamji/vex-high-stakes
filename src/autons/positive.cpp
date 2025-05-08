@@ -376,8 +376,11 @@ void positive_rush_blue() {
     intake.setDirection(STOPPED);
     chassis.waitUntilDone();
   } else {
+    // intake.setDirection(STOPPED);
+    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1});
+    chassis.waitUntilDistance(1);
     intake.setDirection(STOPPED);
-    chassis.moveDistance(-12, {.forwards = false, .exitRange = 1}).waitUntilDone();
+    chassis.waitUntilDone();
   }
   toggle_doinker();
   pros::delay(100);
