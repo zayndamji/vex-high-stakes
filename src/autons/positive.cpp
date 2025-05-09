@@ -71,8 +71,8 @@ void positive_safe_elims_red() {
   intake.setDirection(STOPPED);
 
   if (withAllianceStake && intake.last_detected_color == RED) {
-    chassis.turnToHeading(130, {.exitRange = 1}).waitUntilDone();
-    chassis.moveDistance(8.5, {.voltMax = 50, .exitRange = 1, .timeout = 500}).waitUntilDone();
+    chassis.turnToHeading(137, {.exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(8, {.voltMax = 35, .exitRange = 1, .timeout = 500}).waitUntilDone();
     // chassis.move(35);
     // pros::delay(400);
     arm.setState(TOP_OF_NEUTRAL);
