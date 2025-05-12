@@ -99,109 +99,14 @@ void autonomous() {
   arm.setTaskEnabled(true);
   arm.setEnabled(true);
 
-  // testing drive around field
-  // chassis.moveToPoint(0, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.turnToPoint(96, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.moveToPoint(96, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.turnToPoint(96, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.moveToPoint(96, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.turnToPoint(0, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.moveToPoint(0, 0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // chassis.turnToHeading(0, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // printf("%lf, %lf, %lf\n", twoWheelOdometry.getPose().x, twoWheelOdometry.getPose().y,
-  //        twoWheelOdometry.getPose().theta);
-  // return;
-
-  // testing basic movement
-  // for (int i = 0; i < 3; i++) {
-  //   chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  //   chassis.move(0);
-  //   pros::delay(1000);
-  //   Pose pose = twoWheelOdometry.getPose();
-  //   printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // }
-  // chassis.turnToHeading(180).waitUntilDone();
-  // return;
-
-  // testing turn to heading
-  // chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(225, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(315, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(0, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // return;
-
-  // testing basic turns
-  // chassis.turnToPoint(24, 24).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToPoint(-24, 24).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(45).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-
-  // testing long movement
-  // chassis.moveToPoint(-24, 72).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.moveToPoint(0, -24, {.forwards = false}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.moveToPoint(0, 0).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-
-  // testing drive distance movements
-  // chassis.turnToHeading(50).waitUntilDone();
-  // chassis.moveDistance({.distance = 24}).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(250).waitUntilDone();
-  // chassis.moveDistance({.distance = 24}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-
-  // return;
-
-  // arm.setState(barc::SCORING_NEUTRAL);
-  // pros::delay(700);
-  // chassis.move(-127);
-  // pros::delay(400);
-  // chassis.move(-60);
-  // while (fabs(imu.get_roll()) < 16) {
-  //   pros::delay(10);
-  // }
-  // arm.setState(barc::IDLE_DOWN);
-  // pros::delay(200);
-  // chassis.move(127);
-  // pros::delay(150);
-  // chassis.move(0);
-
+  // testing functions (un-comment functions to test various autonomous functions)
+  // driveAroundField(chassis, twoWheelOdometry);
+  // basicMovement(chassis, twoWheelOdometry);
+  // turnToHeading(chassis, twoWheelOdometry);
+  // basicTurns(chassis, twoWheelOdometry);
+  // longMovement(chassis, twoWheelOdometry);
+  // driveDistance(chassis, twoWheelOdometry);
+  // climbTest(chassis);
   // return;
 
   if (matchType == SKILLS) {
